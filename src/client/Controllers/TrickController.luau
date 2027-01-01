@@ -11,13 +11,18 @@ local TrickFloor = require(Shared:WaitForChild("TrickFloor"))
 local Sections = require(Shared:WaitForChild("Config"):WaitForChild("Sections"))
 local Tricks = require(Shared:WaitForChild("Config"):WaitForChild("Tricks"))
 local formatNumber = require(Shared:WaitForChild("formatNumber"))
+local getPayout = require(Shared:WaitForChild("getPayout"))
 local performTrick = Shared:WaitForChild("Remotes"):WaitForChild("PerformTrick") :: RemoteEvent
 
 local BodyPose = require(script.Parent.Parent:WaitForChild("BodyPose"))
+local Speech = require(script.Parent.Parent:WaitForChild("Speech"))
 local TrickAnimations = require(script.Parent.Parent:WaitForChild("TrickAnimations"))
+local stars = require(script.Parent.Parent:WaitForChild("stars"))
 
 local BLEND_TIME = 0.08 -- as a fraction of the trick
 local LINK_BLEND_SECONDS = 0.18 -- between linked tricks
+local LYING_HEIGHT = 0.6 -- middle of the body above the floor after a fall
+local FALL_BACK = 1.5 -- studs the body moves back as it falls
 
 -- How a character is moving in its current trick.
 type Motion = {
@@ -66,6 +71,42 @@ local function blendFromLast(motion: Motion)
 	motion.turn = last.turn:Lerp(motion.turn, alpha)
 end
 
+-- How far through falling over the character is, from 0 to 1, or nil if they aren't. They fall
+-- from touching down until the end of the trick plus the seconds in "TrickFalls".
+local function getFallTime(character: Model, trick: Tricks.Trick): number?
+	local fallSeconds = character:GetAttribute("TrickFalls") :: number?
+	local startTime = character:GetAttribute("TrickStart") :: number?
+	if not fallSeconds or not startTime then
+		return nil
+	end
+	local touchdown = trick.Seconds * TrickAnimations.getLanding(trick.Id)
+	local elapsed = Workspace:GetServerTimeNow() - startTime - touchdown
+	if elapsed < 0 then
+		return nil
+	end
+	return math.min(elapsed / (trick.Seconds - touchdown + fallSeconds), 1)
+end
+
+-- Poses a character falling over where they landed, then getting back up.
+local function fallOver(
+	motion: Motion,
+	trickId: string,
+	time: number,
+	to: CFrame,
+	humanoid: Humanoid,
+	root: BasePart
+)
+	local pose, tilt, drop = TrickAnimations.sampleFall(trickId, time)
+	motion.pose = pose :: any
+	motion.turn = to.Rotation * CFrame.Angles(math.rad(tilt), 0, 0)
+	motion.weight = math.min((1 - time) / BLEND_TIME, 1)
+
+	local legs = if humanoid.RigType == Enum.HumanoidRigType.R15 then humanoid.HipHeight else 2
+	local height = drop * (legs + root.Size.Y / 2 - LYING_HEIGHT)
+	local back = FALL_BACK * math.sin(math.rad(tilt))
+	root.CFrame = motion.turn + to.Position + to.LookVector * -back - Vector3.yAxis * height
+end
+
 -- Works out the trick's pose for this frame, then moves and turns the whole body.
 local function moveBody(character: Model)
 	local trick, time = getTrick(character)
@@ -93,6 +134,12 @@ local function moveBody(character: Model)
 			turn = from.Rotation,
 		}
 		motions[character] = motion
+	end
+
+	local fallTime = getFallTime(character, trick)
+	if fallTime then
+		fallOver(motion, trick.Id, fallTime, to, humanoid, root)
+		return
 	end
 
 	local pose, flight = TrickAnimations.sample(trick.Id, time)
@@ -195,13 +242,13 @@ local function createTitle(parent: Instance): TextLabel
 	title.Name = "Title"
 	title.AnchorPoint = Vector2.new(0.5, 0)
 	title.Position = UDim2.new(0.5, 0, 0, 60)
-	title.Size = UDim2.fromOffset(0, 32)
+	title.Size = UDim2.fromOffset(0, 44)
 	title.AutomaticSize = Enum.AutomaticSize.X
 	title.BackgroundColor3 = Color3.fromRGB(30, 30, 45)
 	title.BackgroundTransparency = 0.25
 	title.TextColor3 = Color3.new(1, 1, 1)
 	title.Font = Enum.Font.GothamBold
-	title.TextSize = 16
+	title.TextSize = 24
 	title.Visible = false
 
 	local padding = Instance.new("UIPadding")
@@ -245,6 +292,13 @@ function TrickController.start()
 
 	local title = createTitle(player:WaitForChild("PlayerGui"))
 	local currentSection: number? = nil
+	local said: { [string]: boolean } = {}
+	local function sayOnce(text: string)
+		if not said[text] then
+			said[text] = true
+			Speech.say(text)
+		end
+	end
 
 	local function refresh()
 		local section = currentSection and Sections.List[currentSection]
@@ -253,29 +307,25 @@ function TrickController.start()
 			return
 		end
 
-		local counter = ""
-		local trickName = ""
-		for _, trick in Tricks do
-			if trick.Section == currentSection then
-				trickName = trick.Name
-				counter = if Skills.isLearnt(player, trick.Id)
-					then "learnt"
-					else `{Skills.getReps(player, trick.Id)}/{Skills.REPS_TO_LEARN} to unlock the win pad`
-			end
-		end
-
 		if player:GetAttribute("WinReady") == currentSection then
-			title.Text = `{trickName} {counter}. Win ready: step on the pad for +{formatNumber(
-				section.Wins
-			)}`
+			title.Text = `🏆 +{formatNumber(getPayout(player, currentSection))}  ⬇️`
+			sayOnce("Well done! Follow the arrow to get your wins!")
 			return
 		end
 		local touchOnly = UserInputService.TouchEnabled and not UserInputService.MouseEnabled
-		local action = if touchOnly then "Tap the screen" else "Press E or click"
-		title.Text = `{action}: {trickName} ({counter})`
+		local action = if touchOnly then "👆" else "👆 E"
+		for _, trick in Tricks do
+			if trick.Section == currentSection then
+				local progress = if Skills.isLearnt(player, trick.Id)
+					then "✅"
+					else stars(Skills.getReps(player, trick.Id), Skills.REPS_TO_LEARN)
+				title.Text = `{action}  {trick.Icon}  {progress}`
+				sayOnce(`This is the {trick.Name:lower()}. Do it ten times to learn it!`)
+			end
+		end
 	end
 	player.AttributeChanged:Connect(function(name)
-		if name == "WinReady" or name:sub(1, 6) == "Skill_" then
+		if name == "WinReady" or name == "Aura" or name:sub(1, 6) == "Skill_" then
 			refresh()
 		end
 	end)

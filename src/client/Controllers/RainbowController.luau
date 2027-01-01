@@ -1,4 +1,4 @@
--- Cycles the color of rainbow leotards, on players and in the shop.
+-- Cycles the color of rainbow leotards, on players and in the shop, and rainbow pull-up bars.
 local CollectionService = game:GetService("CollectionService")
 local RunService = game:GetService("RunService")
 

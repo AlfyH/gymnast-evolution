@@ -114,7 +114,7 @@ local function setUpStand(stand: Instance)
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name = "BuyPrompt"
 	prompt.ObjectText = `{leotard.Name} Leotard`
-	prompt.ActionText = `Buy for {leotard.Cost} Wins`
+	prompt.ActionText = `🛒 Buy: 🏆 {leotard.Cost}`
 	prompt.HoldDuration = 0.5
 	prompt.RequiresLineOfSight = false
 	prompt.Triggered:Connect(function(player)

@@ -1,13 +1,11 @@
 -- Extra effects for tricks with Effects = true: a rainbow streak, a shower of sparkles and
 -- fireworks on the way, then a shockwave on landing.
-local Debris = game:GetService("Debris")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local TweenService = game:GetService("TweenService")
-local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Tricks = require(Shared:WaitForChild("Config"):WaitForChild("Tricks"))
+local LandingEffects = require(script.Parent.Parent:WaitForChild("LandingEffects"))
 
 local RAINBOW = ColorSequence.new({
 	ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 80, 120)),
@@ -16,6 +14,11 @@ local RAINBOW = ColorSequence.new({
 	ColorSequenceKeypoint.new(0.75, Color3.fromRGB(90, 170, 255)),
 	ColorSequenceKeypoint.new(1, Color3.fromRGB(200, 100, 255)),
 })
+local SHOCKWAVE_COLORS = {
+	Color3.fromHSV(1 / 3, 0.6, 1),
+	Color3.fromHSV(2 / 3, 0.6, 1),
+	Color3.fromHSV(1, 0.6, 1),
+}
 local FIREWORK_COUNT = 10
 
 local TrickEffectsController = {}
@@ -59,54 +62,9 @@ local function addBodyEffects(root: BasePart): { Instance }
 	return { top, bottom, trail, sparkles }
 end
 
-local function launchFirework(position: Vector3)
-	local anchor = Instance.new("Attachment")
-	anchor.WorldPosition = position
-	anchor.Parent = Workspace.Terrain
-	Debris:AddItem(anchor, 3)
-
-	local burst = Instance.new("ParticleEmitter")
-	burst.Enabled = false
-	burst.Color = ColorSequence.new(Color3.fromHSV(math.random(), 0.7, 1))
-	burst.Size = NumberSequence.new(1.6, 0)
-	burst.Lifetime = NumberRange.new(1, 1.8)
-	burst.Speed = NumberRange.new(18, 30)
-	burst.Drag = 2
-	burst.SpreadAngle = Vector2.new(180, 180)
-	burst.LightEmission = 1
-	burst.Parent = anchor
-	burst:Emit(45)
-end
-
-local function shockwave(position: Vector3)
-	for index = 1, 3 do
-		local ring = Instance.new("Part")
-		ring.Name = "Shockwave"
-		ring.Shape = Enum.PartType.Cylinder
-		ring.Size = Vector3.new(0.3, 2, 2)
-		ring.CFrame = CFrame.new(position - Vector3.yAxis * 2.5) * CFrame.Angles(0, 0, math.rad(90))
-		ring.Anchored = true
-		ring.CanCollide = false
-		ring.CanTouch = false
-		ring.CanQuery = false
-		ring.CastShadow = false
-		ring.Material = Enum.Material.Neon
-		ring.Color = Color3.fromHSV(index / 3, 0.6, 1)
-		ring.Transparency = 0.3
-		ring.Parent = Workspace
-
-		local width = 18 * index
-		TweenService:Create(ring, TweenInfo.new(0.4 + 0.2 * index, Enum.EasingStyle.Quad), {
-			Size = Vector3.new(0.3, width, width),
-			Transparency = 1,
-		}):Play()
-		Debris:AddItem(ring, 1.5)
-	end
-end
-
 local function watchCharacter(character: Model)
 	local effects: { Instance }? = nil
-	local landing: CFrame? = nil
+	local landing: CFrame? = nil -- nil if they are going to fall over
 
 	local function finishEffects()
 		if effects then
@@ -115,7 +73,7 @@ local function watchCharacter(character: Model)
 			end
 			effects = nil
 			if landing then
-				shockwave(landing.Position)
+				LandingEffects.shockwave(landing.Position, SHOCKWAVE_COLORS)
 			end
 		end
 	end
@@ -128,7 +86,8 @@ local function watchCharacter(character: Model)
 			if not hasEffects(character:GetAttribute("TrickId")) then
 				return
 			end
-			landing = character:GetAttribute("TrickTo") :: CFrame?
+			local falls = character:GetAttribute("TrickFalls") ~= nil
+			landing = if falls then nil else character:GetAttribute("TrickTo") :: CFrame?
 			local current = addBodyEffects(root)
 			effects = current
 
@@ -138,13 +97,14 @@ local function watchCharacter(character: Model)
 					if effects ~= current then
 						return
 					end
-					launchFirework(
+					LandingEffects.firework(
 						root.Position
 							+ Vector3.new(
 								math.random(-25, 25),
 								math.random(-5, 12),
 								math.random(-25, 25)
-							)
+							),
+						Color3.fromHSV(math.random(), 0.7, 1)
 					)
 				end
 			end)

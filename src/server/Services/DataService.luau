@@ -29,13 +29,17 @@ local RETRY_SECONDS = 1
 
 local STATS = { "Strength", "Wins" }
 
-type Upgrade = "Leotard" | "Bar"
+type Upgrade = "Leotard" | "Bar" | "Aura" | "Flourish" | "Trail"
 
 type Data = {
 	Strength: number,
 	Wins: number,
 	Leotard: number, -- best one owned, as a position in Config.Leotards (0 for none)
 	Bar: number, -- the same, for Config.Bars
+	Aura: number, -- the same, for Config.Auras
+	Flourish: number, -- the same, for Config.Flourishes
+	Trail: number, -- the same, for Config.Trails
+	FlourishInUse: number, -- which owned flourish to do on landing (0 for none)
 	Routine: string, -- trick Ids in order, separated by commas
 	Skills: { [string]: number }, -- trick Id -> times done, up to Skills.REPS_TO_LEARN
 }
@@ -132,11 +136,21 @@ local function setUpPlayer(player: Player)
 			Wins = saved.Wins or 0,
 			Leotard = saved.Leotard or 0,
 			Bar = saved.Bar or 0,
+			Aura = saved.Aura or 0,
+			Flourish = saved.Flourish or 0,
+			Trail = saved.Trail or 0,
+			FlourishInUse = math.min(saved.FlourishInUse or 0, saved.Flourish or 0),
 			Routine = saved.Routine or "",
 			Skills = saved.Skills or {},
 		},
 		bonus = if hasUnlimited(player) then UNLIMITED_AMOUNT else 0,
-		tiers = { Leotard = saved.Leotard or 0, Bar = saved.Bar or 0 },
+		tiers = {
+			Leotard = saved.Leotard or 0,
+			Bar = saved.Bar or 0,
+			Aura = saved.Aura or 0,
+			Flourish = saved.Flourish or 0,
+			Trail = saved.Trail or 0,
+		},
 		canSave = loaded,
 		changed = false,
 		saving = false,
@@ -154,6 +168,7 @@ local function setUpPlayer(player: Player)
 	for upgrade, tier in profile.tiers do
 		player:SetAttribute(upgrade, tier)
 	end
+	player:SetAttribute("FlourishInUse", profile.data.FlourishInUse)
 
 	-- Roblox shows values inside a folder named "leaderstats" on the player list.
 	local leaderstats = Instance.new("Folder")
@@ -219,6 +234,16 @@ function DataService.setRoutine(player: Player, routine: string)
 	end
 end
 
+-- Switches to a flourish the player owns, or to none with 0.
+function DataService.useFlourish(player: Player, tier: number)
+	local profile = profiles[player]
+	if profile and tier >= 0 and tier <= profile.tiers.Flourish then
+		profile.data.FlourishInUse = tier
+		profile.changed = true
+		player:SetAttribute("FlourishInUse", tier)
+	end
+end
+
 -- For testing: gives plenty of strength and wins until the player leaves or clears their stats.
 -- Buying is free meanwhile, and neither the extra amount nor the purchases are saved.
 function DataService.giveUnlimited(player: Player)
@@ -246,10 +271,11 @@ function DataService.clearStats(player: Player)
 			profile.tiers[upgrade] = owned
 			player:SetAttribute(upgrade, owned)
 		end
+		DataService.useFlourish(player, math.min(profile.data.FlourishInUse, profile.data.Flourish))
 	end
 end
 
--- The best one owned of an upgrade: its position in Config.Leotards or Config.Bars, or 0.
+-- The best one owned of an upgrade: its position in its Config list, or 0.
 function DataService.getTier(player: Player, upgrade: Upgrade): number
 	local profile = profiles[player]
 	return if profile then profile.tiers[upgrade] else 0

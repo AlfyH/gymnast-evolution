@@ -8,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local DataService = require(script.Parent.DataService)
 local Sections = require(ReplicatedStorage.Shared.Config.Sections)
 local formatNumber = require(ReplicatedStorage.Shared.formatNumber)
+local getPayout = require(ReplicatedStorage.Shared.getPayout)
 
 local PAD_TAG = "WinPad"
 local LOBBY_TAG = "LobbySpawn"
@@ -88,7 +89,7 @@ local function checkPlayer(player: Player, sectionNumber: number)
 	end
 	if isOnPad(root.Position, sectionNumber) then
 		setReady(player, nil)
-		DataService.addWins(player, Sections.List[sectionNumber].Wins)
+		DataService.addWins(player, getPayout(player, sectionNumber))
 		returnToLobby(character, root)
 	end
 end
@@ -107,13 +108,14 @@ local function addSign(pad: Instance)
 	gui.MaxDistance = 100
 
 	local label = Instance.new("TextLabel")
+	label.Name = "Text" -- WinPadController adds each player's aura bonus
 	label.Size = UDim2.fromScale(1, 1)
 	label.BackgroundTransparency = 1
 	label.TextColor3 = Color3.fromRGB(255, 215, 60)
 	label.TextStrokeTransparency = 0
 	label.Font = Enum.Font.GothamBold
 	label.TextScaled = true
-	label.Text = `+{formatNumber(section.Wins)} {if section.Wins == 1 then "Win" else "Wins"}`
+	label.Text = `🏆 +{formatNumber(section.Wins)}`
 	label.Parent = gui
 	gui.Parent = pad
 end

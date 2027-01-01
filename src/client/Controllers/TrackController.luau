@@ -7,6 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Sections = require(Shared:WaitForChild("Config"):WaitForChild("Sections"))
 
+local Tricks = require(Shared:WaitForChild("Config"):WaitForChild("Tricks"))
 local formatNumber = require(Shared:WaitForChild("formatNumber"))
 
 local GATE_TAG = "TrackGate"
@@ -53,7 +54,15 @@ function TrackController.start()
 		local open = strength.Value >= section.StrengthRequired
 		gate.CanCollide = not open
 		gate.Transparency = if open then 0.9 else 0.3
-		getSign(gate).Text = `{section.Name}\n{formatNumber(section.StrengthRequired)} strength`
+		local icon = ""
+		for _, trick in Tricks do
+			if trick.Section == number then
+				icon = trick.Icon
+			end
+		end
+		getSign(gate).Text = `{if open then "✅" else "🔒"} {icon}\n💪 {formatNumber(
+			section.StrengthRequired
+		)}\n{section.Name}`
 	end
 
 	local function updateAllGates()

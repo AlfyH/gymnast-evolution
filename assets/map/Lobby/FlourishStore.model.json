@@ -1,0 +1,4171 @@
+{
+ "ClassName": "Model",
+ "Children": [
+  {
+   "Name": "Floor",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     13,
+     0.3,
+     8
+    ],
+    "Color": [
+     1.0,
+     0.8824,
+     0.9333
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -2,
+       0.3,
+       -23
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "BackWall",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     13,
+     9,
+     0.4
+    ],
+    "Color": [
+     1.0,
+     0.7451,
+     0.3529
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -2,
+       4.9,
+       -26.7
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Counter",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     11,
+     3,
+     1.8
+    ],
+    "Color": [
+     0.1765,
+     0.4902,
+     0.9608
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -2,
+       1.9,
+       -19.6
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Tags": [
+     "FlourishStore"
+    ]
+   },
+   "Children": [
+    {
+     "Name": "TalkPrompt",
+     "ClassName": "ProximityPrompt",
+     "Properties": {
+      "ObjectText": "Freddie's Flourishes",
+      "ActionText": "\ud83d\udcac Talk to Freddie",
+      "MaxActivationDistance": 12,
+      "RequiresLineOfSight": false
+     }
+    }
+   ]
+  },
+  {
+   "Name": "CounterTop",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     11.8,
+     0.35,
+     2.5
+    ],
+    "Color": [
+     1.0,
+     0.9255,
+     0.6667
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -2,
+       3.55,
+       -19.5
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "CounterStripe",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1.1,
+     3,
+     0.08
+    ],
+    "Color": [
+     1.0,
+     0.9255,
+     0.6667
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -6.4,
+       1.9,
+       -18.68
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false
+   }
+  },
+  {
+   "Name": "CounterStripe",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1.1,
+     3,
+     0.08
+    ],
+    "Color": [
+     1.0,
+     0.9255,
+     0.6667
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -4.2,
+       1.9,
+       -18.68
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false
+   }
+  },
+  {
+   "Name": "CounterStripe",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1.1,
+     3,
+     0.08
+    ],
+    "Color": [
+     1.0,
+     0.9255,
+     0.6667
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -2.0,
+       1.9,
+       -18.68
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false
+   }
+  },
+  {
+   "Name": "CounterStripe",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1.1,
+     3,
+     0.08
+    ],
+    "Color": [
+     1.0,
+     0.9255,
+     0.6667
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.2,
+       1.9,
+       -18.68
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false
+   }
+  },
+  {
+   "Name": "CounterStripe",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1.1,
+     3,
+     0.08
+    ],
+    "Color": [
+     1.0,
+     0.9255,
+     0.6667
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       2.4,
+       1.9,
+       -18.68
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     1.8,
+     0.6
+    ],
+    "Color": [
+     1.0,
+     0.9255,
+     0.6667
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -8.1,
+       1.1,
+       -19.2
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     1.8,
+     0.6
+    ],
+    "Color": [
+     0.1765,
+     0.4902,
+     0.9608
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -8.1,
+       2.9000000000000004,
+       -19.2
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     1.8,
+     0.6
+    ],
+    "Color": [
+     1.0,
+     0.9255,
+     0.6667
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -8.1,
+       4.7,
+       -19.2
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     1.8,
+     0.6
+    ],
+    "Color": [
+     0.1765,
+     0.4902,
+     0.9608
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -8.1,
+       6.5,
+       -19.2
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     1.8,
+     0.6
+    ],
+    "Color": [
+     1.0,
+     0.9255,
+     0.6667
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -8.1,
+       8.3,
+       -19.2
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     1.8,
+     0.6
+    ],
+    "Color": [
+     1.0,
+     0.9255,
+     0.6667
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -8.1,
+       1.1,
+       -26.3
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     1.8,
+     0.6
+    ],
+    "Color": [
+     0.1765,
+     0.4902,
+     0.9608
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -8.1,
+       2.9000000000000004,
+       -26.3
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     1.8,
+     0.6
+    ],
+    "Color": [
+     1.0,
+     0.9255,
+     0.6667
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -8.1,
+       4.7,
+       -26.3
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     1.8,
+     0.6
+    ],
+    "Color": [
+     0.1765,
+     0.4902,
+     0.9608
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -8.1,
+       6.5,
+       -26.3
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     1.8,
+     0.6
+    ],
+    "Color": [
+     1.0,
+     0.9255,
+     0.6667
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -8.1,
+       8.3,
+       -26.3
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     1.8,
+     0.6
+    ],
+    "Color": [
+     1.0,
+     0.9255,
+     0.6667
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       4.1,
+       1.1,
+       -19.2
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     1.8,
+     0.6
+    ],
+    "Color": [
+     0.1765,
+     0.4902,
+     0.9608
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       4.1,
+       2.9000000000000004,
+       -19.2
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     1.8,
+     0.6
+    ],
+    "Color": [
+     1.0,
+     0.9255,
+     0.6667
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       4.1,
+       4.7,
+       -19.2
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     1.8,
+     0.6
+    ],
+    "Color": [
+     0.1765,
+     0.4902,
+     0.9608
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       4.1,
+       6.5,
+       -19.2
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     1.8,
+     0.6
+    ],
+    "Color": [
+     1.0,
+     0.9255,
+     0.6667
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       4.1,
+       8.3,
+       -19.2
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     1.8,
+     0.6
+    ],
+    "Color": [
+     1.0,
+     0.9255,
+     0.6667
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       4.1,
+       1.1,
+       -26.3
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     1.8,
+     0.6
+    ],
+    "Color": [
+     0.1765,
+     0.4902,
+     0.9608
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       4.1,
+       2.9000000000000004,
+       -26.3
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     1.8,
+     0.6
+    ],
+    "Color": [
+     1.0,
+     0.9255,
+     0.6667
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       4.1,
+       4.7,
+       -26.3
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     1.8,
+     0.6
+    ],
+    "Color": [
+     0.1765,
+     0.4902,
+     0.9608
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       4.1,
+       6.5,
+       -26.3
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.6,
+     1.8,
+     0.6
+    ],
+    "Color": [
+     1.0,
+     0.9255,
+     0.6667
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       4.1,
+       8.3,
+       -26.3
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Awning",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     2,
+     0.3,
+     9.2
+    ],
+    "Color": [
+     0.1765,
+     0.4902,
+     0.9608
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -8,
+       9.75,
+       -22.6
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0.9945218953682733,
+        -0.10452846326765347
+       ],
+       [
+        0,
+        0.10452846326765347,
+        0.9945218953682733
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Awning",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     2,
+     0.3,
+     9.2
+    ],
+    "Color": [
+     1.0,
+     0.9255,
+     0.6667
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -6,
+       9.75,
+       -22.6
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0.9945218953682733,
+        -0.10452846326765347
+       ],
+       [
+        0,
+        0.10452846326765347,
+        0.9945218953682733
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Awning",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     2,
+     0.3,
+     9.2
+    ],
+    "Color": [
+     0.1765,
+     0.4902,
+     0.9608
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -4,
+       9.75,
+       -22.6
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0.9945218953682733,
+        -0.10452846326765347
+       ],
+       [
+        0,
+        0.10452846326765347,
+        0.9945218953682733
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Awning",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     2,
+     0.3,
+     9.2
+    ],
+    "Color": [
+     1.0,
+     0.9255,
+     0.6667
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -2,
+       9.75,
+       -22.6
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0.9945218953682733,
+        -0.10452846326765347
+       ],
+       [
+        0,
+        0.10452846326765347,
+        0.9945218953682733
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Awning",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     2,
+     0.3,
+     9.2
+    ],
+    "Color": [
+     0.1765,
+     0.4902,
+     0.9608
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0,
+       9.75,
+       -22.6
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0.9945218953682733,
+        -0.10452846326765347
+       ],
+       [
+        0,
+        0.10452846326765347,
+        0.9945218953682733
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Awning",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     2,
+     0.3,
+     9.2
+    ],
+    "Color": [
+     1.0,
+     0.9255,
+     0.6667
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       2,
+       9.75,
+       -22.6
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0.9945218953682733,
+        -0.10452846326765347
+       ],
+       [
+        0,
+        0.10452846326765347,
+        0.9945218953682733
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Awning",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     2,
+     0.3,
+     9.2
+    ],
+    "Color": [
+     0.1765,
+     0.4902,
+     0.9608
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       4,
+       9.75,
+       -22.6
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0.9945218953682733,
+        -0.10452846326765347
+       ],
+       [
+        0,
+        0.10452846326765347,
+        0.9945218953682733
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "AwningDrip",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1.9,
+     0.9,
+     0.3
+    ],
+    "Color": [
+     0.1765,
+     0.4902,
+     0.9608
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -8,
+       9.05,
+       -18.05
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false
+   }
+  },
+  {
+   "Name": "AwningDrip",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1.9,
+     0.9,
+     0.3
+    ],
+    "Color": [
+     1.0,
+     0.9255,
+     0.6667
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -6,
+       9.05,
+       -18.05
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false
+   }
+  },
+  {
+   "Name": "AwningDrip",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1.9,
+     0.9,
+     0.3
+    ],
+    "Color": [
+     0.1765,
+     0.4902,
+     0.9608
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -4,
+       9.05,
+       -18.05
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false
+   }
+  },
+  {
+   "Name": "AwningDrip",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1.9,
+     0.9,
+     0.3
+    ],
+    "Color": [
+     1.0,
+     0.9255,
+     0.6667
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -2,
+       9.05,
+       -18.05
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false
+   }
+  },
+  {
+   "Name": "AwningDrip",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1.9,
+     0.9,
+     0.3
+    ],
+    "Color": [
+     0.1765,
+     0.4902,
+     0.9608
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0,
+       9.05,
+       -18.05
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false
+   }
+  },
+  {
+   "Name": "AwningDrip",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1.9,
+     0.9,
+     0.3
+    ],
+    "Color": [
+     1.0,
+     0.9255,
+     0.6667
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       2,
+       9.05,
+       -18.05
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false
+   }
+  },
+  {
+   "Name": "AwningDrip",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1.9,
+     0.9,
+     0.3
+    ],
+    "Color": [
+     0.1765,
+     0.4902,
+     0.9608
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       4,
+       9.05,
+       -18.05
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false
+   }
+  },
+  {
+   "Name": "SignBoard",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     11,
+     2.8,
+     0.4
+    ],
+    "Color": [
+     0.9216,
+     0.2941,
+     0.2745
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -2,
+       11.6,
+       -18.6
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   },
+   "Children": [
+    {
+     "Name": "SignGui",
+     "ClassName": "SurfaceGui",
+     "Properties": {
+      "Face": "Back",
+      "SizingMode": "PixelsPerStud",
+      "PixelsPerStud": 40,
+      "LightInfluence": 0
+     },
+     "Children": [
+      {
+       "Name": "Text",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BackgroundTransparency": 1,
+        "Text": "FREDDIE'S FLOURISHES",
+        "TextColor3": [
+         1,
+         1,
+         1
+        ],
+        "TextStrokeTransparency": 0,
+        "Font": "GothamBold",
+        "TextScaled": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "AuraJar",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1,
+     1.2,
+     1
+    ],
+    "Color": [
+     0.8824,
+     0.9412,
+     1.0
+    ],
+    "Material": "Glass",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -6.3,
+       4.35,
+       -19.7
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false,
+    "Transparency": 0.6
+   }
+  },
+  {
+   "Name": "AuraLight",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.7,
+     0.7,
+     0.7
+    ],
+    "Color": [
+     1.0,
+     0.4118,
+     0.7059
+    ],
+    "Material": "Neon",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -6.3,
+       4.3,
+       -19.7
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Ball",
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false
+   }
+  },
+  {
+   "Name": "AuraJar",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1,
+     1.2,
+     1
+    ],
+    "Color": [
+     0.8824,
+     0.9412,
+     1.0
+    ],
+    "Material": "Glass",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -5,
+       4.35,
+       -19.7
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false,
+    "Transparency": 0.6
+   }
+  },
+  {
+   "Name": "AuraLight",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.7,
+     0.7,
+     0.7
+    ],
+    "Color": [
+     0.3529,
+     0.9412,
+     0.7843
+    ],
+    "Material": "Neon",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -5,
+       4.3,
+       -19.7
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Ball",
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false
+   }
+  },
+  {
+   "Name": "AuraJar",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1,
+     1.2,
+     1
+    ],
+    "Color": [
+     0.8824,
+     0.9412,
+     1.0
+    ],
+    "Material": "Glass",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       1,
+       4.35,
+       -19.7
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false,
+    "Transparency": 0.6
+   }
+  },
+  {
+   "Name": "AuraLight",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.7,
+     0.7,
+     0.7
+    ],
+    "Color": [
+     1.0,
+     0.6667,
+     0.1569
+    ],
+    "Material": "Neon",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       1,
+       4.3,
+       -19.7
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Ball",
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false
+   }
+  },
+  {
+   "Name": "AuraJar",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1,
+     1.2,
+     1
+    ],
+    "Color": [
+     0.8824,
+     0.9412,
+     1.0
+    ],
+    "Material": "Glass",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       2.3,
+       4.35,
+       -19.7
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false,
+    "Transparency": 0.6
+   }
+  },
+  {
+   "Name": "AuraLight",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.7,
+     0.7,
+     0.7
+    ],
+    "Color": [
+     0.5882,
+     0.3529,
+     1.0
+    ],
+    "Material": "Neon",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       2.3,
+       4.3,
+       -19.7
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Ball",
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false
+   }
+  },
+  {
+   "Name": "ShelfLight",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.9,
+     0.9,
+     0.9
+    ],
+    "Color": [
+     1.0,
+     0.3529,
+     0.3529
+    ],
+    "Material": "Neon",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -6.4,
+       7.6,
+       -26.1
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Ball",
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false
+   }
+  },
+  {
+   "Name": "ShelfLight",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.9,
+     0.9,
+     0.9
+    ],
+    "Color": [
+     1.0,
+     0.7843,
+     0.2353
+    ],
+    "Material": "Neon",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -4.2,
+       7.6,
+       -26.1
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Ball",
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false
+   }
+  },
+  {
+   "Name": "ShelfLight",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.9,
+     0.9,
+     0.9
+    ],
+    "Color": [
+     0.4314,
+     0.902,
+     0.5098
+    ],
+    "Material": "Neon",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -2.0,
+       7.6,
+       -26.1
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Ball",
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false
+   }
+  },
+  {
+   "Name": "ShelfLight",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.9,
+     0.9,
+     0.9
+    ],
+    "Color": [
+     0.3137,
+     0.7451,
+     1.0
+    ],
+    "Material": "Neon",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       0.2,
+       7.6,
+       -26.1
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Ball",
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false
+   }
+  },
+  {
+   "Name": "ShelfLight",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.9,
+     0.9,
+     0.9
+    ],
+    "Color": [
+     0.7843,
+     0.4314,
+     1.0
+    ],
+    "Material": "Neon",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       2.4,
+       7.6,
+       -26.1
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Ball",
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false
+   }
+  },
+  {
+   "Name": "Shelf",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     11,
+     0.25,
+     1
+    ],
+    "Color": [
+     0.4392,
+     0.2588,
+     0.1882
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -2,
+       7,
+       -26.1
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false
+   }
+  },
+  {
+   "Name": "Stool",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     2.4,
+     1.3,
+     1.8
+    ],
+    "Color": [
+     0.4392,
+     0.2588,
+     0.1882
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -2,
+       1.1,
+       -22.2
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Freddie",
+   "ClassName": "Model",
+   "Children": [
+    {
+     "Name": "LeftLeg",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.684,
+       1.44,
+       0.684
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -2.36,
+         2.47,
+         -22.2
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "RightLeg",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.684,
+       1.44,
+       0.684
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -1.64,
+         2.47,
+         -22.2
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Torso",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.44,
+       1.44,
+       0.72
+      ],
+      "Color": [
+       1.0,
+       0.5098,
+       0.7255
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -2.0,
+         3.514,
+         -22.2
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "LeftArm",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.648,
+       1.44,
+       0.648
+      ],
+      "Color": [
+       0.9255,
+       0.7451,
+       0.6078
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -3.058,
+         3.514,
+         -22.2
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "RightArm",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.648,
+       1.44,
+       0.648
+      ],
+      "Color": [
+       0.9255,
+       0.7451,
+       0.6078
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -0.942,
+         3.514,
+         -22.2
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "Tags": [
+       "WavingArm"
+      ]
+     }
+    },
+    {
+     "Name": "Head",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.232,
+       1.144,
+       1.144
+      ],
+      "Color": [
+       0.9255,
+       0.7451,
+       0.6078
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -2.0,
+         4.806,
+         -22.2
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     },
+     "Children": [
+      {
+       "Name": "NameTag",
+       "ClassName": "BillboardGui",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           4,
+           0
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "StudsOffsetWorldSpace": [
+         0,
+         1.9,
+         0
+        ],
+        "MaxDistance": 80
+       },
+       "Children": [
+        {
+         "Name": "Text",
+         "ClassName": "TextLabel",
+         "Properties": {
+          "Size": {
+           "UDim2": [
+            [
+             1,
+             0
+            ],
+            [
+             1,
+             0
+            ]
+           ]
+          },
+          "BackgroundTransparency": 1,
+          "Text": "Freddie",
+          "TextColor3": [
+           1,
+           1,
+           1
+          ],
+          "TextStrokeTransparency": 0,
+          "Font": "GothamBold",
+          "TextScaled": true
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "Name": "Eye",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.158,
+       0.246,
+       0.053
+      ],
+      "Color": [
+       0.1569,
+       0.1176,
+       0.1569
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -2.2640000000000002,
+         4.894,
+         -21.619
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "Cheek",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.194,
+       0.106,
+       0.044
+      ],
+      "Color": [
+       0.9804,
+       0.549,
+       0.5882
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -2.4135999999999997,
+         4.656,
+         -21.624
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "SmileEnd",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.123,
+       0.079,
+       0.053
+      ],
+      "Color": [
+       0.6667,
+       0.1961,
+       0.2745
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -2.176,
+         4.568,
+         -21.619
+        ],
+        "orientation": [
+         [
+          0.766044443118978,
+          0.6427876096865393,
+          0
+         ],
+         [
+          -0.6427876096865393,
+          0.766044443118978,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "Eye",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.158,
+       0.246,
+       0.053
+      ],
+      "Color": [
+       0.1569,
+       0.1176,
+       0.1569
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -1.736,
+         4.894,
+         -21.619
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "Cheek",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.194,
+       0.106,
+       0.044
+      ],
+      "Color": [
+       0.9804,
+       0.549,
+       0.5882
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -1.5864,
+         4.656,
+         -21.624
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "SmileEnd",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.123,
+       0.079,
+       0.053
+      ],
+      "Color": [
+       0.6667,
+       0.1961,
+       0.2745
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -1.824,
+         4.568,
+         -21.619
+        ],
+        "orientation": [
+         [
+          0.766044443118978,
+          -0.6427876096865393,
+          0
+         ],
+         [
+          0.6427876096865393,
+          0.766044443118978,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "Smile",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.299,
+       0.079,
+       0.053
+      ],
+      "Color": [
+       0.6667,
+       0.1961,
+       0.2745
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -2.0,
+         4.524,
+         -21.619
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "HairTop",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.408,
+       0.308,
+       1.32
+      ],
+      "Color": [
+       0.4706,
+       0.2431,
+       0.149
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -2.0,
+         5.422,
+         -22.27
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "HairBack",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.408,
+       1.408,
+       0.264
+      ],
+      "Color": [
+       0.4706,
+       0.2431,
+       0.149
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -2.0,
+         4.85,
+         -22.834
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "HairSide",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.176,
+       1.144,
+       0.88
+      ],
+      "Color": [
+       0.4706,
+       0.2431,
+       0.149
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -2.6688,
+         4.894,
+         -22.42
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "HairSide",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.176,
+       1.144,
+       0.88
+      ],
+      "Color": [
+       0.4706,
+       0.2431,
+       0.149
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -1.3312,
+         4.894,
+         -22.42
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "Fringe",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.276,
+       0.264,
+       0.141
+      ],
+      "Color": [
+       0.4706,
+       0.2431,
+       0.149
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -2.0,
+         5.29,
+         -21.654
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "BunchTie",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.264,
+       0.264,
+       0.264
+      ],
+      "Color": [
+       1.0,
+       0.3529,
+       0.5882
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -2.8624,
+         5.114,
+         -22.288
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "Bunch",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.44,
+       0.44,
+       0.44
+      ],
+      "Color": [
+       0.4706,
+       0.2431,
+       0.149
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -3.0736,
+         4.85,
+         -22.288
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "BunchEnd",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.334,
+       0.334,
+       0.334
+      ],
+      "Color": [
+       0.4706,
+       0.2431,
+       0.149
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -3.144,
+         4.472,
+         -22.288
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "Bow",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.37,
+       0.299,
+       0.141
+      ],
+      "Color": [
+       1.0,
+       0.3529,
+       0.5882
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -2.2112,
+         5.668,
+         -21.936
+        ],
+        "orientation": [
+         [
+          0.9510565162951535,
+          -0.3090169943749474,
+          0
+         ],
+         [
+          0.3090169943749474,
+          0.9510565162951535,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "BunchTie",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.264,
+       0.264,
+       0.264
+      ],
+      "Color": [
+       1.0,
+       0.3529,
+       0.5882
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -1.1376,
+         5.114,
+         -22.288
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "Bunch",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.44,
+       0.44,
+       0.44
+      ],
+      "Color": [
+       0.4706,
+       0.2431,
+       0.149
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -0.9264000000000001,
+         4.85,
+         -22.288
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "BunchEnd",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.334,
+       0.334,
+       0.334
+      ],
+      "Color": [
+       0.4706,
+       0.2431,
+       0.149
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -0.8559999999999999,
+         4.472,
+         -22.288
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "Bow",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.37,
+       0.299,
+       0.141
+      ],
+      "Color": [
+       1.0,
+       0.3529,
+       0.5882
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -1.7888,
+         5.668,
+         -21.936
+        ],
+        "orientation": [
+         [
+          0.9510565162951535,
+          0.3090169943749474,
+          0
+         ],
+         [
+          -0.3090169943749474,
+          0.9510565162951535,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "BowKnot",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.158,
+       0.176,
+       0.176
+      ],
+      "Color": [
+       1.0,
+       0.8431,
+       0.3529
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -2.0,
+         5.642,
+         -21.918
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "Skirt",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.656,
+       0.504,
+       0.972
+      ],
+      "Color": [
+       1.0,
+       0.5098,
+       0.7255
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -2.0,
+         2.83,
+         -22.2
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "DressStar",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.36,
+       0.36,
+       0.072
+      ],
+      "Color": [
+       1.0,
+       0.8824,
+       0.3529
+      ],
+      "Material": "Neon",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -2.0,
+         3.73,
+         -21.826
+        ],
+        "orientation": [
+         [
+          0.7071067811865476,
+          -0.7071067811865475,
+          0
+         ],
+         [
+          0.7071067811865475,
+          0.7071067811865476,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,12 +1,16 @@
--- Covers each win pad with a solid block until the local player has learnt that section's
--- skill. Only affects this player's view; the server also checks before paying wins.
+-- Points a bouncing arrow at the win pad when it is ready. Covers each win pad with a solid block until the local player has learnt that section's
+-- skill, and shows what the pad pays them. Only affects this player's view; the server also checks before paying wins.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Skills = require(Shared:WaitForChild("Skills"))
 local Tricks = require(Shared:WaitForChild("Config"):WaitForChild("Tricks"))
+local formatNumber = require(Shared:WaitForChild("formatNumber"))
+local getPayout = require(Shared:WaitForChild("getPayout"))
+local stars = require(script.Parent.Parent:WaitForChild("stars"))
 
 local PAD_TAG = "WinPad"
 local COVER_NAME = "LockedCover"
@@ -46,9 +50,45 @@ local function createCover(pad: BasePart): Part
 	return cover
 end
 
+local function createArrow(pad: Instance): BillboardGui
+	local gui = Instance.new("BillboardGui")
+	gui.Name = "Arrow"
+	gui.Size = UDim2.fromScale(6, 6)
+	gui.AlwaysOnTop = true
+	local label = Instance.new("TextLabel")
+	label.Size = UDim2.fromScale(1, 1)
+	label.BackgroundTransparency = 1
+	label.TextScaled = true
+	label.Text = "⬇️"
+	label.Parent = gui
+	gui.Parent = pad
+	return gui
+end
+
+-- Bounces an arrow over the pad that is ready to pay the player.
+local function updateArrows(player: Player)
+	local ready = player:GetAttribute("WinReady")
+	for _, pad in CollectionService:GetTagged(PAD_TAG) do
+		local isReady = ready ~= nil and pad:GetAttribute("Section") == ready
+		local arrow = pad:FindFirstChild("Arrow") :: BillboardGui?
+		if isReady and not arrow then
+			arrow = createArrow(pad)
+		end
+		if arrow then
+			arrow.Enabled = isReady
+			arrow.StudsOffsetWorldSpace =
+				Vector3.new(0, 11 + math.abs(math.sin(os.clock() * 5)) * 2, 0)
+		end
+	end
+end
+
 function WinPadController.start()
 	local player = Players.LocalPlayer
 	player:WaitForChild("leaderstats") -- progress has loaded once this exists
+
+	RunService.Heartbeat:Connect(function()
+		updateArrows(player)
+	end)
 
 	local function updatePad(pad: Instance)
 		for _, trick in Tricks do
@@ -64,10 +104,24 @@ function WinPadController.start()
 				local sign = (cover or createCover(pad)):FindFirstChild("Sign") :: BillboardGui
 				local label = sign:FindFirstChild("Text") :: TextLabel
 				local reps = Skills.getReps(player, trick.Id)
-				label.Text = `Learn to unlock\n{trick.Name} {reps}/{Skills.REPS_TO_LEARN}`
+				label.Text = `🔒 {trick.Icon}\n{stars(reps, Skills.REPS_TO_LEARN)}`
 			end
 		end
 	end
+
+	local function updateSign(pad: Instance)
+		local label = pad:WaitForChild("Sign"):WaitForChild("Text") :: TextLabel
+		local payout = getPayout(player, pad:GetAttribute("Section") :: number)
+		label.Text = `🏆 +{formatNumber(payout)}`
+	end
+	local function updateSigns()
+		for _, pad in CollectionService:GetTagged(PAD_TAG) do
+			task.spawn(updateSign, pad)
+		end
+	end
+	CollectionService:GetInstanceAddedSignal(PAD_TAG):Connect(updateSign)
+	player:GetAttributeChangedSignal("Aura"):Connect(updateSigns)
+	updateSigns()
 
 	CollectionService:GetInstanceAddedSignal(PAD_TAG):Connect(updatePad)
 	player.AttributeChanged:Connect(function(name)

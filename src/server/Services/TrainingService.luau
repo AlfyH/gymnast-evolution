@@ -125,12 +125,14 @@ local function startTraining(player: Player, bar: BasePart)
 	end)
 
 	task.spawn(function()
+		local count = 0
 		while true do
 			task.wait(TrainingConfig.SecondsPerRep)
 			if sessions[player] ~= session then
 				return
 			end
-			local amount = BarService.getStrengthPerRep(player)
+			count += 1
+			local amount = BarService.getStrengthForRep(player, count)
 				* LeotardService.getMultiplier(player)
 			DataService.addStrength(player, amount)
 		end
@@ -145,8 +147,8 @@ local function setUpBar(bar: Instance)
 
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.ObjectText = "Pull-up bar"
-	prompt.ActionText = "Train"
-	prompt.MaxActivationDistance = 10
+	prompt.ActionText = "💪 Train"
+	prompt.MaxActivationDistance = 8 -- so that it can't be reached from the freestyle mat
 	prompt.RequiresLineOfSight = false
 	prompt.Triggered:Connect(function(player)
 		startTraining(player, bar)

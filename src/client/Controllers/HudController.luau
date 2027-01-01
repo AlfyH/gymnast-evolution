@@ -1,8 +1,10 @@
--- On-screen display: strength and win totals, and a hint while training.
+-- On-screen display: strength and win totals, a hint while training, and a button that turns
+-- reading aloud on and off.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
+local Speech = require(script.Parent.Parent:WaitForChild("Speech"))
 local formatNumber = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("formatNumber"))
 
 local HudController = {}
@@ -32,6 +34,25 @@ local function createLabel(
 	return label
 end
 
+local function createSpeechButton(gui: ScreenGui)
+	local button = Instance.new("TextButton")
+	button.Name = "SpeechButton"
+	button.Position = UDim2.new(0, 12, 0.35, -62) -- above the Skills button
+	button.Size = UDim2.fromOffset(54, 54)
+	button.BackgroundColor3 = Color3.fromRGB(30, 30, 45)
+	button.BackgroundTransparency = 0.25
+	button.TextSize = 30
+	button.Text = "🔊"
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 12)
+	corner.Parent = button
+	button.Activated:Connect(function()
+		Speech.setEnabled(not Speech.isEnabled())
+		button.Text = if Speech.isEnabled() then "🔊" else "🔇"
+	end)
+	button.Parent = gui
+end
+
 function HudController.start()
 	local player = Players.LocalPlayer
 
@@ -41,13 +62,14 @@ function HudController.start()
 	gui.Parent = player:WaitForChild("PlayerGui")
 
 	local statsLabel = createLabel(gui, "Stats", UDim2.new(0.5, 0, 0, 10), 44)
+	createSpeechButton(gui)
 	local hintLabel = createLabel(gui, "Hint", UDim2.new(0.5, 0, 0, 60), 32)
-	hintLabel.Text = "Jump to get off the bar"
+	hintLabel.Text = "⬆️ Jump to get off"
 	hintLabel.Visible = false
 
 	-- Set by the server if this player's progress could not be loaded.
 	local warningLabel = createLabel(gui, "SaveWarning", UDim2.new(0.5, 0, 0, 100), 32)
-	warningLabel.Text = "Progress isn't saving. Try rejoining."
+	warningLabel.Text = "⚠️ 💾 Not saving. Try rejoining."
 	warningLabel.TextColor3 = Color3.fromRGB(255, 130, 130)
 	local function updateWarning()
 		warningLabel.Visible = player:GetAttribute("NotSaving") == true
@@ -64,8 +86,7 @@ function HudController.start()
 	local strength = leaderstats:WaitForChild("Strength") :: IntValue
 	local wins = leaderstats:WaitForChild("Wins") :: IntValue
 	local function update()
-		statsLabel.Text =
-			`Strength: {formatNumber(strength.Value)}   Wins: {formatNumber(wins.Value)}`
+		statsLabel.Text = `💪 {formatNumber(strength.Value)}     🏆 {formatNumber(wins.Value)}`
 	end
 	strength.Changed:Connect(update)
 	wins.Changed:Connect(update)

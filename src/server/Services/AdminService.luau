@@ -7,6 +7,7 @@ local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage.Shared
 local DataService = require(script.Parent.DataService)
+local TrailService = require(script.Parent.TrailService)
 local Skills = require(Shared.Skills)
 local Tricks = require(Shared.Config.Tricks)
 
@@ -15,18 +16,9 @@ local PAD_REACH = 8 -- how far above the pad still counts as being on it
 local WINS_PER_STEP = 100
 local STRENGTH_PER_STEP = 100
 local SKILL_REPS_PER_STEP = 10
-local MIN_SPEED = 2
-local MAX_SPEED = 256
 
 local AdminService = {}
-local speeds: { [Player]: number } = {} -- set by the pads, and kept after respawning
 local standingOn: { [Player]: BasePart } = {}
-
-local function multiplySpeed(player: Player, humanoid: Humanoid, factor: number)
-	local speed = math.clamp(humanoid.WalkSpeed * factor, MIN_SPEED, MAX_SPEED)
-	speeds[player] = speed
-	humanoid.WalkSpeed = speed
-end
 
 -- Counts towards the skill of the track section in the pad's "Section" attribute.
 local function addSkillReps(player: Player, pad: BasePart)
@@ -42,8 +34,8 @@ local function addSkillReps(player: Player, pad: BasePart)
 	end
 end
 
-local ACTIONS: { [string]: (Player, Humanoid, BasePart) -> () } = {
-	AddSkillReps = function(player, _, pad)
+local ACTIONS: { [string]: (Player, BasePart) -> () } = {
+	AddSkillReps = function(player, pad)
 		addSkillReps(player, pad)
 	end,
 	ClearStats = function(player)
@@ -63,11 +55,11 @@ local ACTIONS: { [string]: (Player, Humanoid, BasePart) -> () } = {
 			DataService.addSkillRep(player, trick.Id, Skills.REPS_TO_LEARN)
 		end
 	end,
-	DoubleSpeed = function(player, humanoid)
-		multiplySpeed(player, humanoid, 2)
+	DoubleSpeed = function(player)
+		TrailService.multiplySpeed(player, 2)
 	end,
-	HalveSpeed = function(player, humanoid)
-		multiplySpeed(player, humanoid, 0.5)
+	HalveSpeed = function(player)
+		TrailService.multiplySpeed(player, 0.5)
 	end,
 }
 
@@ -102,7 +94,7 @@ local function checkPlayer(player: Player)
 	if pad and standingOn[player] ~= pad then
 		local action = ACTIONS[pad:GetAttribute("Action") :: string]
 		if action then
-			action(player, humanoid, pad)
+			action(player, pad)
 		end
 	end
 	standingOn[player] = pad
@@ -110,12 +102,6 @@ end
 
 local function watchPlayer(player: Player)
 	player:SetAttribute("Admin", DataService.isAdmin(player)) -- AdminController reads this
-	player.CharacterAdded:Connect(function(character)
-		local humanoid = character:WaitForChild("Humanoid") :: Humanoid
-		if speeds[player] then
-			humanoid.WalkSpeed = speeds[player]
-		end
-	end)
 end
 
 function AdminService.start()
@@ -124,7 +110,6 @@ function AdminService.start()
 		watchPlayer(player)
 	end
 	Players.PlayerRemoving:Connect(function(player)
-		speeds[player] = nil
 		standingOn[player] = nil
 	end)
 

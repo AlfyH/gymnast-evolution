@@ -203,6 +203,55 @@ local DEFAULT: TrickAnimation = {
 	Keyframes = { { Time = 0, Pose = STAND }, { Time = 1, Pose = STAND } },
 }
 
+-- Falling over instead of sticking the landing: sits down hard, rolls onto the back, then gets
+-- up. Time runs from touching down (0) to standing again (1). Tilt leans the body back in
+-- degrees, and Drop is how far the hips come down: 1 is lying on the floor.
+local FALL: { { Time: number, Pose: { [string]: number }, Tilt: number, Drop: number } } = {
+	{
+		Time = 0.1,
+		Pose = { Arms = 60, ArmsOut = 70, Legs = 30, Knees = 45, Waist = 15 },
+		Tilt = 4,
+		Drop = 0.07,
+	},
+	{
+		Time = 0.25,
+		Pose = { Arms = -45, ArmsOut = 25, Legs = 95, Knees = 30, Waist = 10, Neck = 10 },
+		Tilt = 14,
+		Drop = 0.67,
+	},
+	{
+		Time = 0.38,
+		Pose = { ArmsOut = 85, Legs = 45, Knees = 35, LegsOut = 12, Neck = 15 },
+		Tilt = 80,
+		Drop = 1,
+	},
+	{
+		Time = 0.62,
+		Pose = { ArmsOut = 75, Legs = 22, Knees = 28, LegsOut = 12, Neck = 5 },
+		Tilt = 80,
+		Drop = 1,
+	},
+	{
+		Time = 0.72,
+		Pose = { Arms = 45, ArmsOut = 20, Legs = 95, Knees = 70, Waist = 25 },
+		Tilt = 25,
+		Drop = 0.7,
+	},
+	{
+		Time = 0.8,
+		Pose = { Arms = 75, Legs = 110, Knees = 110, Waist = 30, Neck = -10 },
+		Tilt = 0,
+		Drop = 0.56,
+	},
+	{
+		Time = 0.9,
+		Pose = { Arms = 20, Legs = 55, Knees = 85, Waist = 25 },
+		Tilt = 0,
+		Drop = 0.23,
+	},
+	{ Time = 1, Pose = STAND, Tilt = 0, Drop = 0 },
+}
+
 local TrickAnimations = {}
 
 local function smooth(alpha: number): number
@@ -232,6 +281,36 @@ function TrickAnimations.sample(trickId: string, time: number): (Pose, number)
 
 	local flight = (time - animation.Takeoff) / (animation.Landing - animation.Takeoff)
 	return pose, math.clamp(flight, 0, 1)
+end
+
+-- When a trick's feet touch down, from 0 to 1.
+function TrickAnimations.getLanding(trickId: string): number
+	return (animations[trickId] or DEFAULT).Landing
+end
+
+-- The pose, tilt and drop at a time from 0 to 1 during a fall after a trick (see FALL).
+function TrickAnimations.sampleFall(trickId: string, time: number): (Pose, number, number)
+	local landing = TrickAnimations.sample(trickId, TrickAnimations.getLanding(trickId))
+	local before = { Time = 0, Pose = landing :: any, Tilt = 0, Drop = 0 }
+	local after = FALL[#FALL]
+	for _, keyframe in FALL do
+		if time <= keyframe.Time then
+			after = keyframe
+			break
+		end
+		before = keyframe
+	end
+	local length = math.max(after.Time - before.Time, 0.001)
+	local alpha = smooth(math.clamp((time - before.Time) / length, 0, 1))
+
+	local pose: any = {}
+	for _, field in FIELDS do
+		local from, to = before.Pose[field] or 0, after.Pose[field] or 0
+		pose[field] = from + (to - from) * alpha
+	end
+	return pose,
+		before.Tilt + (after.Tilt - before.Tilt) * alpha,
+		before.Drop + (after.Drop - before.Drop) * alpha
 end
 
 return TrickAnimations

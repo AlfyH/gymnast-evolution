@@ -2,6 +2,7 @@
 export type Trick = {
 	Id: string,
 	Name: string,
+	Icon: string, -- stands for the trick everywhere, for players who can't read
 	Section: number, -- position in Sections.List
 	Seconds: number,
 	Height: number, -- studs the body rises at the top of the trick
@@ -14,6 +15,7 @@ local Tricks: { Trick } = {
 	{
 		Id = "Cartwheel",
 		Name = "Cartwheel",
+		Icon = "🤸",
 		Section = 1,
 		Seconds = 1.1,
 		Height = 0.2,
@@ -23,6 +25,7 @@ local Tricks: { Trick } = {
 	{
 		Id = "FrontHandspring",
 		Name = "Front Handspring",
+		Icon = "🐰",
 		Section = 2,
 		Seconds = 1.1,
 		Height = 0,
@@ -32,6 +35,7 @@ local Tricks: { Trick } = {
 	{
 		Id = "Backflip",
 		Name = "Backflip",
+		Icon = "🐬",
 		Section = 3,
 		Seconds = 1.25,
 		Height = 5,
@@ -41,6 +45,7 @@ local Tricks: { Trick } = {
 	{
 		Id = "FullTwist",
 		Name = "Full Twist",
+		Icon = "🌀",
 		Section = 4,
 		Seconds = 1.5,
 		Height = 6.5,
@@ -50,6 +55,7 @@ local Tricks: { Trick } = {
 	{
 		Id = "DoubleDouble",
 		Name = "Double Double",
+		Icon = "🦋",
 		Section = 5,
 		Seconds = 1.9,
 		Height = 9,
@@ -59,6 +65,7 @@ local Tricks: { Trick } = {
 	{
 		Id = "DoubleLayout",
 		Name = "Double Layout",
+		Icon = "🦅",
 		Section = 6,
 		Seconds = 2,
 		Height = 11,
@@ -68,6 +75,7 @@ local Tricks: { Trick } = {
 	{
 		Id = "TripleBack",
 		Name = "Triple Backflip",
+		Icon = "🐵",
 		Section = 7,
 		Seconds = 2.3,
 		Height = 14,
@@ -77,6 +85,7 @@ local Tricks: { Trick } = {
 	{
 		Id = "QuadTwist",
 		Name = "Quad Twist",
+		Icon = "🌪️",
 		Section = 8,
 		Seconds = 2.4,
 		Height = 16,
@@ -86,6 +95,7 @@ local Tricks: { Trick } = {
 	{
 		Id = "TripleTriple",
 		Name = "Triple Triple",
+		Icon = "🚀",
 		Section = 9,
 		Seconds = 3,
 		Height = 24,
@@ -95,6 +105,7 @@ local Tricks: { Trick } = {
 	{
 		Id = "SugarRushSupernova",
 		Name = "SUGAR RUSH SUPERNOVA",
+		Icon = "🌈",
 		Section = 10,
 		Seconds = 6,
 		Height = 65,

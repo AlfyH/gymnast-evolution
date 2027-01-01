@@ -12,6 +12,7 @@ local Skills = require(Shared:WaitForChild("Skills"))
 local TrickFloor = require(Shared:WaitForChild("TrickFloor"))
 local Tricks = require(Shared:WaitForChild("Config"):WaitForChild("Tricks"))
 local RoutineBuilder = require(script.Parent.Parent:WaitForChild("RoutineBuilder"))
+local Speech = require(script.Parent.Parent:WaitForChild("Speech"))
 local SkillWheel = require(script.Parent.Parent:WaitForChild("SkillWheel"))
 local performTrick = Shared:WaitForChild("Remotes"):WaitForChild("PerformTrick") :: RemoteEvent
 local runRoutine = Shared:WaitForChild("Remotes"):WaitForChild("RunRoutine") :: RemoteEvent
@@ -36,13 +37,13 @@ local function createTitle(gui: ScreenGui): TextLabel
 	title.Name = "Title"
 	title.AnchorPoint = Vector2.new(0.5, 0)
 	title.Position = UDim2.new(0.5, 0, 0, 60)
-	title.Size = UDim2.fromOffset(0, 32)
+	title.Size = UDim2.fromOffset(0, 44)
 	title.AutomaticSize = Enum.AutomaticSize.X
 	title.BackgroundColor3 = Color3.fromRGB(30, 30, 45)
 	title.BackgroundTransparency = 0.25
 	title.TextColor3 = Color3.new(1, 1, 1)
 	title.Font = Enum.Font.GothamBold
-	title.TextSize = 16
+	title.TextSize = 24
 
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius = UDim.new(0, 10)
@@ -66,8 +67,8 @@ local function createTouchButton(gui: ScreenGui): TextButton
 	button.BackgroundColor3 = Color3.fromRGB(235, 80, 150)
 	button.TextColor3 = Color3.new(1, 1, 1)
 	button.Font = Enum.Font.GothamBold
-	button.TextSize = 15
-	button.Text = "Hold and\ndrag"
+	button.TextSize = 32
+	button.Text = "👆\n🤸"
 	button.Visible = UserInputService.TouchEnabled
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius = UDim.new(1, 0)
@@ -96,6 +97,7 @@ function FreestyleController.start()
 	local touchButton = createTouchButton(gui)
 	local hold: Hold? = nil
 	local lastTrickId: string? = nil
+	local explained = false -- whether the instructions have been read aloud
 
 	local function cancelHold()
 		if hold and hold.wheel then
@@ -128,15 +130,15 @@ function FreestyleController.start()
 	local function updateTitle()
 		local routineStep = player:GetAttribute("RoutineStep")
 		if routineStep then
-			title.Text = `Routine {routineStep}`
+			title.Text = `▶️ {routineStep}`
 		elseif player:GetAttribute("NextTricks") then
-			title.Text = `Next: {player:GetAttribute("NextTricks")}`
+			title.Text = `➡️ {player:GetAttribute("NextTricks")}`
 		elseif #getLearnt() == 0 then
-			title.Text = `Do a skill {Skills.REPS_TO_LEARN} times in the arena to use it here`
+			title.Text = "🔒 🤸 ⭐⭐⭐"
 		elseif UserInputService.TouchEnabled and not UserInputService.MouseEnabled then
-			title.Text = "Hold the pink button, drag to a skill and let go"
+			title.Text = "👆 ➡️ 🤸"
 		else
-			title.Text = "Hold the mouse or E, drag to a skill and let go"
+			title.Text = "👆 E ➡️ 🤸"
 		end
 	end
 
@@ -147,11 +149,11 @@ function FreestyleController.start()
 
 	local function openWheel(current: Hold)
 		if not current.wheel then
-			local names = {}
+			local items = {}
 			for index, trick in current.learnt do
-				names[index] = trick.Name
+				items[index] = { id = trick.Id, name = trick.Name, icon = trick.Icon }
 			end
-			current.wheel = SkillWheel.open(gui, names, current.start)
+			current.wheel = SkillWheel.open(gui, items, current.start)
 		end
 	end
 
@@ -212,6 +214,14 @@ function FreestyleController.start()
 		local root = character and character:FindFirstChild("HumanoidRootPart")
 		local floor = if root and root:IsA("BasePart") then TrickFloor.find(root.Position) else nil
 		gui.Enabled = floor ~= nil and TrickFloor.isFreestyle(floor)
+		if gui.Enabled and not explained then
+			explained = true
+			Speech.say(
+				if #getLearnt() > 0
+					then "Hold, drag to a picture, and let go!"
+					else "Learn a skill in the candy arena first, then do it here!"
+			)
+		end
 		if hold and not gui.Enabled then
 			cancelHold() -- walked off the mat
 		end

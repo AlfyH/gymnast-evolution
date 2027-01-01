@@ -31,7 +31,7 @@ local function createButton(parent: Instance, text: string, color: Color3): Text
 	button.Text = text
 	addCorner(button)
 	local limit = Instance.new("UITextSizeConstraint")
-	limit.MaxTextSize = 15
+	limit.MaxTextSize = 26
 	limit.Parent = button
 	local padding = Instance.new("UIPadding")
 	padding.PaddingLeft = UDim.new(0, 6)
@@ -62,7 +62,8 @@ local function createPanel(gui: ScreenGui): (Frame, TextLabel, Frame)
 	heading.BackgroundTransparency = 1
 	heading.TextColor3 = Color3.new(1, 1, 1)
 	heading.Font = Enum.Font.GothamBold
-	heading.TextSize = 16
+	heading.TextSize = 22
+	heading.TextTruncate = Enum.TextTruncate.AtEnd
 	heading.TextXAlignment = Enum.TextXAlignment.Left
 	heading.Parent = panel
 
@@ -94,23 +95,23 @@ function RoutineBuilder.create(
 )
 	local routine: { string } = {} -- trick Ids, in order
 
-	local openButton = createButton(gui, "Routine", PINK)
+	local openButton = createButton(gui, "▶️ 🤸🐬", PINK)
 	openButton.Position = UDim2.new(0, 12, 0.35, 52) -- under the Skills button
 	openButton.Size = UDim2.fromOffset(84, 44)
 
 	local panel, heading, blocks = createPanel(gui)
 
-	local closeButton = createButton(panel, "X", GREY)
+	local closeButton = createButton(panel, "❌", GREY)
 	closeButton.AnchorPoint = Vector2.new(1, 0)
 	closeButton.Position = UDim2.new(1, -8, 0, 8)
 	closeButton.Size = UDim2.fromOffset(36, 32)
 
-	local clearButton = createButton(panel, "Clear", GREY)
+	local clearButton = createButton(panel, "🗑️", GREY)
 	clearButton.AnchorPoint = Vector2.new(0, 1)
 	clearButton.Position = UDim2.new(0, 12, 1, -10)
 	clearButton.Size = UDim2.new(0.3, -12, 0, 40)
 
-	local runButton = createButton(panel, "Run routine", GREEN)
+	local runButton = createButton(panel, "▶️", GREEN)
 	runButton.AnchorPoint = Vector2.new(1, 1)
 	runButton.Position = UDim2.new(1, -12, 1, -10)
 	runButton.Size = UDim2.new(0.7, -18, 0, 40)
@@ -122,26 +123,32 @@ function RoutineBuilder.create(
 			local button = trickButtons[trick.Id]
 			local place = table.find(routine, trick.Id)
 			if not Skills.isLearnt(player, trick.Id) then
-				local reps = Skills.getReps(player, trick.Id)
-				button.Text = `{trick.Name}\nLearn {reps}/{Skills.REPS_TO_LEARN}`
+				button.Text = `🔒\n{trick.Icon}`
 				button.BackgroundColor3 = LOCKED
 			elseif place then
-				button.Text = `{place}\n{trick.Name}`
+				button.Text = `{trick.Icon}\n{place}`
 				button.BackgroundColor3 = PINK
 			else
-				button.Text = trick.Name
+				button.Text = trick.Icon
 				button.BackgroundColor3 = BLUE
 			end
 			button.TextTransparency = if Skills.isLearnt(player, trick.Id) then 0 else 0.4
 		end
+		local icons = {}
+		for _, trick in Tricks do
+			local place = table.find(routine, trick.Id)
+			if place then
+				icons[place] = trick.Icon
+			end
+		end
 		heading.Text = if #routine > 0
-			then `Routine: {#routine} {if #routine == 1 then "skill" else "skills"}`
-			else "Tap skills in the order you want to do them"
+			then table.concat(icons, "➡️")
+			else "👆 1️⃣ 2️⃣ 3️⃣"
 		runButton.BackgroundColor3 = if #routine > 0 then GREEN else GREY
 	end
 
 	for index, trick in Tricks do
-		local button = createButton(blocks, trick.Name, BLUE)
+		local button = createButton(blocks, trick.Icon, BLUE)
 		button.LayoutOrder = index
 		button.TextWrapped = true
 		button.Activated:Connect(function()

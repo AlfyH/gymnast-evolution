@@ -22,6 +22,8 @@ local LINK_IN = 0.06
 local QUEUE_FROM = 0.5
 -- The most tricks that can be waiting to follow the current one on the freestyle mat.
 local MAX_QUEUED = 3
+-- Extra time to fall over and get up again after a trick that hasn't been learnt yet.
+local FALL_SECONDS = 1.3
 
 type Performance = {
 	trick: Tricks.Trick,
@@ -36,9 +38,9 @@ local performing: { [Player]: Performance } = {}
 local function showQueue(player: Player, queue: { Tricks.Trick })
 	local names = {}
 	for index, trick in queue do
-		names[index] = trick.Name
+		names[index] = trick.Icon
 	end
-	player:SetAttribute("NextTricks", if #names > 0 then table.concat(names, ", ") else nil)
+	player:SetAttribute("NextTricks", if #names > 0 then table.concat(names, " ") else nil)
 end
 
 local function findSectionTrick(player: Player, sectionNumber: number): Tricks.Trick?
@@ -98,13 +100,15 @@ local function findYaw(floor: BasePart, position: Vector3, yaw: number, trick: T
 end
 
 -- Does tricks one after another without stopping. Calls onLanded after each one with the landing
--- spot. adjustLanding can move each landing spot, given the start and the landing.
+-- spot. adjustLanding can move each landing spot, given the start and the landing. With falls, the
+-- player falls over after the first trick.
 local function performTricks(
 	player: Player,
 	floor: BasePart,
 	tricks: { Tricks.Trick },
 	onLanded: (Vector3) -> (),
-	adjustLanding: ((Vector3, Vector3) -> Vector3)?
+	adjustLanding: ((Vector3, Vector3) -> Vector3)?,
+	falls: boolean?
 )
 	local character = player.Character
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
@@ -134,7 +138,7 @@ local function performTricks(
 		local trick = tricks[index]
 		local isLinked = index > 1
 		if performance.isRoutine then
-			player:SetAttribute("RoutineStep", `{index}/{#tricks}: {trick.Name}`)
+			player:SetAttribute("RoutineStep", `{trick.Icon} {index}/{#tricks}`)
 		end
 		if performance.isRoutine or isLinked then
 			yaw = findYaw(floor, position, yaw, trick)
@@ -157,12 +161,17 @@ local function performTricks(
 		character:SetAttribute("TrickFrom", from)
 		character:SetAttribute("TrickTo", to)
 		character:SetAttribute("TrickId", trick.Id)
+		character:SetAttribute("TrickFalls", if falls and not isLinked then FALL_SECONDS else nil)
 		character:SetAttribute("TrickStart", performance.startTime)
 		root.CFrame = to
 
-		task.wait(trick.Seconds * LINK_OUT - skipped)
-		if index == #tricks and #performance.queue == 0 then
-			task.wait(trick.Seconds * (1 - LINK_OUT)) -- nothing to link to, so stand up
+		if falls and not isLinked then
+			task.wait(trick.Seconds + FALL_SECONDS)
+		else
+			task.wait(trick.Seconds * LINK_OUT - skipped)
+			if index == #tricks and #performance.queue == 0 then
+				task.wait(trick.Seconds * (1 - LINK_OUT)) -- nothing to link to, so stand up
+			end
 		end
 		if not isAlive() then
 			break
@@ -183,7 +192,7 @@ local function performTricks(
 	performing[player] = nil
 	showQueue(player, {})
 	player:SetAttribute("RoutineStep", nil)
-	for _, name in { "TrickStart", "TrickId", "TrickFrom", "TrickTo" } do
+	for _, name in { "TrickStart", "TrickFalls", "TrickId", "TrickFrom", "TrickTo" } do
 		character:SetAttribute(name, nil)
 	end
 	root.Anchored = false
@@ -247,6 +256,8 @@ local function onPerformTrick(player: Player, trickId: unknown)
 	if sectionNumber then
 		local trick = findSectionTrick(player, sectionNumber)
 		if trick then
+			-- They stay on their feet from the go that learns it.
+			local falls = Skills.getReps(player, trick.Id) + 1 < Skills.REPS_TO_LEARN
 			performTricks(player, floor, { trick }, function(position)
 				rewardSectionTrick(player, trick, position)
 			end, function(start, landing)
@@ -255,7 +266,7 @@ local function onPerformTrick(player: Player, trickId: unknown)
 					return landing
 				end
 				return WinService.keepOffPad(sectionNumber, start, landing)
-			end)
+			end, falls)
 		end
 	elseif TrickFloor.isFreestyle(floor) then
 		local trick = findLearntTrick(player, trickId)

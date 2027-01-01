@@ -12,9 +12,14 @@ local STAND_TAG = "BarUpgrade"
 
 local BarService = {}
 
-function BarService.getStrengthPerRep(player: Player): number
+-- Strength from one pull-up. count is how many the player has done in a row, including it.
+function BarService.getStrengthForRep(player: Player, count: number): number
 	local bar = Bars[DataService.getTier(player, "Bar")]
-	return if bar then bar.StrengthPerRep else TrainingConfig.StrengthPerRep
+	if not bar then
+		return TrainingConfig.StrengthPerRep
+	end
+	local isPowerRep = count % TrainingConfig.PowerRepEvery == 0
+	return bar.StrengthPerRep * (if isPowerRep then bar.PowerRep or 1 else 1)
 end
 
 local function buyNext(player: Player)
@@ -29,7 +34,7 @@ local function setUpStand(stand: Instance)
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name = "BuyPrompt"
 	prompt.ObjectText = "Pull-up bar"
-	prompt.ActionText = "Upgrade"
+	prompt.ActionText = "🛒 Upgrade"
 	prompt.HoldDuration = 0.5
 	prompt.RequiresLineOfSight = false
 	prompt.Triggered:Connect(buyNext)

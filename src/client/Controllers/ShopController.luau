@@ -56,17 +56,17 @@ function ShopController.start()
 		local canAfford = wins.Value >= leotard.Cost
 		local status, color
 		if tier == worn then
-			status, color = "Wearing", GREEN
+			status, color = "✅ 👕", GREEN
 		elseif tier < worn then
-			status, color = "Owned", GREEN
+			status, color = "✅", GREEN
 		elseif isNext then
-			status, color = `{leotard.Cost} Wins`, if canAfford then WHITE else RED
+			status, color = `🏆 {leotard.Cost}`, if canAfford then WHITE else RED
 		else
-			status, color = `{leotard.Cost} Wins (buy {Leotards[tier - 1].Name} first)`, RED
+			status, color = `🔒 🏆 {leotard.Cost}`, RED
 		end
 
 		local sign = getSign(stand)
-		sign.Text = `{leotard.Name}\nx{leotard.Multiplier} strength\n{status}`
+		sign.Text = `{status}\n💪 x{leotard.Multiplier}\n{leotard.Name}`
 		sign.TextColor3 = color
 		prompt.Enabled = isNext and canAfford
 	end

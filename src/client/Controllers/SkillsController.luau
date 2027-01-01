@@ -6,17 +6,18 @@ local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = Shared:WaitForChild("Config")
-local Sections = require(Config:WaitForChild("Sections"))
 local Tricks = require(Config:WaitForChild("Tricks"))
 local Skills = require(Shared:WaitForChild("Skills"))
 local skillLearnt = Shared:WaitForChild("Remotes"):WaitForChild("SkillLearnt") :: RemoteEvent
 
+local Speech = require(script.Parent.Parent:WaitForChild("Speech"))
+local TrickFigure = require(script.Parent.Parent:WaitForChild("TrickFigure"))
+local stars = require(script.Parent.Parent:WaitForChild("stars"))
+
 local TOGGLE_KEY = Enum.KeyCode.K
 local PANEL_COLOR = Color3.fromRGB(30, 30, 45)
 local ROW_COLOR = Color3.fromRGB(48, 48, 68)
-local TRACK_COLOR = Color3.fromRGB(25, 25, 35)
 local PROGRESS_COLOR = Color3.fromRGB(60, 140, 255)
-local LEARNT_COLOR = Color3.fromRGB(60, 190, 100)
 local MESSAGE_SECONDS = 5
 
 local SkillsController = {}
@@ -73,9 +74,9 @@ local function createPanel(gui: ScreenGui): (Frame, ScrollingFrame, TextButton)
 	maxSize.Parent = panel
 
 	local title = createText(panel, UDim2.fromOffset(16, 8), UDim2.new(1, -80, 0, 36), 22)
-	title.Text = "Skills"
+	title.Text = "⭐ Skills"
 
-	local closeButton = createButton(panel, "X")
+	local closeButton = createButton(panel, "❌")
 	closeButton.AnchorPoint = Vector2.new(1, 0)
 	closeButton.Position = UDim2.new(1, -8, 0, 8)
 	closeButton.Size = UDim2.fromOffset(40, 36)
@@ -106,49 +107,36 @@ local function createRow(list: Instance, index: number, trick: Tricks.Trick): ()
 	local row = Instance.new("Frame")
 	row.Name = trick.Id
 	row.LayoutOrder = index
-	row.Size = UDim2.new(1, -10, 0, 62)
+	row.Size = UDim2.new(1, -10, 0, 82)
 	row.BackgroundColor3 = ROW_COLOR
 	addCorner(row)
 
-	local name = createText(row, UDim2.fromOffset(12, 6), UDim2.new(0.6, -12, 0, 26), 16)
-	name.Text = trick.Name
+	local name = createText(row, UDim2.fromOffset(92, 8), UDim2.new(1, -140, 0, 28), 16)
+	name.Text = `{trick.Icon} {trick.Name}`
+	TrickFigure.create(row, trick.Id).frame.Size = UDim2.fromOffset(82, 82)
 
-	local status = createText(row, UDim2.new(0.6, 0, 0, 6), UDim2.new(0.4, -12, 0, 26), 14)
+	local status = createText(row, UDim2.new(1, -48, 0, 8), UDim2.fromOffset(38, 28), 24)
 	status.TextXAlignment = Enum.TextXAlignment.Right
 
-	local track = Instance.new("Frame")
-	track.Position = UDim2.fromOffset(12, 38)
-	track.Size = UDim2.new(1, -24, 0, 14)
-	track.BackgroundColor3 = TRACK_COLOR
-	addCorner(track)
-	track.Parent = row
-
-	local fill = Instance.new("Frame")
-	fill.BackgroundColor3 = PROGRESS_COLOR
-	addCorner(fill)
-	fill.Parent = track
-
+	local progress = createText(row, UDim2.fromOffset(92, 44), UDim2.new(1, -104, 0, 26), 20)
+	progress.TextScaled = true
 	row.Parent = list
 
-	local section = Sections.List[trick.Section]
 	return function()
-		local reps = math.min(Skills.getReps(Players.LocalPlayer, trick.Id), Skills.REPS_TO_LEARN)
-		local learnt = Skills.isLearnt(Players.LocalPlayer, trick.Id)
-		fill.Size = UDim2.fromScale(reps / Skills.REPS_TO_LEARN, 1)
-		fill.Visible = reps > 0
-		fill.BackgroundColor3 = if learnt then LEARNT_COLOR else PROGRESS_COLOR
-		status.Text = if learnt then "Learnt" else `{section.Name}  {reps}/{Skills.REPS_TO_LEARN}`
+		local reps = Skills.getReps(Players.LocalPlayer, trick.Id)
+		progress.Text = stars(reps, Skills.REPS_TO_LEARN)
+		status.Text = if Skills.isLearnt(Players.LocalPlayer, trick.Id) then "✅" else ""
 	end
 end
 
-local function showLearntMessage(gui: ScreenGui, trickName: string)
-	local message = createText(gui, UDim2.fromScale(0.5, 0.22), UDim2.fromScale(0.7, 0.14), 28)
+local function showLearntMessage(gui: ScreenGui, trick: Tricks.Trick)
+	local message = createText(gui, UDim2.fromScale(0.5, 0.22), UDim2.fromScale(0.7, 0.2), 48)
 	message.AnchorPoint = Vector2.new(0.5, 0)
 	message.TextXAlignment = Enum.TextXAlignment.Center
 	message.TextColor3 = Color3.fromRGB(255, 225, 90)
 	message.TextStrokeTransparency = 0
 	message.TextWrapped = true
-	message.Text = `New skill: {trickName}!\nUse it on the freestyle mat in the lobby`
+	message.Text = `🎉 {trick.Icon} 🎉\n{trick.Name}!`
 	task.delay(MESSAGE_SECONDS, function()
 		message:Destroy()
 	end)
@@ -163,7 +151,8 @@ function SkillsController.start()
 	gui.DisplayOrder = 10 -- above the trick buttons
 	gui.Parent = player:WaitForChild("PlayerGui")
 
-	local openButton = createButton(gui, "Skills")
+	local openButton = createButton(gui, "⭐🤸")
+	openButton.TextSize = 26
 	openButton.Position = UDim2.new(0, 12, 0.35, 0)
 	openButton.Size = UDim2.fromOffset(84, 44)
 
@@ -184,7 +173,8 @@ function SkillsController.start()
 	skillLearnt.OnClientEvent:Connect(function(learner: Player, trickId: string)
 		for _, trick in Tricks do
 			if learner == player and trick.Id == trickId then
-				showLearntMessage(gui, trick.Name)
+				showLearntMessage(gui, trick)
+				Speech.say(`Hooray! You learnt the {trick.Name:lower()}!`)
 			end
 		end
 	end)

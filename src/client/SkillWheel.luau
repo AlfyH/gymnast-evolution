@@ -1,9 +1,11 @@
--- A wheel of names to drag towards. This only draws it and works out which name is being pointed
--- at; FreestyleController handles the dragging.
+-- A wheel of skills to drag towards: each slice shows a skill's picture, and the middle acts out
+-- the one being pointed at. This only draws it and works out which is being pointed at; FreestyleController handles the dragging.
 local TweenService = game:GetService("TweenService")
 
+local TrickFigure = require(script.Parent:WaitForChild("TrickFigure"))
+
 local RADIUS = 190
-local INNER_RADIUS = 50
+local INNER_RADIUS = 56
 local EDGE = 5 -- width of the rim and of the gaps between slices
 local SPOKES = 180 -- roughly how many thin lines fill in the slices
 local SCREEN_HEIGHT = 0.9 -- the most of the screen's height to fill
@@ -13,9 +15,11 @@ local RIM_COLOR = Color3.fromRGB(255, 190, 220)
 local SLICE_COLOR = Color3.fromRGB(48, 48, 68)
 local PICKED_COLOR = Color3.fromRGB(235, 80, 150)
 local HUB_COLOR = Color3.fromRGB(30, 30, 45)
-local HUB_TEXT = "Drag to\na skill"
+local HUB_TEXT = "👆"
 
 local SkillWheel = {}
+
+export type Item = { id: string, name: string, icon: string }
 
 export type Wheel = {
 	-- Lights up the name in a direction from the middle, in pixels across and down.
@@ -87,9 +91,16 @@ local function createLabel(parent: Instance, text: string, width: number, height
 	return label
 end
 
+local function setMaxTextSize(label: TextLabel, size: number)
+	local limit = label:FindFirstChildOfClass("UITextSizeConstraint")
+	if limit then
+		limit.MaxTextSize = size
+	end
+end
+
 -- Draws the slices. Returns the lines that fill each one, so that they can change colour.
-local function createSlices(parent: Instance, names: { string }): { { Frame } }
-	local count = #names
+local function createSlices(parent: Instance, items: { Item }): { { Frame } }
+	local count = #items
 	local sliceAngle = 360 / count
 	local perSlice = math.ceil(SPOKES / count)
 	local spokeWidth = 2 * math.pi * RADIUS / (perSlice * count) + 1
@@ -97,7 +108,7 @@ local function createSlices(parent: Instance, names: { string }): { { Frame } }
 	local labelWidth = math.min(110, 2 * math.pi * labelRadius / count - 8)
 
 	local slices = {}
-	for index, name in names do
+	for index, item in items do
 		local center = sliceCenter(index, count)
 		local start = center - sliceAngle / 2
 		local spokes = {}
@@ -110,7 +121,13 @@ local function createSlices(parent: Instance, names: { string }): { { Frame } }
 		if count > 1 then
 			createSpoke(parent, start, EDGE, RIM_COLOR).ZIndex = 2
 		end
-		createLabel(parent, name, labelWidth, 54).Position = pointAt(center, labelRadius)
+		local middle = pointAt(center, labelRadius)
+		local icon = createLabel(parent, item.icon, labelWidth, 44)
+		icon.Position = middle - UDim2.fromOffset(0, 8)
+		setMaxTextSize(icon, 40)
+		local name = createLabel(parent, item.name, labelWidth, 22)
+		name.Position = middle + UDim2.fromOffset(0, 24)
+		setMaxTextSize(name, 11)
 	end
 	return slices
 end
@@ -120,7 +137,7 @@ local function getScale(gui: ScreenGui): number
 end
 
 -- Opens around a point on the screen, or as near to it as fits.
-function SkillWheel.open(gui: ScreenGui, names: { string }, position: Vector2): Wheel
+function SkillWheel.open(gui: ScreenGui, items: { Item }, position: Vector2): Wheel
 	local fullScale = getScale(gui)
 	local room = Vector2.one * RADIUS * fullScale
 	local center = position:Max(room):Min((gui.AbsoluteSize - room):Max(room))
@@ -134,9 +151,15 @@ function SkillWheel.open(gui: ScreenGui, names: { string }, position: Vector2): 
 	holder.ZIndex = 3
 
 	createCircle(holder, RADIUS, RIM_COLOR)
-	local slices = createSlices(holder, names)
+	local slices = createSlices(holder, items)
 	createCircle(holder, INNER_RADIUS, HUB_COLOR).ZIndex = 3
 	local hubLabel = createLabel(holder, HUB_TEXT, INNER_RADIUS * 1.7, 50)
+	setMaxTextSize(hubLabel, 44)
+	local figure = TrickFigure.create(holder)
+	figure.frame.AnchorPoint = Vector2.new(0.5, 0.5)
+	figure.frame.Position = UDim2.fromScale(0.5, 0.5)
+	figure.frame.Size = UDim2.fromOffset(INNER_RADIUS * 1.6, INNER_RADIUS * 1.6)
+	figure.frame.ZIndex = 5
 
 	local scale = Instance.new("UIScale")
 	scale.Scale = fullScale * 0.8
@@ -155,12 +178,13 @@ function SkillWheel.open(gui: ScreenGui, names: { string }, position: Vector2): 
 		pointTo = function(offset: Vector2)
 			local index = if offset.Magnitude < INNER_RADIUS * fullScale
 				then nil
-				else sliceAt(offset.X, offset.Y, #names)
+				else sliceAt(offset.X, offset.Y, #items)
 			if index ~= picked then
 				colorSlice(picked, SLICE_COLOR)
 				colorSlice(index, PICKED_COLOR)
 				picked = index
-				hubLabel.Text = if index then names[index] else HUB_TEXT
+				hubLabel.Visible = index == nil
+				figure.setTrick(if index then items[index].id else nil)
 			end
 		end,
 		getPicked = function(): number?
@@ -168,6 +192,7 @@ function SkillWheel.open(gui: ScreenGui, names: { string }, position: Vector2): 
 		end,
 		center = center,
 		close = function()
+			figure.destroy()
 			holder:Destroy()
 		end,
 	}
