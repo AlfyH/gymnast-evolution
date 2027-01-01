@@ -60,6 +60,7 @@ local function createTouchButton(gui: ScreenGui): TextButton
 		)
 	end
 	bar:GetPropertyChangedSignal("AbsolutePosition"):Connect(follow)
+	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(follow) -- not known until it is first shown
 	follow()
 	button.Parent = gui
 	return button

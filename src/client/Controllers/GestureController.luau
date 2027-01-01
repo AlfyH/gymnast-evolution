@@ -83,13 +83,13 @@ local function createScreen(parent: Instance): (ScreenGui, Frame, Frame, Frame)
 	gui.ResetOnSpawn = false
 	gui.IgnoreGuiInset = true
 	gui.DisplayOrder = 5 -- above the thumbstick, but below the shop windows
-	gui.Enabled = false
 
 	local catcher = Instance.new("Frame")
 	catcher.Name = "Catcher"
 	catcher.Size = UDim2.fromScale(1, 1)
 	catcher.BackgroundTransparency = 1
 	catcher.Active = true
+	catcher.Visible = false
 	catcher.Parent = gui
 
 	local row = Instance.new("Frame")
@@ -97,6 +97,7 @@ local function createScreen(parent: Instance): (ScreenGui, Frame, Frame, Frame)
 	row.AnchorPoint = Vector2.new(0, 0.5)
 	row.Size = UDim2.fromOffset(0, CARD_SIZE)
 	row.BackgroundTransparency = 1
+	row.Visible = false
 	row.Parent = gui
 
 	local track = Instance.new("Frame")
@@ -278,6 +279,18 @@ function GestureController.start()
 	local hint = createHint(row)
 	local combo = createCombo(row)
 
+	-- The screen gui itself stays enabled, as its size isn't known until it has been. Without that, the
+	-- first arrows would be put in the wrong place.
+	local function setShown(isShown: boolean)
+		catcher.Visible = isShown
+		row.Visible = isShown
+	end
+	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+		if round then
+			placeRow(row, #round.cards)
+		end
+	end)
+
 	local function watchCharacter(character: Model)
 		character:GetAttributeChangedSignal("TrickStart"):Connect(function()
 			for _, card in row:GetChildren() do
@@ -290,7 +303,7 @@ function GestureController.start()
 			combo.Text = `🔥 x{landed}`
 			combo.Visible = landed >= Combos.SHORTEST
 			hint.Text = getHintText()
-			gui.Enabled = round ~= nil
+			setShown(round ~= nil)
 		end)
 	end
 	player.CharacterAdded:Connect(watchCharacter)
@@ -301,7 +314,7 @@ function GestureController.start()
 	RunService.RenderStepped:Connect(function()
 		local current = round
 		if not current then
-			gui.Enabled = false
+			setShown(false)
 			return
 		end
 		local left = current.deadline - Workspace:GetServerTimeNow()
