@@ -7,6 +7,7 @@ local DataService = require(script.Parent.DataService)
 local LeotardService = require(script.Parent.LeotardService)
 local PetService = require(script.Parent.PetService)
 local WinService = require(script.Parent.WinService)
+local TrickPlan = require(script.Parent.Parent.TrickPlan)
 local Shared = ReplicatedStorage.Shared
 local Skills = require(Shared.Skills)
 local TrickFloor = require(Shared.TrickFloor)
@@ -85,19 +86,6 @@ local function getStandingY(floor: BasePart, humanoid: Humanoid, root: BasePart)
 	return floor.Position.Y + floor.Size.Y / 2 + legs + root.Size.Y / 2
 end
 
--- The way to face so that a trick fits on the floor: the current way if possible, or else
--- turned around or sideways.
-local function findYaw(floor: BasePart, position: Vector3, yaw: number, trick: Tricks.Trick): number
-	for _, turn in { 0, 180, 90, -90 } do
-		local facing = CFrame.new(position) * CFrame.Angles(0, yaw + math.rad(turn), 0)
-		local landing = facing:PointToWorldSpace(trick.Travel)
-		if (TrickFloor.clamp(floor, landing) - landing).Magnitude < 0.5 then
-			return yaw + math.rad(turn)
-		end
-	end
-	return yaw
-end
-
 -- Does tricks one after another without stopping. Calls onLanded after each one with the landing
 -- spot. adjustLanding can move each landing spot, given the start and the landing. With falls, the
 -- player falls over after the first trick.
@@ -139,12 +127,13 @@ local function performTricks(
 		if performance.isRoutine then
 			player:SetAttribute("RoutineStep", `{trick.Icon} {index}/{#tricks}`)
 		end
-		if performance.isRoutine or isLinked then
-			yaw = findYaw(floor, position, yaw, trick)
-		end
+		local plan = TrickPlan.make(floor, position, yaw, trick, performance.isRoutine or isLinked)
+		local seconds = plan.seconds
+		yaw = plan.yaw
+		floor = plan.floor -- a springboard sends them to another one
 
 		local from = CFrame.new(position) * CFrame.Angles(0, yaw, 0)
-		local landing = TrickFloor.clamp(floor, from:PointToWorldSpace(trick.Travel))
+		local landing = plan.landing
 		if adjustLanding then
 			landing = adjustLanding(position, landing)
 		end
@@ -152,24 +141,27 @@ local function performTricks(
 		position = Vector3.new(landing.X, getStandingY(floor, humanoid, root), landing.Z)
 		local to = from.Rotation + position
 
-		local skipped = if isLinked then trick.Seconds * LINK_IN else 0
+		local skipped = if isLinked then seconds * LINK_IN else 0
 		performance.trick = trick
+		performance.floor = floor
 		performance.startTime = Workspace:GetServerTimeNow() - skipped
 
 		-- Clients read these to animate the trick (see TrickController).
 		character:SetAttribute("TrickFrom", from)
 		character:SetAttribute("TrickTo", to)
 		character:SetAttribute("TrickId", trick.Id)
+		character:SetAttribute("TrickSeconds", seconds)
+		character:SetAttribute("TrickHeight", plan.height)
 		character:SetAttribute("TrickFalls", if falls and not isLinked then FALL_SECONDS else nil)
 		character:SetAttribute("TrickStart", performance.startTime)
 		root.CFrame = to
 
 		if falls and not isLinked then
-			task.wait(trick.Seconds + FALL_SECONDS)
+			task.wait(seconds + FALL_SECONDS)
 		else
-			task.wait(trick.Seconds * LINK_OUT - skipped)
+			task.wait(seconds * LINK_OUT - skipped)
 			if index == #tricks and #performance.queue == 0 then
-				task.wait(trick.Seconds * (1 - LINK_OUT)) -- nothing to link to, so stand up
+				task.wait(seconds * (1 - LINK_OUT)) -- nothing to link to, so stand up
 			end
 		end
 		if not isAlive() then
@@ -191,7 +183,17 @@ local function performTricks(
 	performing[player] = nil
 	showQueue(player, {})
 	player:SetAttribute("RoutineStep", nil)
-	for _, name in { "TrickStart", "TrickFalls", "TrickId", "TrickFrom", "TrickTo" } do
+	for _, name in
+		{
+			"TrickStart",
+			"TrickFalls",
+			"TrickId",
+			"TrickSeconds",
+			"TrickHeight",
+			"TrickFrom",
+			"TrickTo",
+		}
+	do
 		character:SetAttribute(name, nil)
 	end
 	root.Anchored = false

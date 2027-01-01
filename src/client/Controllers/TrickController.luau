@@ -51,6 +51,10 @@ local function getTrick(character: Model): (Tricks.Trick?, number)
 	if not startTime or not trick then
 		return nil, 0
 	end
+	-- Equipment such as a trampoline makes tricks higher and longer.
+	trick = table.clone(trick)
+	trick.Seconds = character:GetAttribute("TrickSeconds") or trick.Seconds
+	trick.Height = character:GetAttribute("TrickHeight") or trick.Height
 	local time = (Workspace:GetServerTimeNow() - startTime) / trick.Seconds
 	return trick, math.clamp(time, 0, 1)
 end

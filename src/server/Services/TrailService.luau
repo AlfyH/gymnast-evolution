@@ -39,6 +39,12 @@ function TrailService.multiplySpeed(player: Player, factor: number)
 	update(player)
 end
 
+-- For testing: undoes multiplySpeed.
+function TrailService.resetSpeed(player: Player)
+	factors[player] = nil
+	update(player)
+end
+
 local function watchPlayer(player: Player)
 	player.CharacterAdded:Connect(function(character)
 		character:WaitForChild("Humanoid", 10)

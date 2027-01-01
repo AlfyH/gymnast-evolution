@@ -1,0 +1,8086 @@
+{
+ "ClassName": "Model",
+ "Children": [
+  {
+   "Name": "LowBeam",
+   "ClassName": "Model",
+   "Children": [
+    {
+     "Name": "Beam",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       22,
+       0.7,
+       2.4
+      ],
+      "Color": [
+       1.0,
+       0.4118,
+       0.6863
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -12,
+         2.15,
+         66
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Tags": [
+       "TrickFloor"
+      ],
+      "Attributes": {
+       "Freestyle": {
+        "Bool": true
+       },
+       "Equipment": {
+        "String": "Beam"
+       }
+      }
+     },
+     "Children": [
+      {
+       "Name": "Sign",
+       "ClassName": "BillboardGui",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           7,
+           0
+          ],
+          [
+           2.2,
+           0
+          ]
+         ]
+        },
+        "StudsOffsetWorldSpace": [
+         0,
+         5,
+         0
+        ],
+        "MaxDistance": 70
+       },
+       "Children": [
+        {
+         "Name": "Text",
+         "ClassName": "TextLabel",
+         "Properties": {
+          "Size": {
+           "UDim2": [
+            [
+             1,
+             0
+            ],
+            [
+             1,
+             0
+            ]
+           ]
+          },
+          "BackgroundTransparency": 1,
+          "Text": "🤸 ➡️",
+          "TextColor3": [
+           1,
+           1,
+           1
+          ],
+          "TextStrokeTransparency": 0,
+          "Font": "FredokaOne",
+          "TextScaled": true
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "Name": "BeamEdge",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       22,
+       0.5,
+       0.14
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -12,
+         2.15,
+         64.75
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "BeamLeg",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1,
+       0.55,
+       1.8
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -20.5,
+         0.975,
+         66
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "BeamLeg",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1,
+       0.55,
+       1.8
+      ],
+      "Color": [
+       0.6471,
+       0.4314,
+       0.9412
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -20.5,
+         1.525,
+         66
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "BeamFoot",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       2,
+       0.2,
+       3.4
+      ],
+      "Color": [
+       0.6471,
+       0.4314,
+       0.9412
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -20.5,
+         0.8,
+         66
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Step",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.5,
+       0.9,
+       2.4
+      ],
+      "Color": [
+       1.0,
+       0.8235,
+       0.2745
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -23.75,
+         1.15,
+         66
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "BeamEdge",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       22,
+       0.5,
+       0.14
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -12,
+         2.15,
+         67.25
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "BeamLeg",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1,
+       0.55,
+       1.8
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -3.5,
+         0.975,
+         66
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "BeamLeg",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1,
+       0.55,
+       1.8
+      ],
+      "Color": [
+       0.6471,
+       0.4314,
+       0.9412
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -3.5,
+         1.525,
+         66
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "BeamFoot",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       2,
+       0.2,
+       3.4
+      ],
+      "Color": [
+       0.6471,
+       0.4314,
+       0.9412
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -3.5,
+         0.8,
+         66
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Step",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.5,
+       0.9,
+       2.4
+      ],
+      "Color": [
+       1.0,
+       0.8235,
+       0.2745
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -0.25,
+         1.15,
+         66
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "LandingGuard",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       25,
+       6,
+       3.4
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -12,
+         3,
+         66
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "Transparency": 1,
+      "CastShadow": false,
+      "Tags": [
+       "TrickObstacle"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "Name": "HighBeam",
+   "ClassName": "Model",
+   "Children": [
+    {
+     "Name": "Beam",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       22,
+       0.7,
+       2.4
+      ],
+      "Color": [
+       0.6471,
+       0.4314,
+       0.9412
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -12,
+         4.35,
+         75.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Tags": [
+       "TrickFloor"
+      ],
+      "Attributes": {
+       "Freestyle": {
+        "Bool": true
+       },
+       "Equipment": {
+        "String": "Beam"
+       }
+      }
+     },
+     "Children": [
+      {
+       "Name": "Sign",
+       "ClassName": "BillboardGui",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           7,
+           0
+          ],
+          [
+           2.2,
+           0
+          ]
+         ]
+        },
+        "StudsOffsetWorldSpace": [
+         0,
+         5,
+         0
+        ],
+        "MaxDistance": 70
+       },
+       "Children": [
+        {
+         "Name": "Text",
+         "ClassName": "TextLabel",
+         "Properties": {
+          "Size": {
+           "UDim2": [
+            [
+             1,
+             0
+            ],
+            [
+             1,
+             0
+            ]
+           ]
+          },
+          "BackgroundTransparency": 1,
+          "Text": "🤸 ➡️",
+          "TextColor3": [
+           1,
+           1,
+           1
+          ],
+          "TextStrokeTransparency": 0,
+          "Font": "FredokaOne",
+          "TextScaled": true
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "Name": "BeamEdge",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       22,
+       0.5,
+       0.14
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -12,
+         4.35,
+         74.25
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "BeamLeg",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1,
+       1.65,
+       1.8
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -20.5,
+         1.525,
+         75.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "BeamLeg",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1,
+       1.65,
+       1.8
+      ],
+      "Color": [
+       1.0,
+       0.4118,
+       0.6863
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -20.5,
+         3.175,
+         75.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "BeamFoot",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       2,
+       0.2,
+       3.4
+      ],
+      "Color": [
+       1.0,
+       0.4118,
+       0.6863
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -20.5,
+         0.8,
+         75.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Step",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.5,
+       1.333,
+       2.4
+      ],
+      "Color": [
+       1.0,
+       0.8235,
+       0.2745
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -25.25,
+         1.367,
+         75.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Step",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.5,
+       2.667,
+       2.4
+      ],
+      "Color": [
+       0.4706,
+       0.8824,
+       0.7059
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -23.75,
+         2.033,
+         75.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "BeamEdge",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       22,
+       0.5,
+       0.14
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -12,
+         4.35,
+         76.75
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "BeamLeg",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1,
+       1.65,
+       1.8
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -3.5,
+         1.525,
+         75.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "BeamLeg",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1,
+       1.65,
+       1.8
+      ],
+      "Color": [
+       1.0,
+       0.4118,
+       0.6863
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -3.5,
+         3.175,
+         75.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "BeamFoot",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       2,
+       0.2,
+       3.4
+      ],
+      "Color": [
+       1.0,
+       0.4118,
+       0.6863
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -3.5,
+         0.8,
+         75.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Step",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.5,
+       1.333,
+       2.4
+      ],
+      "Color": [
+       1.0,
+       0.8235,
+       0.2745
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         1.25,
+         1.367,
+         75.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Step",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.5,
+       2.667,
+       2.4
+      ],
+      "Color": [
+       0.4706,
+       0.8824,
+       0.7059
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -0.25,
+         2.033,
+         75.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "LandingGuard",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       28,
+       6,
+       3.4
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -12,
+         3,
+         75.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "Transparency": 1,
+      "CastShadow": false,
+      "Tags": [
+       "TrickObstacle"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "Name": "Trampoline",
+   "ClassName": "Model",
+   "Children": [
+    {
+     "Name": "Bed",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       12,
+       0.2,
+       12
+      ],
+      "Color": [
+       0.2745,
+       0.2353,
+       0.4314
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         13.5,
+         1.8,
+         71
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Tags": [
+       "TrickFloor"
+      ],
+      "Attributes": {
+       "Freestyle": {
+        "Bool": true
+       },
+       "Equipment": {
+        "String": "Trampoline"
+       },
+       "HeightBoost": {
+        "Float64": 10
+       },
+       "TravelScale": {
+        "Float64": 0.25
+       },
+       "JumpHeight": {
+        "Float64": 12
+       }
+      }
+     },
+     "Children": [
+      {
+       "Name": "Sign",
+       "ClassName": "BillboardGui",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           7,
+           0
+          ],
+          [
+           2.2,
+           0
+          ]
+         ]
+        },
+        "StudsOffsetWorldSpace": [
+         0,
+         7,
+         0
+        ],
+        "MaxDistance": 70
+       },
+       "Children": [
+        {
+         "Name": "Text",
+         "ClassName": "TextLabel",
+         "Properties": {
+          "Size": {
+           "UDim2": [
+            [
+             1,
+             0
+            ],
+            [
+             1,
+             0
+            ]
+           ]
+          },
+          "BackgroundTransparency": 1,
+          "Text": "⬆️ 🤸 ⬆️",
+          "TextColor3": [
+           1,
+           1,
+           1
+          ],
+          "TextStrokeTransparency": 0,
+          "Font": "FredokaOne",
+          "TextScaled": true
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "Name": "BedRing",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.04,
+       7,
+       7
+      ],
+      "Color": [
+       0.3529,
+       0.6667,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         13.5,
+         1.915,
+         71
+        ],
+        "orientation": [
+         [
+          0,
+          -1,
+          0
+         ],
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Cylinder",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "BedRing",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.04,
+       4.5,
+       4.5
+      ],
+      "Color": [
+       0.2745,
+       0.2353,
+       0.4314
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         13.5,
+         1.935,
+         71
+        ],
+        "orientation": [
+         [
+          0,
+          -1,
+          0
+         ],
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Cylinder",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "BedRing",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.04,
+       2,
+       2
+      ],
+      "Color": [
+       1.0,
+       0.8235,
+       0.2745
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         13.5,
+         1.955,
+         71
+        ],
+        "orientation": [
+         [
+          0,
+          -1,
+          0
+         ],
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Cylinder",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "Pad",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.2,
+       0.4,
+       14.4
+      ],
+      "Color": [
+       0.3529,
+       0.6667,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         6.9,
+         1.75,
+         71
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Pad",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       12,
+       0.4,
+       1.2
+      ],
+      "Color": [
+       1.0,
+       0.4118,
+       0.6863
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         13.5,
+         1.75,
+         64.4
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Leg",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.6,
+       0.85,
+       0.6
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         6.9,
+         1.13,
+         64.7
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Leg",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.6,
+       0.85,
+       0.6
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         6.9,
+         1.13,
+         71.0
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Leg",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.6,
+       0.85,
+       0.6
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         6.9,
+         1.13,
+         77.3
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Pad",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.2,
+       0.4,
+       14.4
+      ],
+      "Color": [
+       0.3529,
+       0.6667,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         20.1,
+         1.75,
+         71
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Pad",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       12,
+       0.4,
+       1.2
+      ],
+      "Color": [
+       1.0,
+       0.4118,
+       0.6863
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         13.5,
+         1.75,
+         77.6
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Leg",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.6,
+       0.85,
+       0.6
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         20.1,
+         1.13,
+         64.7
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Leg",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.6,
+       0.85,
+       0.6
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         20.1,
+         1.13,
+         71.0
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Leg",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.6,
+       0.85,
+       0.6
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         20.1,
+         1.13,
+         77.3
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "LandingGuard",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       14.4,
+       6,
+       14.4
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         13.5,
+         3,
+         71
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "Transparency": 1,
+      "CastShadow": false,
+      "Tags": [
+       "TrickObstacle"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "Name": "Springboard",
+   "ClassName": "Model",
+   "Children": [
+    {
+     "Name": "Board",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       5,
+       0.3,
+       4
+      ],
+      "Color": [
+       0.9608,
+       0.7451,
+       0.4706
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -19,
+         1.65,
+         90
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Tags": [
+       "TrickFloor"
+      ],
+      "Attributes": {
+       "Freestyle": {
+        "Bool": true
+       },
+       "Equipment": {
+        "String": "Springboard"
+       },
+       "LandsIn": {
+        "String": "BallPit"
+       },
+       "HeightBoost": {
+        "Float64": 8
+       },
+       "JumpHeight": {
+        "Float64": 10
+       }
+      }
+     },
+     "Children": [
+      {
+       "Name": "Sign",
+       "ClassName": "BillboardGui",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           7,
+           0
+          ],
+          [
+           2.2,
+           0
+          ]
+         ]
+        },
+        "StudsOffsetWorldSpace": [
+         0,
+         6,
+         0
+        ],
+        "MaxDistance": 70
+       },
+       "Children": [
+        {
+         "Name": "Text",
+         "ClassName": "TextLabel",
+         "Properties": {
+          "Size": {
+           "UDim2": [
+            [
+             1,
+             0
+            ],
+            [
+             1,
+             0
+            ]
+           ]
+          },
+          "BackgroundTransparency": 1,
+          "Text": "🤸 ➡️ 🔵🟡🔴",
+          "TextColor3": [
+           1,
+           1,
+           1
+          ],
+          "TextStrokeTransparency": 0,
+          "Font": "FredokaOne",
+          "TextScaled": true
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "Name": "BoardBase",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       5.4,
+       0.2,
+       4.4
+      ],
+      "Color": [
+       0.3529,
+       0.6667,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -19,
+         0.8,
+         90
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Spring",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.14,
+       0.9,
+       0.9
+      ],
+      "Color": [
+       0.7843,
+       0.8039,
+       0.8627
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -20.7,
+         1.0,
+         88.7
+        ],
+        "orientation": [
+         [
+          0,
+          -1,
+          0
+         ],
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Cylinder",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "Spring",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.14,
+       0.8,
+       0.8
+      ],
+      "Color": [
+       0.7843,
+       0.8039,
+       0.8627
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -20.7,
+         1.22,
+         88.7
+        ],
+        "orientation": [
+         [
+          0,
+          -1,
+          0
+         ],
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Cylinder",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "Spring",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.14,
+       0.9,
+       0.9
+      ],
+      "Color": [
+       0.7843,
+       0.8039,
+       0.8627
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -20.7,
+         1.44,
+         88.7
+        ],
+        "orientation": [
+         [
+          0,
+          -1,
+          0
+         ],
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Cylinder",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "Spring",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.14,
+       0.9,
+       0.9
+      ],
+      "Color": [
+       0.7843,
+       0.8039,
+       0.8627
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -20.7,
+         1.0,
+         91.3
+        ],
+        "orientation": [
+         [
+          0,
+          -1,
+          0
+         ],
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Cylinder",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "Spring",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.14,
+       0.8,
+       0.8
+      ],
+      "Color": [
+       0.7843,
+       0.8039,
+       0.8627
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -20.7,
+         1.22,
+         91.3
+        ],
+        "orientation": [
+         [
+          0,
+          -1,
+          0
+         ],
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Cylinder",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "Spring",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.14,
+       0.9,
+       0.9
+      ],
+      "Color": [
+       0.7843,
+       0.8039,
+       0.8627
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -20.7,
+         1.44,
+         91.3
+        ],
+        "orientation": [
+         [
+          0,
+          -1,
+          0
+         ],
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Cylinder",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "Spring",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.14,
+       0.9,
+       0.9
+      ],
+      "Color": [
+       0.7843,
+       0.8039,
+       0.8627
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -17.3,
+         1.0,
+         88.7
+        ],
+        "orientation": [
+         [
+          0,
+          -1,
+          0
+         ],
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Cylinder",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "Spring",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.14,
+       0.8,
+       0.8
+      ],
+      "Color": [
+       0.7843,
+       0.8039,
+       0.8627
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -17.3,
+         1.22,
+         88.7
+        ],
+        "orientation": [
+         [
+          0,
+          -1,
+          0
+         ],
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Cylinder",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "Spring",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.14,
+       0.9,
+       0.9
+      ],
+      "Color": [
+       0.7843,
+       0.8039,
+       0.8627
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -17.3,
+         1.44,
+         88.7
+        ],
+        "orientation": [
+         [
+          0,
+          -1,
+          0
+         ],
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Cylinder",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "Spring",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.14,
+       0.9,
+       0.9
+      ],
+      "Color": [
+       0.7843,
+       0.8039,
+       0.8627
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -17.3,
+         1.0,
+         91.3
+        ],
+        "orientation": [
+         [
+          0,
+          -1,
+          0
+         ],
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Cylinder",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "Spring",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.14,
+       0.8,
+       0.8
+      ],
+      "Color": [
+       0.7843,
+       0.8039,
+       0.8627
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -17.3,
+         1.22,
+         91.3
+        ],
+        "orientation": [
+         [
+          0,
+          -1,
+          0
+         ],
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Cylinder",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "Spring",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.14,
+       0.9,
+       0.9
+      ],
+      "Color": [
+       0.7843,
+       0.8039,
+       0.8627
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -17.3,
+         1.44,
+         91.3
+        ],
+        "orientation": [
+         [
+          0,
+          -1,
+          0
+         ],
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Cylinder",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "Arrow",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.4,
+       0.05,
+       1.7
+      ],
+      "Color": [
+       1.0,
+       0.4118,
+       0.6863
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -20.4,
+         1.82,
+         89.45
+        ],
+        "orientation": [
+         [
+          0.7071067811865476,
+          0,
+          0.7071067811865475
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          -0.7071067811865475,
+          0,
+          0.7071067811865476
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "Arrow",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.4,
+       0.05,
+       1.7
+      ],
+      "Color": [
+       1.0,
+       0.4118,
+       0.6863
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -20.4,
+         1.82,
+         90.55
+        ],
+        "orientation": [
+         [
+          0.7071067811865476,
+          0,
+          -0.7071067811865475
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0.7071067811865475,
+          0,
+          0.7071067811865476
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "Arrow",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.4,
+       0.05,
+       1.7
+      ],
+      "Color": [
+       1.0,
+       0.4118,
+       0.6863
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -19.0,
+         1.82,
+         89.45
+        ],
+        "orientation": [
+         [
+          0.7071067811865476,
+          0,
+          0.7071067811865475
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          -0.7071067811865475,
+          0,
+          0.7071067811865476
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "Arrow",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.4,
+       0.05,
+       1.7
+      ],
+      "Color": [
+       1.0,
+       0.4118,
+       0.6863
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -19.0,
+         1.82,
+         90.55
+        ],
+        "orientation": [
+         [
+          0.7071067811865476,
+          0,
+          -0.7071067811865475
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0.7071067811865475,
+          0,
+          0.7071067811865476
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "Arrow",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.4,
+       0.05,
+       1.7
+      ],
+      "Color": [
+       1.0,
+       0.4118,
+       0.6863
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -17.6,
+         1.82,
+         89.45
+        ],
+        "orientation": [
+         [
+          0.7071067811865476,
+          0,
+          0.7071067811865475
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          -0.7071067811865475,
+          0,
+          0.7071067811865476
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "Arrow",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.4,
+       0.05,
+       1.7
+      ],
+      "Color": [
+       1.0,
+       0.4118,
+       0.6863
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -17.6,
+         1.82,
+         90.55
+        ],
+        "orientation": [
+         [
+          0.7071067811865476,
+          0,
+          -0.7071067811865475
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0.7071067811865475,
+          0,
+          0.7071067811865476
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "LandingGuard",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       5.4,
+       6,
+       4.4
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -19,
+         3,
+         90
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "Transparency": 1,
+      "CastShadow": false,
+      "Tags": [
+       "TrickObstacle"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "Name": "BallPit",
+   "ClassName": "Model",
+   "Children": [
+    {
+     "Name": "PitFloor",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       22,
+       0.1,
+       13
+      ],
+      "Color": [
+       0.5098,
+       0.8039,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         6,
+         0.75,
+         90
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Tags": [
+       "TrickFloor"
+      ],
+      "Attributes": {
+       "Freestyle": {
+        "Bool": true
+       },
+       "Equipment": {
+        "String": "BallPit"
+       }
+      }
+     },
+     "Children": [
+      {
+       "Name": "Sign",
+       "ClassName": "BillboardGui",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           7,
+           0
+          ],
+          [
+           2.2,
+           0
+          ]
+         ]
+        },
+        "StudsOffsetWorldSpace": [
+         0,
+         6,
+         0
+        ],
+        "MaxDistance": 70
+       },
+       "Children": [
+        {
+         "Name": "Text",
+         "ClassName": "TextLabel",
+         "Properties": {
+          "Size": {
+           "UDim2": [
+            [
+             1,
+             0
+            ],
+            [
+             1,
+             0
+            ]
+           ]
+          },
+          "BackgroundTransparency": 1,
+          "Text": "🔵 🟡 🔴 🟢",
+          "TextColor3": [
+           1,
+           1,
+           1
+          ],
+          "TextStrokeTransparency": 0,
+          "Font": "FredokaOne",
+          "TextScaled": true
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "Name": "Wall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       3.0,
+       1.8,
+       1
+      ],
+      "Color": [
+       1.0,
+       0.4118,
+       0.6863
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -4.5,
+         1.6,
+         83.0
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Wall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       3.0,
+       1.8,
+       1
+      ],
+      "Color": [
+       1.0,
+       0.8235,
+       0.2745
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -1.5,
+         1.6,
+         83.0
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Wall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       3.0,
+       1.8,
+       1
+      ],
+      "Color": [
+       0.4706,
+       0.8824,
+       0.7059
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         1.5,
+         1.6,
+         83.0
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Wall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       3.0,
+       1.8,
+       1
+      ],
+      "Color": [
+       0.3529,
+       0.6667,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         4.5,
+         1.6,
+         83.0
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Wall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       3.0,
+       1.8,
+       1
+      ],
+      "Color": [
+       1.0,
+       0.4118,
+       0.6863
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         7.5,
+         1.6,
+         83.0
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Wall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       3.0,
+       1.8,
+       1
+      ],
+      "Color": [
+       1.0,
+       0.8235,
+       0.2745
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         10.5,
+         1.6,
+         83.0
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Wall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       3.0,
+       1.8,
+       1
+      ],
+      "Color": [
+       0.4706,
+       0.8824,
+       0.7059
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         13.5,
+         1.6,
+         83.0
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Wall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       3.0,
+       1.8,
+       1
+      ],
+      "Color": [
+       0.3529,
+       0.6667,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         16.5,
+         1.6,
+         83.0
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Wall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1,
+       1.8,
+       3.25
+      ],
+      "Color": [
+       0.3529,
+       0.6667,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -5.5,
+         1.6,
+         85.125
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Wall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1,
+       1.8,
+       3.25
+      ],
+      "Color": [
+       0.4706,
+       0.8824,
+       0.7059
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -5.5,
+         1.6,
+         88.375
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Wall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1,
+       1.8,
+       3.25
+      ],
+      "Color": [
+       1.0,
+       0.8235,
+       0.2745
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -5.5,
+         1.6,
+         91.625
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Wall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1,
+       1.8,
+       3.25
+      ],
+      "Color": [
+       1.0,
+       0.4118,
+       0.6863
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -5.5,
+         1.6,
+         94.875
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Wall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       3.0,
+       1.8,
+       1
+      ],
+      "Color": [
+       1.0,
+       0.4118,
+       0.6863
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -4.5,
+         1.6,
+         97.0
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Wall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       3.0,
+       1.8,
+       1
+      ],
+      "Color": [
+       1.0,
+       0.8235,
+       0.2745
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -1.5,
+         1.6,
+         97.0
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Wall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       3.0,
+       1.8,
+       1
+      ],
+      "Color": [
+       0.4706,
+       0.8824,
+       0.7059
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         1.5,
+         1.6,
+         97.0
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Wall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       3.0,
+       1.8,
+       1
+      ],
+      "Color": [
+       0.3529,
+       0.6667,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         4.5,
+         1.6,
+         97.0
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Wall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       3.0,
+       1.8,
+       1
+      ],
+      "Color": [
+       1.0,
+       0.4118,
+       0.6863
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         7.5,
+         1.6,
+         97.0
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Wall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       3.0,
+       1.8,
+       1
+      ],
+      "Color": [
+       1.0,
+       0.8235,
+       0.2745
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         10.5,
+         1.6,
+         97.0
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Wall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       3.0,
+       1.8,
+       1
+      ],
+      "Color": [
+       0.4706,
+       0.8824,
+       0.7059
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         13.5,
+         1.6,
+         97.0
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Wall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       3.0,
+       1.8,
+       1
+      ],
+      "Color": [
+       0.3529,
+       0.6667,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         16.5,
+         1.6,
+         97.0
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Wall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1,
+       1.8,
+       3.25
+      ],
+      "Color": [
+       0.3529,
+       0.6667,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         17.5,
+         1.6,
+         85.125
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Wall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1,
+       1.8,
+       3.25
+      ],
+      "Color": [
+       0.4706,
+       0.8824,
+       0.7059
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         17.5,
+         1.6,
+         88.375
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Wall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1,
+       1.8,
+       3.25
+      ],
+      "Color": [
+       1.0,
+       0.8235,
+       0.2745
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         17.5,
+         1.6,
+         91.625
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Wall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1,
+       1.8,
+       3.25
+      ],
+      "Color": [
+       1.0,
+       0.4118,
+       0.6863
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         17.5,
+         1.6,
+         94.875
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.3725,
+       0.5882
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -4.042,
+         1.518,
+         84.453
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.7059,
+       0.4706,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -3.923,
+         1.492,
+         86.299
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.3529,
+       0.7451,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -4.068,
+         1.489,
+         88.13
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.3725,
+       0.5882
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -4.098,
+         1.641,
+         90.052
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.3725,
+       0.5882
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -3.893,
+         1.734,
+         91.87
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.3725,
+       0.5882
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -3.981,
+         1.629,
+         93.79
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.7059,
+       0.4706,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -3.986,
+         1.51,
+         95.558
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.3529,
+       0.7451,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -2.092,
+         1.589,
+         84.479
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.3725,
+       0.5882
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -2.095,
+         1.707,
+         86.236
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.3529,
+       0.7451,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -1.989,
+         1.478,
+         88.072
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.4314,
+       0.8824,
+       0.549
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -2.001,
+         1.689,
+         90.044
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.3529,
+       0.7451,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -1.979,
+         1.654,
+         91.825
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.7059,
+       0.4706,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -1.952,
+         1.56,
+         93.726
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.7059,
+       0.4706,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -2.001,
+         1.605,
+         95.563
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.8235,
+       0.2745
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         0.115,
+         1.503,
+         84.415
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.3725,
+       0.5882
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -0.084,
+         1.67,
+         86.212
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.8235,
+       0.2745
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         0.063,
+         1.708,
+         88.203
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.4314,
+       0.8824,
+       0.549
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -0.038,
+         1.608,
+         89.999
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.3725,
+       0.5882
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -0.103,
+         1.492,
+         91.82
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.4314,
+       0.8824,
+       0.549
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -0.105,
+         1.766,
+         93.738
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.3725,
+       0.5882
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -0.052,
+         1.624,
+         95.598
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.4314,
+       0.8824,
+       0.549
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         2.106,
+         1.61,
+         84.446
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.3529,
+       0.7451,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         1.894,
+         1.796,
+         86.226
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.3529,
+       0.7451,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         1.975,
+         1.863,
+         88.142
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.4314,
+       0.8824,
+       0.549
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         1.988,
+         1.697,
+         90.061
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.8235,
+       0.2745
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         2.087,
+         1.575,
+         91.844
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.3725,
+       0.5882
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         2.044,
+         1.621,
+         93.671
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.4314,
+       0.8824,
+       0.549
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         1.922,
+         1.554,
+         95.529
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.3529,
+       0.7451,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         4.079,
+         1.532,
+         84.394
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.3529,
+       0.7451,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         3.981,
+         1.616,
+         86.296
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.3725,
+       0.5882
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         4.046,
+         1.682,
+         88.162
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.7059,
+       0.4706,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         3.99,
+         1.842,
+         90.072
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.4314,
+       0.8824,
+       0.549
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         3.974,
+         1.63,
+         91.794
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.3529,
+       0.7451,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         3.895,
+         1.48,
+         93.668
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.7059,
+       0.4706,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         3.906,
+         1.72,
+         95.508
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.3725,
+       0.5882
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         5.916,
+         1.496,
+         84.407
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.8235,
+       0.2745
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         5.897,
+         1.544,
+         86.266
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.3725,
+       0.5882
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         6.109,
+         1.721,
+         88.139
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.4314,
+       0.8824,
+       0.549
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         6.084,
+         1.897,
+         89.995
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.8235,
+       0.2745
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         5.955,
+         1.515,
+         91.897
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.3529,
+       0.7451,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         5.995,
+         1.761,
+         93.717
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.7059,
+       0.4706,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         6.108,
+         1.688,
+         95.515
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.3725,
+       0.5882
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         8.099,
+         1.791,
+         84.396
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.3529,
+       0.7451,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         8.047,
+         1.568,
+         86.264
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.7059,
+       0.4706,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         7.965,
+         1.55,
+         88.15
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.3529,
+       0.7451,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         7.959,
+         1.55,
+         90.05
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.3529,
+       0.7451,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         8.073,
+         1.818,
+         91.896
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.3725,
+       0.5882
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         7.928,
+         1.672,
+         93.751
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.7059,
+       0.4706,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         8.07,
+         1.663,
+         95.522
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.8235,
+       0.2745
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         10.11,
+         1.651,
+         84.498
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.3529,
+       0.7451,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         10.109,
+         1.614,
+         86.241
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.7059,
+       0.4706,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         9.993,
+         1.602,
+         88.14
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.3725,
+       0.5882
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         10.082,
+         1.666,
+         90.024
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.3529,
+       0.7451,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         10.08,
+         1.504,
+         91.839
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.8235,
+       0.2745
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         9.995,
+         1.53,
+         93.761
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.4314,
+       0.8824,
+       0.549
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         9.901,
+         1.876,
+         95.607
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.3529,
+       0.7451,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         11.976,
+         1.876,
+         84.465
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.4314,
+       0.8824,
+       0.549
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         12.118,
+         1.462,
+         86.3
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.4314,
+       0.8824,
+       0.549
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         12.074,
+         1.516,
+         88.195
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.3529,
+       0.7451,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         12.038,
+         1.608,
+         90.008
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.3725,
+       0.5882
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         11.885,
+         1.81,
+         91.893
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.3529,
+       0.7451,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         12.006,
+         1.87,
+         93.704
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.8235,
+       0.2745
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         12.078,
+         1.545,
+         95.532
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.7059,
+       0.4706,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         14.0,
+         1.794,
+         84.401
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.8235,
+       0.2745
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         13.981,
+         1.509,
+         86.351
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.7059,
+       0.4706,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         14.095,
+         1.748,
+         88.193
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.7059,
+       0.4706,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         13.981,
+         1.863,
+         90.0
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.3529,
+       0.7451,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         13.916,
+         1.68,
+         91.917
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.3529,
+       0.7451,
+       1.0
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         14.026,
+         1.799,
+         93.658
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.8235,
+       0.2745
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         13.994,
+         1.776,
+         95.58
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.3725,
+       0.5882
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         16.044,
+         1.689,
+         84.426
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.3725,
+       0.5882
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         16.092,
+         1.476,
+         86.236
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.3725,
+       0.5882
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         16.065,
+         1.678,
+         88.153
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.7059,
+       0.4706,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         15.986,
+         1.726,
+         90.001
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.4314,
+       0.8824,
+       0.549
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         15.928,
+         1.575,
+         91.858
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       1.0,
+       0.8235,
+       0.2745
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         16.002,
+         1.561,
+         93.718
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "PitBall",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1.75,
+       1.75,
+       1.75
+      ],
+      "Color": [
+       0.4314,
+       0.8824,
+       0.549
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         16.101,
+         1.852,
+         95.524
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball",
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false
+     }
+    },
+    {
+     "Name": "LandingGuard",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       24,
+       6,
+       15
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9804
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         6,
+         3,
+         90
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "Transparency": 1,
+      "CastShadow": false,
+      "Tags": [
+       "TrickObstacle"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

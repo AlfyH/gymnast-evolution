@@ -1,5 +1,6 @@
 -- Lobby and track: pads for testing, usable by admins (see DataService.isAdmin).
--- Pads are parts tagged "AdminPad" with an "Action" attribute matching a name in ACTIONS.
+-- Pads are parts tagged "AdminPad" with an "Action" attribute matching a name in ACTIONS. With a
+-- "HoldSeconds" attribute, the player has to stand on the pad for that long first.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -18,7 +19,7 @@ local STRENGTH_PER_STEP = 100
 local SKILL_REPS_PER_STEP = 10
 
 local AdminService = {}
-local standingOn: { [Player]: BasePart } = {}
+local standing: { [Player]: { pad: BasePart, since: number, used: boolean } } = {}
 
 -- Counts towards the skill of the track section in the pad's "Section" attribute.
 local function addSkillReps(player: Player, pad: BasePart)
@@ -55,6 +56,11 @@ local ACTIONS: { [string]: (Player, BasePart) -> () } = {
 			DataService.addSkillRep(player, trick.Id, Skills.REPS_TO_LEARN)
 		end
 	end,
+	ResetEverything = function(player)
+		DataService.resetEverything(player)
+		TrailService.resetSpeed(player)
+		player:LoadCharacterAsync() -- puts their own outfit back on, and starts them at the spawn
+	end,
 	DoubleSpeed = function(player)
 		TrailService.multiplySpeed(player, 2)
 	end,
@@ -86,18 +92,29 @@ local function checkPlayer(player: Player)
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	local root = humanoid and humanoid.RootPart
 	if not humanoid or not root or humanoid.Health <= 0 then
-		standingOn[player] = nil
+		standing[player] = nil
 		return
 	end
 
 	local pad = findPad(root.Position)
-	if pad and standingOn[player] ~= pad then
-		local action = ACTIONS[pad:GetAttribute("Action") :: string]
-		if action then
-			action(player, pad)
-		end
+	if not pad then
+		standing[player] = nil
+		return
 	end
-	standingOn[player] = pad
+	local visit = standing[player]
+	if not visit or visit.pad ~= pad then
+		visit = { pad = pad, since = os.clock(), used = false }
+		standing[player] = visit
+	end
+	local holdSeconds = (pad:GetAttribute("HoldSeconds") :: number?) or 0
+	if visit.used or os.clock() - visit.since < holdSeconds then
+		return
+	end
+	visit.used = true
+	local action = ACTIONS[pad:GetAttribute("Action") :: string]
+	if action then
+		task.spawn(action, player, pad) -- some take a moment, and mustn't hold up other players
+	end
 end
 
 local function watchPlayer(player: Player)
@@ -110,7 +127,7 @@ function AdminService.start()
 		watchPlayer(player)
 	end
 	Players.PlayerRemoving:Connect(function(player)
-		standingOn[player] = nil
+		standing[player] = nil
 	end)
 
 	-- Every frame, so that fast players can't skip over a pad.

@@ -285,6 +285,24 @@ function DataService.clearStats(player: Player)
 	end
 end
 
+-- For testing: takes the player back to being brand new. Once saved, this can't be undone.
+function DataService.resetEverything(player: Player)
+	local profile = profiles[player]
+	if not profile then
+		return
+	end
+	local data: any = profile.data
+	for upgrade in profile.tiers do
+		data[upgrade] = 0
+	end
+	data.Skills = {}
+	for _, trick in Tricks do
+		Skills.setReps(player, trick.Id, 0)
+	end
+	DataService.setRoutine(player, "")
+	DataService.clearStats(player) -- also takes the upgrades off the player
+end
+
 -- The best one owned of an upgrade: its position in its Config list, or 0.
 function DataService.getTier(player: Player, upgrade: Upgrade): number
 	local profile = profiles[player]
