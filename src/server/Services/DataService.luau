@@ -1,15 +1,24 @@
--- Holds each player's progress (strength, wins and upgrades) and saves it between sessions.
+-- Holds each player's progress (strength, wins, upgrades, skills and routine) and saves it between sessions.
 -- Other services change progress through the functions here.
 local DataStoreService = game:GetService("DataStoreService")
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
--- Testing: these accounts have plenty of everything in the published game, and can use the
--- admin area there. The extra amount, and upgrades bought with it, are never saved.
+local Shared = ReplicatedStorage.Shared
+local Skills = require(Shared.Skills)
+local Tricks = require(Shared.Config.Tricks)
+
+-- Testing: lets every player see and use the admin pads, including in the published game.
+-- Set this to false before release, so that only the accounts below can use them there.
+local ADMIN_PADS_FOR_EVERYONE = true
+
+-- Testing: these accounts have plenty of everything in the published game.
+-- The extra amount, and upgrades bought with it, are never saved.
 -- Use the number from the profile link: roblox.com/users/<number>/profile
 -- In Studio everyone is an admin, but starts with normal progress.
-local TESTER_USER_IDS: { number } = { 10143054596 }
--- local TESTER_USER_IDS: { number } = {}
+-- local TESTER_USER_IDS: { number } = { 10143054596 }
+local TESTER_USER_IDS: { number } = {}
 local UNLIMITED_AMOUNT = 1_000_000_000
 
 -- Studio has its own saves, so testing never changes progress in the published game.
@@ -27,6 +36,8 @@ type Data = {
 	Wins: number,
 	Leotard: number, -- best one owned, as a position in Config.Leotards (0 for none)
 	Bar: number, -- the same, for Config.Bars
+	Routine: string, -- trick Ids in order, separated by commas
+	Skills: { [string]: number }, -- trick Id -> times done, up to Skills.REPS_TO_LEARN
 }
 
 type Profile = {
@@ -86,9 +97,11 @@ local function saveProfile(profile: Profile)
 	activeSaves -= 1
 end
 
--- Admins can see and use the pads in the lobby's admin area.
+-- Admins can see and use the admin pads in the lobby and on the track.
 function DataService.isAdmin(player: Player): boolean
-	return RunService:IsStudio() or table.find(TESTER_USER_IDS, player.UserId) ~= nil
+	return ADMIN_PADS_FOR_EVERYONE
+		or RunService:IsStudio()
+		or table.find(TESTER_USER_IDS, player.UserId) ~= nil
 end
 
 local function hasUnlimited(player: Player): boolean
@@ -119,6 +132,8 @@ local function setUpPlayer(player: Player)
 			Wins = saved.Wins or 0,
 			Leotard = saved.Leotard or 0,
 			Bar = saved.Bar or 0,
+			Routine = saved.Routine or "",
+			Skills = saved.Skills or {},
 		},
 		bonus = if hasUnlimited(player) then UNLIMITED_AMOUNT else 0,
 		tiers = { Leotard = saved.Leotard or 0, Bar = saved.Bar or 0 },
@@ -132,6 +147,10 @@ local function setUpPlayer(player: Player)
 		player:SetAttribute("NotSaving", true) -- HudController shows a warning
 	end
 
+	for _, trick in Tricks do
+		Skills.setReps(player, trick.Id, profile.data.Skills[trick.Id] or 0)
+	end
+	player:SetAttribute("Routine", profile.data.Routine)
 	for upgrade, tier in profile.tiers do
 		player:SetAttribute(upgrade, tier)
 	end
@@ -179,8 +198,40 @@ function DataService.addWins(player: Player, amount: number)
 	end
 end
 
+-- Counts once towards learning a skill, or several times if given an amount.
+function DataService.addSkillRep(player: Player, trickId: string, amount: number?)
+	local profile = profiles[player]
+	local reps = profile and profile.data.Skills[trickId] or 0
+	if profile and reps < Skills.REPS_TO_LEARN then
+		reps = math.min(reps + (amount or 1), Skills.REPS_TO_LEARN)
+		profile.data.Skills[trickId] = reps
+		profile.changed = true
+		Skills.setReps(player, trickId, reps)
+	end
+end
+
+function DataService.setRoutine(player: Player, routine: string)
+	local profile = profiles[player]
+	if profile and profile.data.Routine ~= routine then
+		profile.data.Routine = routine
+		profile.changed = true
+		player:SetAttribute("Routine", routine)
+	end
+end
+
+-- For testing: gives plenty of strength and wins until the player leaves or clears their stats.
+-- Buying is free meanwhile, and neither the extra amount nor the purchases are saved.
+function DataService.giveUnlimited(player: Player)
+	local profile = profiles[player]
+	if profile then
+		profile.bonus = UNLIMITED_AMOUNT
+		showStat(player, "Strength", profile.data.Strength + profile.bonus)
+		showStat(player, "Wins", profile.data.Wins + profile.bonus)
+	end
+end
+
 -- For testing: sets strength and wins to 0, and turns off unlimited until the player rejoins.
--- Keeps leotards and bar upgrades.
+-- Keeps skills, and upgrades that were paid for, but takes back any bought while unlimited.
 function DataService.clearStats(player: Player)
 	local profile = profiles[player]
 	if profile then
@@ -190,6 +241,11 @@ function DataService.clearStats(player: Player)
 		profile.changed = true
 		showStat(player, "Strength", 0)
 		showStat(player, "Wins", 0)
+		for upgrade in profile.tiers do
+			local owned = (profile.data :: any)[upgrade]
+			profile.tiers[upgrade] = owned
+			player:SetAttribute(upgrade, owned)
+		end
 	end
 end
 

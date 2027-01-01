@@ -108,7 +108,20 @@ local function watchCharacter(character: Model)
 	local effects: { Instance }? = nil
 	local landing: CFrame? = nil
 
+	local function finishEffects()
+		if effects then
+			for _, effect in effects do
+				effect:Destroy()
+			end
+			effects = nil
+			if landing then
+				shockwave(landing.Position)
+			end
+		end
+	end
+
 	character:GetAttributeChangedSignal("TrickStart"):Connect(function()
+		finishEffects() -- in a routine, the next trick starts straight after the last
 		local root = character:FindFirstChild("HumanoidRootPart")
 		local started = character:GetAttribute("TrickStart") ~= nil
 		if started and root and root:IsA("BasePart") then
@@ -135,14 +148,6 @@ local function watchCharacter(character: Model)
 					)
 				end
 			end)
-		elseif effects then
-			for _, effect in effects do
-				effect:Destroy()
-			end
-			effects = nil
-			if landing then
-				shockwave(landing.Position)
-			end
 		end
 	end)
 end

@@ -1,0 +1,677 @@
+{
+ "ClassName": "Model",
+ "Children": [
+  {
+   "Name": "Mat",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     52,
+     0.5,
+     46
+    ],
+    "Color": [
+     1.0,
+     0.5882,
+     0.8039
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -2,
+       0.45,
+       32
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Tags": [
+     "TrickFloor"
+    ],
+    "Attributes": {
+     "Freestyle": {
+      "Bool": true
+     }
+    }
+   },
+   "Children": [
+    {
+     "Name": "Sign",
+     "ClassName": "BillboardGui",
+     "Properties": {
+      "Size": {
+       "UDim2": [
+        [
+         16,
+         0
+        ],
+        [
+         4,
+         0
+        ]
+       ]
+      },
+      "StudsOffsetWorldSpace": [
+       0,
+       12,
+       0
+      ],
+      "MaxDistance": 120
+     },
+     "Children": [
+      {
+       "Name": "Text",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BackgroundTransparency": 1,
+        "Text": "FREESTYLE MAT",
+        "TextColor3": [
+         1,
+         1,
+         1
+        ],
+        "TextStrokeTransparency": 0,
+        "Font": "GothamBold",
+        "TextScaled": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "Panel",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     12.0,
+     0.04,
+     44
+    ],
+    "Color": [
+     1.0,
+     0.7255,
+     0.8431
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -21.5,
+       0.71,
+       32
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false,
+    "CastShadow": false
+   }
+  },
+  {
+   "Name": "Panel",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     12.0,
+     0.04,
+     44
+    ],
+    "Color": [
+     0.7843,
+     0.9216,
+     1.0
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -8.5,
+       0.71,
+       32
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false,
+    "CastShadow": false
+   }
+  },
+  {
+   "Name": "Panel",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     12.0,
+     0.04,
+     44
+    ],
+    "Color": [
+     1.0,
+     0.9412,
+     0.7059
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       4.5,
+       0.71,
+       32
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false,
+    "CastShadow": false
+   }
+  },
+  {
+   "Name": "Panel",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     12.0,
+     0.04,
+     44
+    ],
+    "Color": [
+     0.8039,
+     0.9608,
+     0.8627
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       17.5,
+       0.71,
+       32
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false,
+    "CastShadow": false
+   }
+  },
+  {
+   "Name": "Edge",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     53,
+     0.7,
+     0.5
+    ],
+    "Color": [
+     1.0,
+     0.9804,
+     0.9882
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -2,
+       0.4,
+       8.75
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Edge",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.5,
+     0.7,
+     46
+    ],
+    "Color": [
+     1.0,
+     0.9804,
+     0.9882
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -28.25,
+       0.4,
+       32
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Edge",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     53,
+     0.7,
+     0.5
+    ],
+    "Color": [
+     1.0,
+     0.9804,
+     0.9882
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -2,
+       0.4,
+       55.25
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Edge",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     0.5,
+     0.7,
+     46
+    ],
+    "Color": [
+     1.0,
+     0.9804,
+     0.9882
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       24.25,
+       0.4,
+       32
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "CornerGumdrop",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1.8,
+     1.8,
+     1.8
+    ],
+    "Color": [
+     0.9216,
+     0.3137,
+     0.5882
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -28.0,
+       0.9,
+       9.0
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Ball",
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false,
+    "CastShadow": false
+   }
+  },
+  {
+   "Name": "CornerGumdrop",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1.8,
+     1.8,
+     1.8
+    ],
+    "Color": [
+     0.9216,
+     0.3137,
+     0.5882
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -28.0,
+       0.9,
+       55.0
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Ball",
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false,
+    "CastShadow": false
+   }
+  },
+  {
+   "Name": "CornerGumdrop",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1.8,
+     1.8,
+     1.8
+    ],
+    "Color": [
+     0.9216,
+     0.3137,
+     0.5882
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       24.0,
+       0.9,
+       9.0
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Ball",
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false,
+    "CastShadow": false
+   }
+  },
+  {
+   "Name": "CornerGumdrop",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1.8,
+     1.8,
+     1.8
+    ],
+    "Color": [
+     0.9216,
+     0.3137,
+     0.5882
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       24.0,
+       0.9,
+       55.0
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Ball",
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false,
+    "CastShadow": false
+   }
+  }
+ ]
+}

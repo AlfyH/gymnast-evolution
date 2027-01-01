@@ -1,11 +1,15 @@
--- The crowd: fans near a player jump and cheer when that player lands a trick.
+-- The crowd: fans near a player jump and cheer when that player learns a new skill.
 -- Fans are models tagged "CheerFan".
 local CollectionService = game:GetService("CollectionService")
 local Debris = game:GetService("Debris")
-local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
+
+local skillLearnt = ReplicatedStorage:WaitForChild("Shared")
+	:WaitForChild("Remotes")
+	:WaitForChild("SkillLearnt") :: RemoteEvent
 
 local FAN_TAG = "CheerFan"
 local CHEER_DISTANCE = 42 -- studs from the landing
@@ -99,37 +103,11 @@ local function celebrate(position: Vector3)
 	end
 end
 
-local function watchCharacter(character: Model)
-	local doingTrick = character:GetAttribute("TrickStart") ~= nil
-	local landing: CFrame? = character:GetAttribute("TrickTo") :: CFrame?
-	character:GetAttributeChangedSignal("TrickStart"):Connect(function()
-		local wasDoingTrick = doingTrick
-		doingTrick = character:GetAttribute("TrickStart") ~= nil
-		if doingTrick then
-			landing = character:GetAttribute("TrickTo") :: CFrame?
-			return
-		end
-
-		local humanoid = character:FindFirstChildOfClass("Humanoid")
-		if wasDoingTrick and landing and humanoid and humanoid.Health > 0 then
-			startFans(landing.Position)
-			celebrate(landing.Position)
-		end
-	end)
-end
-
-local function watchPlayer(player: Player)
-	player.CharacterAdded:Connect(watchCharacter)
-	if player.Character then
-		watchCharacter(player.Character)
-	end
-end
-
 function CrowdController.start()
-	Players.PlayerAdded:Connect(watchPlayer)
-	for _, player in Players:GetPlayers() do
-		watchPlayer(player)
-	end
+	skillLearnt.OnClientEvent:Connect(function(_, _, position: Vector3)
+		startFans(position)
+		celebrate(position)
+	end)
 	RunService.Heartbeat:Connect(updateFans)
 end
 

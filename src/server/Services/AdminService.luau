@@ -1,15 +1,20 @@
--- Lobby: pads for testing, usable only by admins (see DataService.isAdmin).
+-- Lobby and track: pads for testing, usable by admins (see DataService.isAdmin).
 -- Pads are parts tagged "AdminPad" with an "Action" attribute matching a name in ACTIONS.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
+local Shared = ReplicatedStorage.Shared
 local DataService = require(script.Parent.DataService)
+local Skills = require(Shared.Skills)
+local Tricks = require(Shared.Config.Tricks)
 
 local PAD_TAG = "AdminPad"
 local PAD_REACH = 8 -- how far above the pad still counts as being on it
 local WINS_PER_STEP = 100
 local STRENGTH_PER_STEP = 100
+local SKILL_REPS_PER_STEP = 10
 local MIN_SPEED = 2
 local MAX_SPEED = 256
 
@@ -23,7 +28,24 @@ local function multiplySpeed(player: Player, humanoid: Humanoid, factor: number)
 	humanoid.WalkSpeed = speed
 end
 
-local ACTIONS: { [string]: (Player, Humanoid) -> () } = {
+-- Counts towards the skill of the track section in the pad's "Section" attribute.
+local function addSkillReps(player: Player, pad: BasePart)
+	for _, trick in Tricks do
+		if
+			trick.Section == pad:GetAttribute("Section") and not Skills.isLearnt(player, trick.Id)
+		then
+			DataService.addSkillRep(player, trick.Id, SKILL_REPS_PER_STEP)
+			if Skills.isLearnt(player, trick.Id) then
+				Shared.Remotes.SkillLearnt:FireAllClients(player, trick.Id, pad.Position)
+			end
+		end
+	end
+end
+
+local ACTIONS: { [string]: (Player, Humanoid, BasePart) -> () } = {
+	AddSkillReps = function(player, _, pad)
+		addSkillReps(player, pad)
+	end,
 	ClearStats = function(player)
 		DataService.clearStats(player)
 	end,
@@ -32,6 +54,14 @@ local ACTIONS: { [string]: (Player, Humanoid) -> () } = {
 	end,
 	AddStrength = function(player)
 		DataService.addStrength(player, STRENGTH_PER_STEP)
+	end,
+	Unlimited = function(player)
+		DataService.giveUnlimited(player)
+	end,
+	LearnAllSkills = function(player)
+		for _, trick in Tricks do
+			DataService.addSkillRep(player, trick.Id, Skills.REPS_TO_LEARN)
+		end
 	end,
 	DoubleSpeed = function(player, humanoid)
 		multiplySpeed(player, humanoid, 2)
@@ -72,7 +102,7 @@ local function checkPlayer(player: Player)
 	if pad and standingOn[player] ~= pad then
 		local action = ACTIONS[pad:GetAttribute("Action") :: string]
 		if action then
-			action(player, humanoid)
+			action(player, humanoid, pad)
 		end
 	end
 	standingOn[player] = pad

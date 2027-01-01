@@ -6,6 +6,7 @@ local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Skills = require(Shared:WaitForChild("Skills"))
 local TrickFloor = require(Shared:WaitForChild("TrickFloor"))
 local Sections = require(Shared:WaitForChild("Config"):WaitForChild("Sections"))
 local Tricks = require(Shared:WaitForChild("Config"):WaitForChild("Tricks"))
@@ -16,12 +17,23 @@ local BodyPose = require(script.Parent.Parent:WaitForChild("BodyPose"))
 local TrickAnimations = require(script.Parent.Parent:WaitForChild("TrickAnimations"))
 
 local BLEND_TIME = 0.08 -- as a fraction of the trick
+local LINK_BLEND_SECONDS = 0.18 -- between linked tricks
+
+-- How a character is moving in its current trick.
+type Motion = {
+	startTime: number,
+	noticedAt: number,
+	last: Motion?, -- the trick this one is linked to
+	pose: { [string]: number },
+	weight: number,
+	turn: CFrame,
+}
 
 local CAMERA_HEIGHT = Vector3.new(0, 1.5, 0) -- how far above the body Roblox's camera looks
 
 local TrickController = {}
 local steadying = false
-local posing: { [Model]: boolean } = {} -- characters in the middle of a trick
+local motions: { [Model]: Motion } = {} -- characters in the middle of a trick
 
 local tricksById: { [string]: Tricks.Trick } = {}
 for _, trick in Tricks do
@@ -38,7 +50,23 @@ local function getTrick(character: Model): (Tricks.Trick?, number)
 	return trick, math.clamp(time, 0, 1)
 end
 
--- Moves and turns the whole body.
+-- Blends from how the last trick ended, so that linked tricks flow together.
+local function blendFromLast(motion: Motion)
+	local last = motion.last
+	local alpha = (os.clock() - motion.noticedAt) / LINK_BLEND_SECONDS
+	if not last or alpha >= 1 then
+		return
+	end
+	alpha = alpha * alpha * (3 - 2 * alpha)
+	for field, value in motion.pose do
+		local from = last.pose[field] or 0
+		motion.pose[field] = from + (value - from) * alpha
+	end
+	motion.weight = last.weight + (motion.weight - last.weight) * alpha
+	motion.turn = last.turn:Lerp(motion.turn, alpha)
+end
+
+-- Works out the trick's pose for this frame, then moves and turns the whole body.
 local function moveBody(character: Model)
 	local trick, time = getTrick(character)
 	local from = character:GetAttribute("TrickFrom")
@@ -49,16 +77,41 @@ local function moveBody(character: Model)
 		return
 	end
 
+	local startTime = character:GetAttribute("TrickStart")
+	local motion = motions[character]
+	if not motion or motion.startTime ~= startTime then
+		-- If the last trick is still going, then this one is linked to it.
+		if motion then
+			motion.last = nil
+		end
+		motion = {
+			startTime = startTime,
+			noticedAt = os.clock(),
+			last = motion,
+			pose = {},
+			weight = 0,
+			turn = from.Rotation,
+		}
+		motions[character] = motion
+	end
+
 	local pose, flight = TrickAnimations.sample(trick.Id, time)
+	local turn = trick.Turn * flight * 2 * math.pi
+	motion.pose = pose :: any
+	motion.turn = from.Rotation * CFrame.Angles(turn.X, turn.Y, turn.Z)
+	-- Blends in from, and back out to, the normal standing or walking animation.
+	local weightIn = if motion.last then 1 else time / BLEND_TIME
+	motion.weight = math.min(weightIn, (1 - time) / BLEND_TIME, 1)
+	blendFromLast(motion)
+
 	local height = 4 * trick.Height * flight * (1 - flight)
 	if (flight == 0 or flight == 1) and humanoid.RigType == Enum.HumanoidRigType.R15 then
 		-- On the floor: lower the body as the knees bend, so the feet stay down.
-		local thigh, shin = math.rad(pose.Legs), math.rad(pose.Legs - pose.Knees)
+		local legs, knees = motion.pose.Legs, motion.pose.Knees
+		local thigh, shin = math.rad(legs), math.rad(legs - knees)
 		height = -humanoid.HipHeight * (1 - (math.cos(thigh) + math.cos(shin)) / 2)
 	end
-	local turn = trick.Turn * flight * 2 * math.pi
-	root.CFrame = (from:Lerp(to, flight) + Vector3.yAxis * height)
-		* CFrame.Angles(turn.X, turn.Y, turn.Z)
+	root.CFrame = motion.turn + from.Position:Lerp(to.Position, flight) + Vector3.yAxis * height
 end
 
 -- The camera follows a point above the body, which would swing around during flips. This
@@ -80,21 +133,18 @@ end
 
 -- Bends the arms, legs and back.
 local function poseBody(character: Model)
-	local trick, time = getTrick(character)
-	if not trick then
-		if posing[character] then
-			posing[character] = nil
-			BodyPose.clear(character)
-		end
+	local motion = motions[character]
+	if not motion then
 		return
 	end
-	posing[character] = true
-
-	local pose = TrickAnimations.sample(trick.Id, time) :: any
+	if not getTrick(character) then
+		motions[character] = nil
+		BodyPose.clear(character)
+		return
+	end
+	local pose = table.clone(motion.pose) :: any
 	pose.Ankles = math.clamp(pose.Knees - pose.Legs, -30, 30) -- keeps the feet flat in a crouch
-	-- Blends in from, and back out to, the normal standing or walking animation.
-	local weight = math.min(time / BLEND_TIME, (1 - time) / BLEND_TIME, 1)
-	BodyPose.apply(character, pose, weight)
+	BodyPose.apply(character, pose, motion.weight)
 end
 
 -- Stops Roblox treating the local player's flips as tripping or falling.
@@ -188,7 +238,7 @@ function TrickController.start()
 	end)
 	Players.PlayerRemoving:Connect(function(leaving)
 		if leaving.Character then
-			posing[leaving.Character] = nil
+			motions[leaving.Character] = nil
 			BodyPose.clear(leaving.Character)
 		end
 	end)
@@ -203,19 +253,32 @@ function TrickController.start()
 			return
 		end
 
+		local counter = ""
+		local trickName = ""
+		for _, trick in Tricks do
+			if trick.Section == currentSection then
+				trickName = trick.Name
+				counter = if Skills.isLearnt(player, trick.Id)
+					then "learnt"
+					else `{Skills.getReps(player, trick.Id)}/{Skills.REPS_TO_LEARN} to unlock the win pad`
+			end
+		end
+
 		if player:GetAttribute("WinReady") == currentSection then
-			title.Text = `Win ready! Step on the win pad for +{formatNumber(section.Wins)}`
+			title.Text = `{trickName} {counter}. Win ready: step on the pad for +{formatNumber(
+				section.Wins
+			)}`
 			return
 		end
 		local touchOnly = UserInputService.TouchEnabled and not UserInputService.MouseEnabled
 		local action = if touchOnly then "Tap the screen" else "Press E or click"
-		for _, trick in Tricks do
-			if trick.Section == currentSection then
-				title.Text = `{action}: {trick.Name}`
-			end
-		end
+		title.Text = `{action}: {trickName} ({counter})`
 	end
-	player:GetAttributeChangedSignal("WinReady"):Connect(refresh)
+	player.AttributeChanged:Connect(function(name)
+		if name == "WinReady" or name:sub(1, 6) == "Skill_" then
+			refresh()
+		end
+	end)
 
 	RunService.Heartbeat:Connect(function()
 		local character = player.Character

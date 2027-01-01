@@ -1,5 +1,5 @@
 -- Helpers for gym floors: any flat, upright part tagged "TrickFloor".
--- Its "Section" attribute says which track section it is.
+-- Its "Section" attribute says which track section it is, or "Freestyle" is true.
 local CollectionService = game:GetService("CollectionService")
 
 local TAG = "TrickFloor"
@@ -28,6 +28,11 @@ end
 
 function TrickFloor.getSection(floor: BasePart): number?
 	return floor:GetAttribute("Section") :: number?
+end
+
+-- Whether this is a freestyle mat, where any learnt skill is allowed.
+function TrickFloor.isFreestyle(floor: BasePart): boolean
+	return floor:GetAttribute("Freestyle") == true
 end
 
 function TrickFloor.clamp(floor: BasePart, position: Vector3): Vector3

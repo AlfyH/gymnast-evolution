@@ -1,0 +1,1120 @@
+{
+ "ClassName": "Model",
+ "Properties": {
+  "Tags": [
+   "AdminArea"
+  ]
+ },
+ "Children": [
+  {
+   "Name": "Section1SkillPad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     5,
+     0.3,
+     5
+    ],
+    "Color": [
+     0.3529,
+     0.902,
+     0.5882
+    ],
+    "Material": "Neon",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       44,
+       0.9,
+       11
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Tags": [
+     "AdminPad"
+    ],
+    "Attributes": {
+     "Action": {
+      "String": "AddSkillReps"
+     },
+     "Section": {
+      "Float64": 1
+     }
+    }
+   },
+   "Children": [
+    {
+     "Name": "Sign",
+     "ClassName": "BillboardGui",
+     "Properties": {
+      "Size": {
+       "UDim2": [
+        [
+         8,
+         0
+        ],
+        [
+         2.4,
+         0
+        ]
+       ]
+      },
+      "StudsOffsetWorldSpace": [
+       0,
+       6.5,
+       0
+      ],
+      "MaxDistance": 100
+     },
+     "Children": [
+      {
+       "Name": "Text",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BackgroundTransparency": 1,
+        "Text": "ADMIN\n+10 skill points",
+        "TextColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "TextStrokeTransparency": 0,
+        "Font": "GothamBold",
+        "TextScaled": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "Section2SkillPad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     5,
+     0.3,
+     5
+    ],
+    "Color": [
+     0.3529,
+     0.902,
+     0.5882
+    ],
+    "Material": "Neon",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       104,
+       0.9,
+       11
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Tags": [
+     "AdminPad"
+    ],
+    "Attributes": {
+     "Action": {
+      "String": "AddSkillReps"
+     },
+     "Section": {
+      "Float64": 2
+     }
+    }
+   },
+   "Children": [
+    {
+     "Name": "Sign",
+     "ClassName": "BillboardGui",
+     "Properties": {
+      "Size": {
+       "UDim2": [
+        [
+         8,
+         0
+        ],
+        [
+         2.4,
+         0
+        ]
+       ]
+      },
+      "StudsOffsetWorldSpace": [
+       0,
+       6.5,
+       0
+      ],
+      "MaxDistance": 100
+     },
+     "Children": [
+      {
+       "Name": "Text",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BackgroundTransparency": 1,
+        "Text": "ADMIN\n+10 skill points",
+        "TextColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "TextStrokeTransparency": 0,
+        "Font": "GothamBold",
+        "TextScaled": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "Section3SkillPad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     5,
+     0.3,
+     5
+    ],
+    "Color": [
+     0.3529,
+     0.902,
+     0.5882
+    ],
+    "Material": "Neon",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       164,
+       0.9,
+       11
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Tags": [
+     "AdminPad"
+    ],
+    "Attributes": {
+     "Action": {
+      "String": "AddSkillReps"
+     },
+     "Section": {
+      "Float64": 3
+     }
+    }
+   },
+   "Children": [
+    {
+     "Name": "Sign",
+     "ClassName": "BillboardGui",
+     "Properties": {
+      "Size": {
+       "UDim2": [
+        [
+         8,
+         0
+        ],
+        [
+         2.4,
+         0
+        ]
+       ]
+      },
+      "StudsOffsetWorldSpace": [
+       0,
+       6.5,
+       0
+      ],
+      "MaxDistance": 100
+     },
+     "Children": [
+      {
+       "Name": "Text",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BackgroundTransparency": 1,
+        "Text": "ADMIN\n+10 skill points",
+        "TextColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "TextStrokeTransparency": 0,
+        "Font": "GothamBold",
+        "TextScaled": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "Section4SkillPad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     5,
+     0.3,
+     5
+    ],
+    "Color": [
+     0.3529,
+     0.902,
+     0.5882
+    ],
+    "Material": "Neon",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       224,
+       0.9,
+       11
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Tags": [
+     "AdminPad"
+    ],
+    "Attributes": {
+     "Action": {
+      "String": "AddSkillReps"
+     },
+     "Section": {
+      "Float64": 4
+     }
+    }
+   },
+   "Children": [
+    {
+     "Name": "Sign",
+     "ClassName": "BillboardGui",
+     "Properties": {
+      "Size": {
+       "UDim2": [
+        [
+         8,
+         0
+        ],
+        [
+         2.4,
+         0
+        ]
+       ]
+      },
+      "StudsOffsetWorldSpace": [
+       0,
+       6.5,
+       0
+      ],
+      "MaxDistance": 100
+     },
+     "Children": [
+      {
+       "Name": "Text",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BackgroundTransparency": 1,
+        "Text": "ADMIN\n+10 skill points",
+        "TextColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "TextStrokeTransparency": 0,
+        "Font": "GothamBold",
+        "TextScaled": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "Section5SkillPad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     5,
+     0.3,
+     5
+    ],
+    "Color": [
+     0.3529,
+     0.902,
+     0.5882
+    ],
+    "Material": "Neon",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       284,
+       0.9,
+       11
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Tags": [
+     "AdminPad"
+    ],
+    "Attributes": {
+     "Action": {
+      "String": "AddSkillReps"
+     },
+     "Section": {
+      "Float64": 5
+     }
+    }
+   },
+   "Children": [
+    {
+     "Name": "Sign",
+     "ClassName": "BillboardGui",
+     "Properties": {
+      "Size": {
+       "UDim2": [
+        [
+         8,
+         0
+        ],
+        [
+         2.4,
+         0
+        ]
+       ]
+      },
+      "StudsOffsetWorldSpace": [
+       0,
+       6.5,
+       0
+      ],
+      "MaxDistance": 100
+     },
+     "Children": [
+      {
+       "Name": "Text",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BackgroundTransparency": 1,
+        "Text": "ADMIN\n+10 skill points",
+        "TextColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "TextStrokeTransparency": 0,
+        "Font": "GothamBold",
+        "TextScaled": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "Section6SkillPad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     5,
+     0.3,
+     5
+    ],
+    "Color": [
+     0.3529,
+     0.902,
+     0.5882
+    ],
+    "Material": "Neon",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       344,
+       0.9,
+       11
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Tags": [
+     "AdminPad"
+    ],
+    "Attributes": {
+     "Action": {
+      "String": "AddSkillReps"
+     },
+     "Section": {
+      "Float64": 6
+     }
+    }
+   },
+   "Children": [
+    {
+     "Name": "Sign",
+     "ClassName": "BillboardGui",
+     "Properties": {
+      "Size": {
+       "UDim2": [
+        [
+         8,
+         0
+        ],
+        [
+         2.4,
+         0
+        ]
+       ]
+      },
+      "StudsOffsetWorldSpace": [
+       0,
+       6.5,
+       0
+      ],
+      "MaxDistance": 100
+     },
+     "Children": [
+      {
+       "Name": "Text",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BackgroundTransparency": 1,
+        "Text": "ADMIN\n+10 skill points",
+        "TextColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "TextStrokeTransparency": 0,
+        "Font": "GothamBold",
+        "TextScaled": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "Section7SkillPad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     5,
+     0.3,
+     5
+    ],
+    "Color": [
+     0.3529,
+     0.902,
+     0.5882
+    ],
+    "Material": "Neon",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       404,
+       0.9,
+       11
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Tags": [
+     "AdminPad"
+    ],
+    "Attributes": {
+     "Action": {
+      "String": "AddSkillReps"
+     },
+     "Section": {
+      "Float64": 7
+     }
+    }
+   },
+   "Children": [
+    {
+     "Name": "Sign",
+     "ClassName": "BillboardGui",
+     "Properties": {
+      "Size": {
+       "UDim2": [
+        [
+         8,
+         0
+        ],
+        [
+         2.4,
+         0
+        ]
+       ]
+      },
+      "StudsOffsetWorldSpace": [
+       0,
+       6.5,
+       0
+      ],
+      "MaxDistance": 100
+     },
+     "Children": [
+      {
+       "Name": "Text",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BackgroundTransparency": 1,
+        "Text": "ADMIN\n+10 skill points",
+        "TextColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "TextStrokeTransparency": 0,
+        "Font": "GothamBold",
+        "TextScaled": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "Section8SkillPad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     5,
+     0.3,
+     5
+    ],
+    "Color": [
+     0.3529,
+     0.902,
+     0.5882
+    ],
+    "Material": "Neon",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       464,
+       0.9,
+       11
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Tags": [
+     "AdminPad"
+    ],
+    "Attributes": {
+     "Action": {
+      "String": "AddSkillReps"
+     },
+     "Section": {
+      "Float64": 8
+     }
+    }
+   },
+   "Children": [
+    {
+     "Name": "Sign",
+     "ClassName": "BillboardGui",
+     "Properties": {
+      "Size": {
+       "UDim2": [
+        [
+         8,
+         0
+        ],
+        [
+         2.4,
+         0
+        ]
+       ]
+      },
+      "StudsOffsetWorldSpace": [
+       0,
+       6.5,
+       0
+      ],
+      "MaxDistance": 100
+     },
+     "Children": [
+      {
+       "Name": "Text",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BackgroundTransparency": 1,
+        "Text": "ADMIN\n+10 skill points",
+        "TextColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "TextStrokeTransparency": 0,
+        "Font": "GothamBold",
+        "TextScaled": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "Section9SkillPad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     5,
+     0.3,
+     5
+    ],
+    "Color": [
+     0.3529,
+     0.902,
+     0.5882
+    ],
+    "Material": "Neon",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       524,
+       0.9,
+       11
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Tags": [
+     "AdminPad"
+    ],
+    "Attributes": {
+     "Action": {
+      "String": "AddSkillReps"
+     },
+     "Section": {
+      "Float64": 9
+     }
+    }
+   },
+   "Children": [
+    {
+     "Name": "Sign",
+     "ClassName": "BillboardGui",
+     "Properties": {
+      "Size": {
+       "UDim2": [
+        [
+         8,
+         0
+        ],
+        [
+         2.4,
+         0
+        ]
+       ]
+      },
+      "StudsOffsetWorldSpace": [
+       0,
+       6.5,
+       0
+      ],
+      "MaxDistance": 100
+     },
+     "Children": [
+      {
+       "Name": "Text",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BackgroundTransparency": 1,
+        "Text": "ADMIN\n+10 skill points",
+        "TextColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "TextStrokeTransparency": 0,
+        "Font": "GothamBold",
+        "TextScaled": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "Section10SkillPad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     5,
+     0.3,
+     5
+    ],
+    "Color": [
+     0.3529,
+     0.902,
+     0.5882
+    ],
+    "Material": "Neon",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       584,
+       0.9,
+       11
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Tags": [
+     "AdminPad"
+    ],
+    "Attributes": {
+     "Action": {
+      "String": "AddSkillReps"
+     },
+     "Section": {
+      "Float64": 10
+     }
+    }
+   },
+   "Children": [
+    {
+     "Name": "Sign",
+     "ClassName": "BillboardGui",
+     "Properties": {
+      "Size": {
+       "UDim2": [
+        [
+         8,
+         0
+        ],
+        [
+         2.4,
+         0
+        ]
+       ]
+      },
+      "StudsOffsetWorldSpace": [
+       0,
+       6.5,
+       0
+      ],
+      "MaxDistance": 100
+     },
+     "Children": [
+      {
+       "Name": "Text",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BackgroundTransparency": 1,
+        "Text": "ADMIN\n+10 skill points",
+        "TextColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "TextStrokeTransparency": 0,
+        "Font": "GothamBold",
+        "TextScaled": true
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -12,7 +12,7 @@
    "Properties": {
     "Anchored": true,
     "Size": [
-     50,
+     70,
      0.6,
      11
     ],
@@ -25,7 +25,7 @@
     "CFrame": {
      "CFrame": {
       "position": [
-       -4,
+       6,
        0.3,
        -40
       ],
@@ -56,7 +56,7 @@
    "Properties": {
     "Anchored": true,
     "Size": [
-     50,
+     70,
      1.2,
      0.6
     ],
@@ -69,7 +69,7 @@
     "CFrame": {
      "CFrame": {
       "position": [
-       -4,
+       6,
        0.6,
        -45.7
       ],
@@ -676,6 +676,222 @@
         },
         "BackgroundTransparency": 1,
         "Text": "+100 strength",
+        "TextColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "TextStrokeTransparency": 0,
+        "Font": "GothamBold",
+        "TextScaled": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "UnlimitedPad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     7,
+     0.3,
+     7
+    ],
+    "Color": [
+     1.0,
+     0.3529,
+     0.6275
+    ],
+    "Material": "Neon",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       26,
+       0.75,
+       -40
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Tags": [
+     "AdminPad"
+    ],
+    "Attributes": {
+     "Action": {
+      "String": "Unlimited"
+     }
+    }
+   },
+   "Children": [
+    {
+     "Name": "Sign",
+     "ClassName": "BillboardGui",
+     "Properties": {
+      "Size": {
+       "UDim2": [
+        [
+         8,
+         0
+        ],
+        [
+         2.4,
+         0
+        ]
+       ]
+      },
+      "StudsOffsetWorldSpace": [
+       0,
+       6.5,
+       0
+      ],
+      "MaxDistance": 100
+     },
+     "Children": [
+      {
+       "Name": "Text",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BackgroundTransparency": 1,
+        "Text": "Infinite strength\nand wins",
+        "TextColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "TextStrokeTransparency": 0,
+        "Font": "GothamBold",
+        "TextScaled": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "LearnAllSkillsPad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     7,
+     0.3,
+     7
+    ],
+    "Color": [
+     0.2,
+     0.85,
+     0.8
+    ],
+    "Material": "Neon",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       36,
+       0.75,
+       -40
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Tags": [
+     "AdminPad"
+    ],
+    "Attributes": {
+     "Action": {
+      "String": "LearnAllSkills"
+     }
+    }
+   },
+   "Children": [
+    {
+     "Name": "Sign",
+     "ClassName": "BillboardGui",
+     "Properties": {
+      "Size": {
+       "UDim2": [
+        [
+         8,
+         0
+        ],
+        [
+         2.4,
+         0
+        ]
+       ]
+      },
+      "StudsOffsetWorldSpace": [
+       0,
+       6.5,
+       0
+      ],
+      "MaxDistance": 100
+     },
+     "Children": [
+      {
+       "Name": "Text",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BackgroundTransparency": 1,
+        "Text": "Learn all\nskills",
         "TextColor3": [
          1.0,
          1.0,
