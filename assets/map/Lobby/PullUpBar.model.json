@@ -1,0 +1,77 @@
+{
+  "ClassName": "Model",
+  "Children": [
+    {
+      "Name": "Bar",
+      "ClassName": "Part",
+      "Properties": {
+        "Anchored": true,
+        "Size": [
+          12,
+          0.3,
+          0.3
+        ],
+        "Position": [
+          0,
+          7,
+          -20
+        ],
+        "Color": [
+          0.8,
+          0.8,
+          0.85
+        ],
+        "Material": "Metal",
+        "Tags": [
+          "PullUpBar"
+        ]
+      }
+    },
+    {
+      "Name": "LeftPost",
+      "ClassName": "Part",
+      "Properties": {
+        "Anchored": true,
+        "Size": [
+          0.5,
+          7.5,
+          0.5
+        ],
+        "Position": [
+          -6.25,
+          3.75,
+          -20
+        ],
+        "Color": [
+          0.2,
+          0.2,
+          0.25
+        ],
+        "Material": "Metal"
+      }
+    },
+    {
+      "Name": "RightPost",
+      "ClassName": "Part",
+      "Properties": {
+        "Anchored": true,
+        "Size": [
+          0.5,
+          7.5,
+          0.5
+        ],
+        "Position": [
+          6.25,
+          3.75,
+          -20
+        ],
+        "Color": [
+          0.2,
+          0.2,
+          0.25
+        ],
+        "Material": "Metal"
+      }
+    }
+  ]
+}

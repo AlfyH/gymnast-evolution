@@ -1,2 +1,11 @@
 -- Pull-up bar settings: strength gained and how often.
-return {}
+return {
+	StrengthPerRep = 1,
+	SecondsPerRep = 2,
+
+	-- Pose, in studs for a default-height avatar (scaled for taller/shorter ones).
+	HangDistance = 2.6, -- how far the body's centre hangs below the bar
+	PullHeight = 1.4, -- how far the body rises on each rep
+	BodyOffset = 0.8, -- how far the body sits back from the bar
+	GripHalfWidth = 1, -- distance from the body's centre to each hand
+}
