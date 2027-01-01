@@ -1,96 +1,86 @@
--- On-screen display: strength and win totals, a hint while training, and a button that turns
--- reading aloud on and off.
+-- On-screen display: strength and win totals, a hint for beginners while training, a warning if progress can't be
+-- saved, and a button that turns reading aloud on and off.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
+local SideBar = require(script.Parent.Parent:WaitForChild("SideBar"))
 local Speech = require(script.Parent.Parent:WaitForChild("Speech"))
-local formatNumber = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("formatNumber"))
+local Theme = require(script.Parent.Parent:WaitForChild("Theme"))
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Skills = require(Shared:WaitForChild("Skills"))
+local formatNumber = require(Shared:WaitForChild("formatNumber"))
+
+local SHORTEN_FROM = 100_000 -- the badges have no room for longer numbers
+local UNITS = { { 1e12, "T" }, { 1e9, "B" }, { 1e6, "M" }, { 1e3, "K" } }
 
 local HudController = {}
 
-local function createLabel(
-	parent: Instance,
-	name: string,
-	position: UDim2,
-	height: number
-): TextLabel
-	local label = Instance.new("TextLabel")
-	label.Name = name
-	label.AnchorPoint = Vector2.new(0.5, 0)
-	label.Position = position
-	label.Size = UDim2.fromOffset(340, height)
-	label.BackgroundColor3 = Color3.fromRGB(30, 30, 45)
-	label.BackgroundTransparency = 0.25
-	label.TextColor3 = Color3.new(1, 1, 1)
-	label.Font = Enum.Font.GothamBold
-	label.TextSize = height * 0.5
-
-	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, 10)
-	corner.Parent = label
-
-	label.Parent = parent
-	return label
+local function shorten(value: number): string
+	if value >= SHORTEN_FROM then
+		for _, unit in UNITS do
+			local size, letter = unit[1] :: number, unit[2] :: string
+			if value >= size then
+				-- Rounded down, so that it never looks like enough when it isn't.
+				return `{math.floor(value / size * 10) / 10}{letter}`
+			end
+		end
+	end
+	return formatNumber(value)
 end
 
-local function createSpeechButton(gui: ScreenGui)
-	local button = Instance.new("TextButton")
-	button.Name = "SpeechButton"
-	button.Position = UDim2.new(0, 12, 0.35, -62) -- above the Skills button
-	button.Size = UDim2.fromOffset(54, 54)
-	button.BackgroundColor3 = Color3.fromRGB(30, 30, 45)
-	button.BackgroundTransparency = 0.25
-	button.TextSize = 30
-	button.Text = "🔊"
-	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, 12)
-	corner.Parent = button
+local function addSpeechButton()
+	local button = SideBar.addButton("🔊", Theme.BLUE, 2)
 	button.Activated:Connect(function()
 		Speech.setEnabled(not Speech.isEnabled())
 		button.Text = if Speech.isEnabled() then "🔊" else "🔇"
+		button.BackgroundColor3 = if Speech.isEnabled() then Theme.BLUE else Theme.GREY
 	end)
-	button.Parent = gui
+end
+
+local function showTotal(total: IntValue, icon: string, color: Color3, order: number)
+	local setText = SideBar.addBadge(icon, color, order)
+	local last = total.Value
+	setText(shorten(last), false)
+	total.Changed:Connect(function(value)
+		setText(shorten(value), value > last)
+		last = value
+	end)
 end
 
 function HudController.start()
 	local player = Players.LocalPlayer
+	addSpeechButton()
 
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "Hud"
 	gui.ResetOnSpawn = false
 	gui.Parent = player:WaitForChild("PlayerGui")
 
-	local statsLabel = createLabel(gui, "Stats", UDim2.new(0.5, 0, 0, 10), 44)
-	createSpeechButton(gui)
-	local hintLabel = createLabel(gui, "Hint", UDim2.new(0.5, 0, 0, 60), 32)
-	hintLabel.Text = "⬆️ Jump to get off"
-	hintLabel.Visible = false
+	local hint = Theme.createBanner(gui, "Hint", 10, 22)
+	hint.Text = "⬆️ Jump to get off"
+	hint.Visible = false
 
 	-- Set by the server if this player's progress could not be loaded.
-	local warningLabel = createLabel(gui, "SaveWarning", UDim2.new(0.5, 0, 0, 100), 32)
-	warningLabel.Text = "⚠️ 💾 Not saving. Try rejoining."
-	warningLabel.TextColor3 = Color3.fromRGB(255, 130, 130)
+	local warning = Theme.createBanner(gui, "SaveWarning", 62, 16)
+	warning.Text = "⚠️ 💾 Not saving. Try rejoining."
+	warning.TextColor3 = Color3.fromRGB(255, 190, 190)
 	local function updateWarning()
-		warningLabel.Visible = player:GetAttribute("NotSaving") == true
+		warning.Visible = player:GetAttribute("NotSaving") == true
 	end
 	player:GetAttributeChangedSignal("NotSaving"):Connect(updateWarning)
 	updateWarning()
 
 	RunService.Heartbeat:Connect(function()
 		local character = player.Character
-		hintLabel.Visible = character ~= nil and character:GetAttribute("PullUpStart") ~= nil
+		hint.Visible = character ~= nil
+			and character:GetAttribute("PullUpStart") ~= nil
+			and Skills.isBeginner(player)
 	end)
 
 	local leaderstats = player:WaitForChild("leaderstats")
-	local strength = leaderstats:WaitForChild("Strength") :: IntValue
-	local wins = leaderstats:WaitForChild("Wins") :: IntValue
-	local function update()
-		statsLabel.Text = `💪 {formatNumber(strength.Value)}     🏆 {formatNumber(wins.Value)}`
-	end
-	strength.Changed:Connect(update)
-	wins.Changed:Connect(update)
-	update()
+	showTotal(leaderstats:WaitForChild("Strength") :: IntValue, "💪", Theme.PINK, 1)
+	showTotal(leaderstats:WaitForChild("Wins") :: IntValue, "🏆", Theme.YELLOW, 2)
 end
 
 return HudController

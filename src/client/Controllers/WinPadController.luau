@@ -1,5 +1,6 @@
--- Points a bouncing arrow at the win pad when it is ready. Covers each win pad with a solid block until the local player has learnt that section's
--- skill, and shows what the pad pays them. Only affects this player's view; the server also checks before paying wins.
+-- Covers each win pad with a solid block until the local player has learnt that section's skill,
+-- then points a bouncing arrow at it if they are a beginner in the section. Also shows what the pad pays
+-- them. Only affects this player's view; the server also checks before paying wins.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -7,6 +8,7 @@ local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Skills = require(Shared:WaitForChild("Skills"))
+local TrickFloor = require(Shared:WaitForChild("TrickFloor"))
 local Tricks = require(Shared:WaitForChild("Config"):WaitForChild("Tricks"))
 local formatNumber = require(Shared:WaitForChild("formatNumber"))
 local getPayout = require(Shared:WaitForChild("getPayout"))
@@ -65,9 +67,25 @@ local function createArrow(pad: Instance): BillboardGui
 	return gui
 end
 
--- Bounces an arrow over the pad that is ready to pay the player.
+-- The section to point out the win pad in: the one a beginner is in, if it will pay them.
+local function getArrowSection(player: Player): number?
+	if not Skills.isBeginner(player) then
+		return nil
+	end
+	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+	local floor = if root and root:IsA("BasePart") then TrickFloor.find(root.Position) else nil
+	local section = floor and TrickFloor.getSection(floor)
+	for _, trick in Tricks do
+		if section and trick.Section == section and Skills.isLearnt(player, trick.Id) then
+			return section
+		end
+	end
+	return nil
+end
+
+-- Bounces an arrow over that pad.
 local function updateArrows(player: Player)
-	local ready = player:GetAttribute("WinReady")
+	local ready = getArrowSection(player)
 	for _, pad in CollectionService:GetTagged(PAD_TAG) do
 		local isReady = ready ~= nil and pad:GetAttribute("Section") == ready
 		local arrow = pad:FindFirstChild("Arrow") :: BillboardGui?

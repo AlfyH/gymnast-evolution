@@ -29,7 +29,7 @@ local RETRY_SECONDS = 1
 
 local STATS = { "Strength", "Wins" }
 
-type Upgrade = "Leotard" | "Bar" | "Aura" | "Flourish" | "Trail"
+type Upgrade = "Leotard" | "Bar" | "Aura" | "Flourish" | "Trail" | "Pet"
 
 type Data = {
 	Strength: number,
@@ -39,7 +39,9 @@ type Data = {
 	Aura: number, -- the same, for Config.Auras
 	Flourish: number, -- the same, for Config.Flourishes
 	Trail: number, -- the same, for Config.Trails
+	Pet: number, -- the same, for Config.Pets
 	FlourishInUse: number, -- which owned flourish to do on landing (0 for none)
+	PetInUse: number, -- which owned pet follows the player (0 for none)
 	Routine: string, -- trick Ids in order, separated by commas
 	Skills: { [string]: number }, -- trick Id -> times done, up to Skills.REPS_TO_LEARN
 }
@@ -139,7 +141,9 @@ local function setUpPlayer(player: Player)
 			Aura = saved.Aura or 0,
 			Flourish = saved.Flourish or 0,
 			Trail = saved.Trail or 0,
+			Pet = saved.Pet or 0,
 			FlourishInUse = math.min(saved.FlourishInUse or 0, saved.Flourish or 0),
+			PetInUse = math.min(saved.PetInUse or 0, saved.Pet or 0),
 			Routine = saved.Routine or "",
 			Skills = saved.Skills or {},
 		},
@@ -150,6 +154,7 @@ local function setUpPlayer(player: Player)
 			Aura = saved.Aura or 0,
 			Flourish = saved.Flourish or 0,
 			Trail = saved.Trail or 0,
+			Pet = saved.Pet or 0,
 		},
 		canSave = loaded,
 		changed = false,
@@ -169,6 +174,7 @@ local function setUpPlayer(player: Player)
 		player:SetAttribute(upgrade, tier)
 	end
 	player:SetAttribute("FlourishInUse", profile.data.FlourishInUse)
+	player:SetAttribute("PetInUse", profile.data.PetInUse)
 
 	-- Roblox shows values inside a folder named "leaderstats" on the player list.
 	local leaderstats = Instance.new("Folder")
@@ -234,13 +240,15 @@ function DataService.setRoutine(player: Player, routine: string)
 	end
 end
 
--- Switches to a flourish the player owns, or to none with 0.
-function DataService.useFlourish(player: Player, tier: number)
+-- Switches to a flourish or pet the player owns, or to none with 0.
+function DataService.useTier(player: Player, upgrade: "Flourish" | "Pet", tier: number)
 	local profile = profiles[player]
-	if profile and tier >= 0 and tier <= profile.tiers.Flourish then
-		profile.data.FlourishInUse = tier
+	if profile and tier >= 0 and tier <= profile.tiers[upgrade] then
+		local name = upgrade .. "InUse"
+		local data: any = profile.data
+		data[name] = tier
 		profile.changed = true
-		player:SetAttribute("FlourishInUse", tier)
+		player:SetAttribute(name, tier)
 	end
 end
 
@@ -271,7 +279,9 @@ function DataService.clearStats(player: Player)
 			profile.tiers[upgrade] = owned
 			player:SetAttribute(upgrade, owned)
 		end
-		DataService.useFlourish(player, math.min(profile.data.FlourishInUse, profile.data.Flourish))
+		local data = profile.data
+		DataService.useTier(player, "Flourish", math.min(data.FlourishInUse, data.Flourish))
+		DataService.useTier(player, "Pet", math.min(data.PetInUse, data.Pet))
 	end
 end
 

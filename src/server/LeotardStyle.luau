@@ -78,14 +78,14 @@ local function addEffects(torso: BasePart, leotard: Leotards.Leotard)
 		sparkles.Lifetime = NumberRange.new(0.8, 1.6)
 		sparkles.Speed = NumberRange.new(1, 3)
 		sparkles.SpreadAngle = Vector2.new(180, 180)
-		sparkles.LightEmission = 1
+		sparkles.LightEmission = 0.4
 	end
 
 	if leotard.Glow then
 		local light = addEffect("PointLight", torso)
 		light.Color = leotard.Color
 		light.Brightness = leotard.Glow
-		light.Range = 10
+		light.Range = 7
 	end
 
 	if leotard.Trail then
@@ -98,9 +98,9 @@ local function addEffects(torso: BasePart, leotard: Leotards.Leotard)
 		trail.Attachment0 = left
 		trail.Attachment1 = right
 		trail.Color = colors
-		trail.Transparency = NumberSequence.new(0.3, 1)
+		trail.Transparency = NumberSequence.new(0.5, 1)
 		trail.Lifetime = 0.5
-		trail.LightEmission = 1
+		trail.LightEmission = 0.3
 	end
 end
 

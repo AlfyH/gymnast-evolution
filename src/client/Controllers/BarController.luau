@@ -2,12 +2,9 @@
 -- upgrade stand with the next bar on display, and a celebration when they upgrade.
 -- Only affects this player's view; the server checks every purchase and gives the strength.
 local CollectionService = game:GetService("CollectionService")
-local Debris = game:GetService("Debris")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
-local TweenService = game:GetService("TweenService")
-local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = Shared:WaitForChild("Config")
@@ -16,6 +13,7 @@ local TrainingConfig = require(Config:WaitForChild("Training"))
 local formatNumber = require(Shared:WaitForChild("formatNumber"))
 local BarStyle = require(script.Parent.Parent:WaitForChild("BarStyle"))
 local LandingEffects = require(script.Parent.Parent:WaitForChild("LandingEffects"))
+local popUp = require(script.Parent.Parent:WaitForChild("popUp"))
 
 local BAR_TAG = "PullUpBar"
 local STAND_TAG = "BarUpgrade"
@@ -116,25 +114,6 @@ local function showDisplay(stand: BasePart, bar: Bars.Bar?)
 	display.CanQuery = false
 	display.Parent = stand
 	orbs[display] = BarStyle.apply(display, {}, bar)
-end
-
--- Text that floats up from a point and fades away.
-local function popUp(position: Vector3, text: string, color: Color3, size: number)
-	local anchor = Instance.new("Attachment")
-	anchor.WorldPosition = position
-	anchor.Parent = Workspace.Terrain
-	Debris:AddItem(anchor, 1.6)
-
-	local gui, label = createText(UDim2.fromScale(size * 3, size), Vector3.zero)
-	gui.AlwaysOnTop = true
-	label.Text = text
-	label.TextColor3 = color
-	gui.Parent = anchor
-
-	local info = TweenInfo.new(1.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
-	TweenService:Create(gui, info, { StudsOffsetWorldSpace = Vector3.new(0, 3.5, 0) }):Play()
-	local fade = TweenInfo.new(1.5, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
-	TweenService:Create(label, fade, { TextTransparency = 1, TextStrokeTransparency = 1 }):Play()
 end
 
 local function getBurstColor(bar: Bars.Bar): Color3

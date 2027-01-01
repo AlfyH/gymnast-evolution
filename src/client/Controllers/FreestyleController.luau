@@ -1,6 +1,6 @@
 -- The freestyle mat: hold the mouse button, E or the on-screen button, drag towards a skill on the
 -- wheel and let go to do it. Doing the same during a skill links the next one on. A quick press
--- without dragging repeats the last skill. The Routine button plans several in advance instead.
+-- without dragging repeats the last skill.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -11,11 +11,10 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Skills = require(Shared:WaitForChild("Skills"))
 local TrickFloor = require(Shared:WaitForChild("TrickFloor"))
 local Tricks = require(Shared:WaitForChild("Config"):WaitForChild("Tricks"))
-local RoutineBuilder = require(script.Parent.Parent:WaitForChild("RoutineBuilder"))
+local Theme = require(script.Parent.Parent:WaitForChild("Theme"))
 local Speech = require(script.Parent.Parent:WaitForChild("Speech"))
 local SkillWheel = require(script.Parent.Parent:WaitForChild("SkillWheel"))
 local performTrick = Shared:WaitForChild("Remotes"):WaitForChild("PerformTrick") :: RemoteEvent
-local runRoutine = Shared:WaitForChild("Remotes"):WaitForChild("RunRoutine") :: RemoteEvent
 
 local DRAG_START = 10 -- pixels of movement before a press counts as a drag
 local TAP_SECONDS = 0.18 -- holding still for longer than this opens the wheel
@@ -32,31 +31,6 @@ type Hold = {
 
 local FreestyleController = {}
 
-local function createTitle(gui: ScreenGui): TextLabel
-	local title = Instance.new("TextLabel")
-	title.Name = "Title"
-	title.AnchorPoint = Vector2.new(0.5, 0)
-	title.Position = UDim2.new(0.5, 0, 0, 60)
-	title.Size = UDim2.fromOffset(0, 44)
-	title.AutomaticSize = Enum.AutomaticSize.X
-	title.BackgroundColor3 = Color3.fromRGB(30, 30, 45)
-	title.BackgroundTransparency = 0.25
-	title.TextColor3 = Color3.new(1, 1, 1)
-	title.Font = Enum.Font.GothamBold
-	title.TextSize = 24
-
-	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, 10)
-	corner.Parent = title
-	local padding = Instance.new("UIPadding")
-	padding.PaddingLeft = UDim.new(0, 16)
-	padding.PaddingRight = UDim.new(0, 16)
-	padding.Parent = title
-
-	title.Parent = gui
-	return title
-end
-
 -- Touch screens drag from this button, as dragging anywhere else turns the camera.
 local function createTouchButton(gui: ScreenGui): TextButton
 	local button = Instance.new("TextButton")
@@ -64,15 +38,12 @@ local function createTouchButton(gui: ScreenGui): TextButton
 	button.AnchorPoint = Vector2.new(0.5, 0.5)
 	button.Position = UDim2.new(1, -165, 0.45, 0)
 	button.Size = UDim2.fromOffset(92, 92)
-	button.BackgroundColor3 = Color3.fromRGB(235, 80, 150)
-	button.TextColor3 = Color3.new(1, 1, 1)
-	button.Font = Enum.Font.GothamBold
+	button.BackgroundColor3 = Theme.PINK
 	button.TextSize = 32
 	button.Text = "👆\n🤸"
 	button.Visible = UserInputService.TouchEnabled
-	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(1, 0)
-	corner.Parent = button
+	Theme.addCorner(button)
+	Theme.addOutline(button, 4)
 	button.Parent = gui
 	return button
 end
@@ -92,7 +63,7 @@ function FreestyleController.start()
 	gui.DisplayOrder = 1 -- the wheel covers the stats on small screens
 	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 	gui.Parent = player:WaitForChild("PlayerGui")
-	local title = createTitle(gui)
+	local title = Theme.createBanner(gui, "Title", 10, 24)
 
 	local touchButton = createTouchButton(gui)
 	local hold: Hold? = nil
@@ -110,13 +81,6 @@ function FreestyleController.start()
 		return character ~= nil and character:GetAttribute("TrickStart") ~= nil
 	end
 
-	local builder = RoutineBuilder.create(gui, player, cancelHold, function(trickIds)
-		while isDoingTrick() do
-			task.wait() -- finish the current skill first
-		end
-		runRoutine:FireServer(trickIds) -- the server checks they have been learnt
-	end)
-
 	local function getLearnt(): { Tricks.Trick }
 		local learnt = {}
 		for _, trick in Tricks do
@@ -127,11 +91,10 @@ function FreestyleController.start()
 		return learnt
 	end
 
+	-- Shows the skills coming next, or how to play for beginners.
 	local function updateTitle()
-		local routineStep = player:GetAttribute("RoutineStep")
-		if routineStep then
-			title.Text = `▶️ {routineStep}`
-		elseif player:GetAttribute("NextTricks") then
+		title.Visible = player:GetAttribute("NextTricks") ~= nil or Skills.isBeginner(player)
+		if player:GetAttribute("NextTricks") then
 			title.Text = `➡️ {player:GetAttribute("NextTricks")}`
 		elseif #getLearnt() == 0 then
 			title.Text = "🔒 🤸 ⭐⭐⭐"
@@ -159,8 +122,7 @@ function FreestyleController.start()
 
 	local function beginHold(input: InputObject, start: Vector2)
 		local learnt = getLearnt()
-		local busy = hold ~= nil or builder.isOpen() or player:GetAttribute("RoutineStep") ~= nil
-		if not gui.Enabled or busy or #learnt == 0 then
+		if not gui.Enabled or hold or #learnt == 0 then
 			return
 		end
 		local current: Hold =
@@ -214,7 +176,7 @@ function FreestyleController.start()
 		local root = character and character:FindFirstChild("HumanoidRootPart")
 		local floor = if root and root:IsA("BasePart") then TrickFloor.find(root.Position) else nil
 		gui.Enabled = floor ~= nil and TrickFloor.isFreestyle(floor)
-		if gui.Enabled and not explained then
+		if gui.Enabled and not explained and Skills.isBeginner(player) then
 			explained = true
 			Speech.say(
 				if #getLearnt() > 0

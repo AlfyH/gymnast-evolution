@@ -1,5 +1,5 @@
--- Gym: pays wins when a player who has learnt a section's trick does it and then steps on its
--- win pad, then sends them back to the lobby.
+-- Gym: pays wins when a player who has learnt a section's trick steps on its win pad, then sends
+-- them back to the lobby.
 -- Win pads are parts tagged "WinPad" with a "Section" attribute.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
@@ -7,6 +7,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local DataService = require(script.Parent.DataService)
 local Sections = require(ReplicatedStorage.Shared.Config.Sections)
+local Skills = require(ReplicatedStorage.Shared.Skills)
+local Tricks = require(ReplicatedStorage.Shared.Config.Tricks)
 local formatNumber = require(ReplicatedStorage.Shared.formatNumber)
 local getPayout = require(ReplicatedStorage.Shared.getPayout)
 
@@ -14,26 +16,14 @@ local PAD_TAG = "WinPad"
 local LOBBY_TAG = "LobbySpawn"
 local CHECK_SECONDS = 0.2
 -- Lets the player's game finish the landing first, so it can't undo the trip to the lobby.
-local LANDING_SECONDS = 0.3
+local LANDING_SECONDS = 0.5
+-- After paying, in case the player's game briefly puts them back on the pad.
+local PAID_SECONDS = 2
 local BODY_ROOM = 2.5 -- space a body needs beside a covered pad
 local PAD_REACH = 8 -- how far above the pad still counts as being on it
 
 local WinService = {}
-local ready: { [Player]: number } = {} -- section whose win pad will pay this player
-
-local function setReady(player: Player, sectionNumber: number?)
-	ready[player] = sectionNumber
-	player:SetAttribute("WinReady", sectionNumber) -- clients show a prompt from this
-end
-
--- Called after a player finishes a section's trick, if they have learnt it. Each trick is good for one payout.
-function WinService.trickFinished(player: Player, sectionNumber: number)
-	task.delay(LANDING_SECONDS, function()
-		if player.Parent then
-			setReady(player, sectionNumber)
-		end
-	end)
-end
+local waitUntil: { [Player]: number } = {} -- when a pad may next pay this player
 
 -- Moves a landing spot that is on the section's win pad to just beside it, on the side the
 -- player started from.
@@ -55,9 +45,10 @@ function WinService.keepOffPad(sectionNumber: number, start: Vector3, landing: V
 	return landing
 end
 
-local function isOnPad(position: Vector3, sectionNumber: number): boolean
+-- The section whose win pad this is on, if any.
+local function findPadSection(position: Vector3): number?
 	for _, pad in CollectionService:GetTagged(PAD_TAG) do
-		if pad:IsA("BasePart") and pad:GetAttribute("Section") == sectionNumber then
+		if pad:IsA("BasePart") then
 			local offset = pad.CFrame:PointToObjectSpace(position)
 			if
 				math.abs(offset.X) <= pad.Size.X / 2
@@ -65,8 +56,21 @@ local function isOnPad(position: Vector3, sectionNumber: number): boolean
 				and offset.Y >= 0
 				and offset.Y <= PAD_REACH
 			then
-				return true
+				return pad:GetAttribute("Section") :: number?
 			end
+		end
+	end
+	return nil
+end
+
+local function canClaim(player: Player, sectionNumber: number): boolean
+	local section = Sections.List[sectionNumber]
+	if not section or DataService.getStrength(player) < section.StrengthRequired then
+		return false
+	end
+	for _, trick in Tricks do
+		if trick.Section == sectionNumber then
+			return Skills.isLearnt(player, trick.Id)
 		end
 	end
 	return false
@@ -80,15 +84,24 @@ local function returnToLobby(character: Model, root: BasePart)
 	end
 end
 
-local function checkPlayer(player: Player, sectionNumber: number)
+local function checkPlayer(player: Player)
 	local character = player.Character
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	local root = humanoid and humanoid.RootPart
-	if not character or not humanoid or not root or humanoid.Health <= 0 or root.Anchored then
-		return -- anchored means they are in the middle of another trick
+	if not character or not humanoid or not root or humanoid.Health <= 0 then
+		return
 	end
-	if isOnPad(root.Position, sectionNumber) then
-		setReady(player, nil)
+	if root.Anchored then -- in the middle of a trick
+		waitUntil[player] = os.clock() + LANDING_SECONDS
+		return
+	end
+	if os.clock() < (waitUntil[player] or 0) then
+		return
+	end
+
+	local sectionNumber = findPadSection(root.Position)
+	if sectionNumber and canClaim(player, sectionNumber) then
+		waitUntil[player] = os.clock() + PAID_SECONDS
 		DataService.addWins(player, getPayout(player, sectionNumber))
 		returnToLobby(character, root)
 	end
@@ -127,13 +140,13 @@ function WinService.start()
 	end
 
 	Players.PlayerRemoving:Connect(function(player)
-		ready[player] = nil
+		waitUntil[player] = nil
 	end)
 
 	while true do
 		task.wait(CHECK_SECONDS)
-		for player, sectionNumber in table.clone(ready) do
-			checkPlayer(player, sectionNumber)
+		for _, player in Players:GetPlayers() do
+			checkPlayer(player)
 		end
 	end
 end

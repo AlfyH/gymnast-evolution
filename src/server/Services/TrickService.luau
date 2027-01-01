@@ -1,10 +1,11 @@
--- Gym: validates floor gymnastics tricks. Finishing one gives strength, and lets the player
--- claim a win from the section's win pad.
+-- Gym: validates floor gymnastics tricks. Finishing one gives strength and progress towards
+-- learning it.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local DataService = require(script.Parent.DataService)
 local LeotardService = require(script.Parent.LeotardService)
+local PetService = require(script.Parent.PetService)
 local WinService = require(script.Parent.WinService)
 local Shared = ReplicatedStorage.Shared
 local Skills = require(Shared.Skills)
@@ -65,18 +66,16 @@ local function findLearntTrick(player: Player, trickId: unknown): Tricks.Trick?
 	return nil
 end
 
--- Strength, one more towards learning the skill and, once it is learnt, a win to claim.
+-- Strength, and one more towards learning the skill.
 local function rewardSectionTrick(player: Player, trick: Tricks.Trick, position: Vector3)
 	local section = Sections.List[trick.Section]
-	DataService.addStrength(player, section.StrengthPerTrick * LeotardService.getMultiplier(player))
+	local multiplier = LeotardService.getMultiplier(player) * PetService.getMultiplier(player)
+	DataService.addStrength(player, section.StrengthPerTrick * multiplier)
 
 	local wasLearnt = Skills.isLearnt(player, trick.Id)
 	DataService.addSkillRep(player, trick.Id)
-	if Skills.isLearnt(player, trick.Id) then
-		WinService.trickFinished(player, trick.Section)
-		if not wasLearnt then
-			Shared.Remotes.SkillLearnt:FireAllClients(player, trick.Id, position)
-		end
+	if not wasLearnt and Skills.isLearnt(player, trick.Id) then
+		Shared.Remotes.SkillLearnt:FireAllClients(player, trick.Id, position)
 	end
 end
 
@@ -277,6 +276,7 @@ local function onPerformTrick(player: Player, trickId: unknown)
 end
 
 -- Does a list of learnt tricks on the freestyle mat, and remembers it for next time.
+-- Nothing in the game asks for this at the moment, as the routine button has been removed.
 local function onRunRoutine(player: Player, trickIds: unknown)
 	local floor = getReadyFloor(player)
 	if not floor or not TrickFloor.isFreestyle(floor) or typeof(trickIds) ~= "table" then

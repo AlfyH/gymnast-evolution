@@ -10,23 +10,16 @@ local Tricks = require(Config:WaitForChild("Tricks"))
 local Skills = require(Shared:WaitForChild("Skills"))
 local skillLearnt = Shared:WaitForChild("Remotes"):WaitForChild("SkillLearnt") :: RemoteEvent
 
+local SideBar = require(script.Parent.Parent:WaitForChild("SideBar"))
+local Theme = require(script.Parent.Parent:WaitForChild("Theme"))
 local Speech = require(script.Parent.Parent:WaitForChild("Speech"))
 local TrickFigure = require(script.Parent.Parent:WaitForChild("TrickFigure"))
 local stars = require(script.Parent.Parent:WaitForChild("stars"))
 
 local TOGGLE_KEY = Enum.KeyCode.K
-local PANEL_COLOR = Color3.fromRGB(30, 30, 45)
-local ROW_COLOR = Color3.fromRGB(48, 48, 68)
-local PROGRESS_COLOR = Color3.fromRGB(60, 140, 255)
 local MESSAGE_SECONDS = 5
 
 local SkillsController = {}
-
-local function addCorner(parent: Instance)
-	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, 8)
-	corner.Parent = parent
-end
 
 local function createText(
 	parent: Instance,
@@ -38,24 +31,12 @@ local function createText(
 	label.Position = position
 	label.Size = size
 	label.BackgroundTransparency = 1
-	label.TextColor3 = Color3.new(1, 1, 1)
-	label.Font = Enum.Font.GothamBold
+	label.TextColor3 = Theme.TEXT
+	label.Font = Theme.FONT
 	label.TextSize = textSize
 	label.TextXAlignment = Enum.TextXAlignment.Left
 	label.Parent = parent
 	return label
-end
-
-local function createButton(parent: Instance, text: string): TextButton
-	local button = Instance.new("TextButton")
-	button.BackgroundColor3 = PROGRESS_COLOR
-	button.TextColor3 = Color3.new(1, 1, 1)
-	button.Font = Enum.Font.GothamBold
-	button.TextSize = 16
-	button.Text = text
-	addCorner(button)
-	button.Parent = parent
-	return button
 end
 
 local function createPanel(gui: ScreenGui): (Frame, ScrollingFrame, TextButton)
@@ -64,10 +45,11 @@ local function createPanel(gui: ScreenGui): (Frame, ScrollingFrame, TextButton)
 	panel.AnchorPoint = Vector2.new(0.5, 0.5)
 	panel.Position = UDim2.fromScale(0.5, 0.5)
 	panel.Size = UDim2.fromScale(0.85, 0.8)
-	panel.BackgroundColor3 = PANEL_COLOR
+	panel.BackgroundColor3 = Theme.PANEL
 	panel.Active = true -- stops taps going through to the game
 	panel.Visible = false
-	addCorner(panel)
+	Theme.addCorner(panel, 18)
+	Theme.addOutline(panel, 4)
 
 	local maxSize = Instance.new("UISizeConstraint")
 	maxSize.MaxSize = Vector2.new(460, 560)
@@ -76,10 +58,15 @@ local function createPanel(gui: ScreenGui): (Frame, ScrollingFrame, TextButton)
 	local title = createText(panel, UDim2.fromOffset(16, 8), UDim2.new(1, -80, 0, 36), 22)
 	title.Text = "⭐ Skills"
 
-	local closeButton = createButton(panel, "❌")
+	local closeButton = Instance.new("TextButton")
+	closeButton.BackgroundColor3 = Theme.PINK
+	closeButton.TextSize = 18
+	closeButton.Text = "❌"
+	Theme.addCorner(closeButton)
 	closeButton.AnchorPoint = Vector2.new(1, 0)
 	closeButton.Position = UDim2.new(1, -8, 0, 8)
-	closeButton.Size = UDim2.fromOffset(40, 36)
+	closeButton.Size = UDim2.fromOffset(38, 38)
+	closeButton.Parent = panel
 
 	local list = Instance.new("ScrollingFrame")
 	list.Name = "List"
@@ -108,8 +95,8 @@ local function createRow(list: Instance, index: number, trick: Tricks.Trick): ()
 	row.Name = trick.Id
 	row.LayoutOrder = index
 	row.Size = UDim2.new(1, -10, 0, 82)
-	row.BackgroundColor3 = ROW_COLOR
-	addCorner(row)
+	row.BackgroundColor3 = Theme.ROW
+	Theme.addCorner(row, 14)
 
 	local name = createText(row, UDim2.fromOffset(92, 8), UDim2.new(1, -140, 0, 28), 16)
 	name.Text = `{trick.Icon} {trick.Name}`
@@ -140,6 +127,7 @@ local function showLearntMessage(gui: ScreenGui, trick: Tricks.Trick)
 	task.delay(MESSAGE_SECONDS, function()
 		message:Destroy()
 	end)
+	Theme.pop(message, 0.3)
 end
 
 function SkillsController.start()
@@ -149,12 +137,10 @@ function SkillsController.start()
 	gui.Name = "SkillsGui"
 	gui.ResetOnSpawn = false
 	gui.DisplayOrder = 10 -- above the trick buttons
+	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 	gui.Parent = player:WaitForChild("PlayerGui")
 
-	local openButton = createButton(gui, "⭐🤸")
-	openButton.TextSize = 26
-	openButton.Position = UDim2.new(0, 12, 0.35, 0)
-	openButton.Size = UDim2.fromOffset(84, 44)
+	local openButton = SideBar.addButton("⭐", Theme.PINK, 1)
 
 	local panel, list, closeButton = createPanel(gui)
 	local updates = {}
@@ -181,6 +167,9 @@ function SkillsController.start()
 
 	local function toggle()
 		panel.Visible = not panel.Visible
+		if panel.Visible then
+			Theme.pop(panel, 0.85)
+		end
 	end
 	openButton.Activated:Connect(toggle)
 	closeButton.Activated:Connect(toggle)

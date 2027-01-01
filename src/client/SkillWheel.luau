@@ -2,6 +2,7 @@
 -- the one being pointed at. This only draws it and works out which is being pointed at; FreestyleController handles the dragging.
 local TweenService = game:GetService("TweenService")
 
+local Theme = require(script.Parent:WaitForChild("Theme"))
 local TrickFigure = require(script.Parent:WaitForChild("TrickFigure"))
 
 local RADIUS = 190
@@ -11,10 +12,10 @@ local SPOKES = 180 -- roughly how many thin lines fill in the slices
 local SCREEN_HEIGHT = 0.9 -- the most of the screen's height to fill
 local OPEN_SECONDS = 0.08
 
-local RIM_COLOR = Color3.fromRGB(255, 190, 220)
-local SLICE_COLOR = Color3.fromRGB(48, 48, 68)
-local PICKED_COLOR = Color3.fromRGB(235, 80, 150)
-local HUB_COLOR = Color3.fromRGB(30, 30, 45)
+local RIM_COLOR = Theme.OUTLINE
+local SLICE_COLOR = Theme.ROW
+local PICKED_COLOR = Theme.PINK
+local HUB_COLOR = Theme.PANEL
 local HUB_TEXT = "👆"
 
 local SkillWheel = {}
@@ -79,7 +80,7 @@ local function createLabel(parent: Instance, text: string, width: number, height
 	label.Size = UDim2.fromOffset(width, height)
 	label.BackgroundTransparency = 1
 	label.TextColor3 = Color3.new(1, 1, 1)
-	label.Font = Enum.Font.GothamBold
+	label.Font = Theme.FONT
 	label.TextScaled = true
 	label.TextWrapped = true
 	label.Text = text

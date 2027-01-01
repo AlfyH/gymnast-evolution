@@ -9,13 +9,9 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local formatNumber = require(Shared:WaitForChild("formatNumber"))
 local rainbow = require(Shared:WaitForChild("rainbow"))
 local Speech = require(script.Parent:WaitForChild("Speech"))
+local Theme = require(script.Parent:WaitForChild("Theme"))
 
 local CLOSE_DISTANCE = 18 -- walking further than this from the counter closes the window
-local PANEL_COLOR = Color3.fromRGB(30, 30, 45)
-local ROW_COLOR = Color3.fromRGB(48, 48, 68)
-local GREEN = Color3.fromRGB(50, 170, 95)
-local BLUE = Color3.fromRGB(60, 130, 230)
-local GREY = Color3.fromRGB(85, 85, 105)
 
 export type Item = {
 	name: string,
@@ -43,15 +39,9 @@ export type Store = {
 
 local StoreWindow = {}
 
-local function addCorner(parent: Instance)
-	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, 8)
-	corner.Parent = parent
-end
-
 local function setUpText(label: TextLabel | TextButton, parent: Instance, textSize: number)
-	label.TextColor3 = Color3.new(1, 1, 1)
-	label.Font = Enum.Font.GothamBold
+	label.TextColor3 = Theme.TEXT
+	label.Font = Theme.FONT
 	label.TextSize = textSize
 	label.Parent = parent
 end
@@ -83,7 +73,7 @@ local function createButton(
 	button.Position = position
 	button.Size = size
 	button.BackgroundColor3 = color
-	addCorner(button)
+	Theme.addCorner(button, 14)
 	setUpText(button, parent, 14)
 	return button
 end
@@ -95,10 +85,11 @@ local function createWindow(gui: ScreenGui, titleText: string): (Frame, TextLabe
 	window.AnchorPoint = Vector2.new(0.5, 0.5)
 	window.Position = UDim2.fromScale(0.5, 0.5)
 	window.Size = UDim2.fromScale(0.85, 0.85)
-	window.BackgroundColor3 = PANEL_COLOR
+	window.BackgroundColor3 = Theme.PANEL
 	window.Active = true -- stops taps going through to the game
 	window.Visible = false
-	addCorner(window)
+	Theme.addCorner(window, 18)
+	Theme.addOutline(window, 4)
 	local maxSize = Instance.new("UISizeConstraint")
 	maxSize.MaxSize = Vector2.new(480, 560)
 	maxSize.Parent = window
@@ -107,7 +98,8 @@ local function createWindow(gui: ScreenGui, titleText: string): (Frame, TextLabe
 	local speech = createLabel(window, UDim2.fromOffset(16, 38), UDim2.new(1, -32, 0, 36), 14)
 	speech.TextColor3 = Color3.fromRGB(255, 190, 220)
 
-	local closeButton = createButton(window, UDim2.new(1, -8, 0, 8), UDim2.fromOffset(40, 32), GREY)
+	local closeButton =
+		createButton(window, UDim2.new(1, -8, 0, 8), UDim2.fromOffset(38, 38), Theme.PINK)
 	closeButton.Text = "❌"
 	closeButton.Modal = true -- frees the mouse in first person
 	closeButton.Activated:Connect(function()
@@ -139,16 +131,14 @@ local function createRow(list: Instance, tier: number, item: Item): (TextButton,
 	row.Name = item.name
 	row.LayoutOrder = tier
 	row.Size = UDim2.new(1, -10, 0, 70)
-	row.BackgroundColor3 = ROW_COLOR
-	addCorner(row)
+	row.BackgroundColor3 = Theme.ROW
+	Theme.addCorner(row, 14)
 
 	local swatch = Instance.new("Frame")
 	swatch.Position = UDim2.fromOffset(8, 9)
 	swatch.Size = UDim2.fromOffset(52, 52)
 	swatch.BackgroundColor3 = Color3.new(1, 1, 1)
-	local round = Instance.new("UICorner")
-	round.CornerRadius = UDim.new(1, 0)
-	round.Parent = swatch
+	Theme.addCorner(swatch)
 	local gradient = Instance.new("UIGradient")
 	gradient.Rotation = 45
 	gradient.Color = if item.rainbow then rainbow else ColorSequence.new(item.color, item.accent)
@@ -174,7 +164,8 @@ local function createRow(list: Instance, tier: number, item: Item): (TextButton,
 	detail.Text = item.detail
 	detail.TextColor3 = Color3.fromRGB(255, 215, 60)
 
-	local button = createButton(row, UDim2.new(1, -10, 0, 12), UDim2.fromOffset(128, 40), GREY)
+	local button =
+		createButton(row, UDim2.new(1, -10, 0, 12), UDim2.fromOffset(128, 40), Theme.GREY)
 	row.Parent = list
 	button.TextSize = 20
 
@@ -182,12 +173,12 @@ local function createRow(list: Instance, tier: number, item: Item): (TextButton,
 	track.AnchorPoint = Vector2.new(1, 0)
 	track.Position = UDim2.new(1, -10, 0, 57)
 	track.Size = UDim2.fromOffset(128, 8)
-	track.BackgroundColor3 = PANEL_COLOR
-	addCorner(track)
+	track.BackgroundColor3 = Theme.PANEL
+	Theme.addCorner(track)
 	local fill = Instance.new("Frame")
-	fill.BackgroundColor3 = Color3.fromRGB(255, 205, 60)
+	fill.BackgroundColor3 = Theme.YELLOW
 	fill.Size = UDim2.fromScale(0, 1)
-	addCorner(fill)
+	Theme.addCorner(fill)
 	fill.Parent = track
 	track.Parent = row
 	return button, fill
@@ -247,9 +238,9 @@ function StoreWindow.create(store: Store)
 				button.Text = `🔒 {formatNumber(cost)}`
 			end
 			button.BackgroundColor3 = if canBuy
-				then GREEN
-				elseif canUse and tier ~= inUse then BLUE
-				else GREY
+				then Theme.GREEN
+				elseif canUse and tier ~= inUse then Theme.BLUE
+				else Theme.GREY
 			button.AutoButtonColor = canBuy or canUse
 			tracks[tier].Visible = tier == owned + 1
 			fills[tier].Size = UDim2.fromScale(math.clamp(wins.Value / cost, 0, 1), 1)
@@ -277,6 +268,7 @@ function StoreWindow.create(store: Store)
 		prompt.Triggered:Connect(function()
 			counter = part :: BasePart
 			window.Visible = true
+			Theme.pop(window, 0.85)
 			Speech.say(`Hi, I'm {store.keeper}! {speech.Text}`)
 		end)
 	end

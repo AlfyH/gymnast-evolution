@@ -11,6 +11,7 @@ local cheer =
 	ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Remotes"):WaitForChild("Cheer") :: RemoteEvent
 
 local BodyPose = require(script.Parent.Parent:WaitForChild("BodyPose"))
+local Theme = require(script.Parent.Parent:WaitForChild("Theme"))
 local LandingEffects = require(script.Parent.Parent:WaitForChild("LandingEffects"))
 
 local SEAT_TAG = "BenchSeat"
@@ -33,15 +34,14 @@ local function createButton(parent: Instance): TextButton
 	button.AnchorPoint = Vector2.new(0.5, 1)
 	button.Position = UDim2.new(0.5, 0, 1, -90)
 	button.Size = UDim2.fromOffset(150, 52)
-	button.BackgroundColor3 = Color3.fromRGB(235, 80, 150)
-	button.TextColor3 = Color3.new(1, 1, 1)
-	button.Font = Enum.Font.GothamBold
+	button.BackgroundColor3 = Theme.PINK
+	button.TextColor3 = Theme.TEXT
+	button.Font = Theme.FONT
 	button.TextSize = 28
 	button.Text = if UserInputService.KeyboardEnabled then "📣 🙌 C" else "📣 🙌"
 	button.Visible = false
-	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, 12)
-	corner.Parent = button
+	Theme.addCorner(button)
+	Theme.addOutline(button, 3)
 	button.Parent = gui
 
 	gui.Parent = parent

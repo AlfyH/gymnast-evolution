@@ -1,10 +1,11 @@
 -- Plays soft background music, one track after another, with a button that turns it on and off.
 -- It gets quieter while something is being read aloud.
-local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local SoundService = game:GetService("SoundService")
 
+local SideBar = require(script.Parent.Parent:WaitForChild("SideBar"))
 local Speech = require(script.Parent.Parent:WaitForChild("Speech"))
+local Theme = require(script.Parent.Parent:WaitForChild("Theme"))
 
 -- Instrumental tracks from APM, which Roblox licenses for any game to use.
 local TRACKS = {
@@ -52,21 +53,7 @@ function MusicController.start()
 	sound.Volume = 0
 	sound.Parent = SoundService
 
-	local gui = Instance.new("ScreenGui")
-	gui.Name = "Music"
-	gui.ResetOnSpawn = false
-	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-	local button = Instance.new("TextButton")
-	button.Name = "MusicButton"
-	button.Position = UDim2.new(0, 74, 0.35, -62) -- beside the reading aloud button
-	button.Size = UDim2.fromOffset(54, 54)
-	button.BackgroundColor3 = Color3.fromRGB(30, 30, 45)
-	button.BackgroundTransparency = 0.25
-	button.TextSize = 30
-	button.Text = "🎵"
-	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, 12)
-	corner.Parent = button
+	local button = SideBar.addButton("🎵", Theme.BLUE, 3)
 	local cross = Instance.new("TextLabel") -- over the note while the music is off
 	cross.Size = UDim2.fromScale(1, 1)
 	cross.BackgroundTransparency = 1
@@ -77,9 +64,8 @@ function MusicController.start()
 	button.Activated:Connect(function()
 		enabled = not enabled
 		cross.Visible = not enabled
+		button.BackgroundColor3 = if enabled then Theme.BLUE else Theme.GREY
 	end)
-	button.Parent = gui
-	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
 	RunService.Heartbeat:Connect(function(deltaTime)
 		local target = if not enabled

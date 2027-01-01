@@ -8,13 +8,13 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Skills = require(Shared:WaitForChild("Skills"))
 local TrickFloor = require(Shared:WaitForChild("TrickFloor"))
-local Sections = require(Shared:WaitForChild("Config"):WaitForChild("Sections"))
 local Tricks = require(Shared:WaitForChild("Config"):WaitForChild("Tricks"))
 local formatNumber = require(Shared:WaitForChild("formatNumber"))
 local getPayout = require(Shared:WaitForChild("getPayout"))
 local performTrick = Shared:WaitForChild("Remotes"):WaitForChild("PerformTrick") :: RemoteEvent
 
 local BodyPose = require(script.Parent.Parent:WaitForChild("BodyPose"))
+local Theme = require(script.Parent.Parent:WaitForChild("Theme"))
 local Speech = require(script.Parent.Parent:WaitForChild("Speech"))
 local TrickAnimations = require(script.Parent.Parent:WaitForChild("TrickAnimations"))
 local stars = require(script.Parent.Parent:WaitForChild("stars"))
@@ -238,29 +238,8 @@ local function createTitle(parent: Instance): TextLabel
 	gui.Name = "TrickGui"
 	gui.ResetOnSpawn = false
 
-	local title = Instance.new("TextLabel")
-	title.Name = "Title"
-	title.AnchorPoint = Vector2.new(0.5, 0)
-	title.Position = UDim2.new(0.5, 0, 0, 60)
-	title.Size = UDim2.fromOffset(0, 44)
-	title.AutomaticSize = Enum.AutomaticSize.X
-	title.BackgroundColor3 = Color3.fromRGB(30, 30, 45)
-	title.BackgroundTransparency = 0.25
-	title.TextColor3 = Color3.new(1, 1, 1)
-	title.Font = Enum.Font.GothamBold
-	title.TextSize = 24
+	local title = Theme.createBanner(gui, "Title", 10, 24)
 	title.Visible = false
-
-	local padding = Instance.new("UIPadding")
-	padding.PaddingLeft = UDim.new(0, 16)
-	padding.PaddingRight = UDim.new(0, 16)
-	padding.Parent = title
-
-	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, 10)
-	corner.Parent = title
-
-	title.Parent = gui
 	gui.Parent = parent
 	return title
 end
@@ -300,32 +279,33 @@ function TrickController.start()
 		end
 	end
 
+	-- Beginners are told what to do. After that, only progress towards a new skill is shown.
 	local function refresh()
-		local section = currentSection and Sections.List[currentSection]
-		title.Visible = section ~= nil
-		if not section then
-			return
-		end
-
-		if player:GetAttribute("WinReady") == currentSection then
-			title.Text = `🏆 +{formatNumber(getPayout(player, currentSection))}  ⬇️`
-			sayOnce("Well done! Follow the arrow to get your wins!")
-			return
-		end
+		title.Visible = false
+		local isBeginner = Skills.isBeginner(player)
 		local touchOnly = UserInputService.TouchEnabled and not UserInputService.MouseEnabled
-		local action = if touchOnly then "👆" else "👆 E"
+		local action = if not isBeginner then "" elseif touchOnly then "👆  " else "👆 E  "
 		for _, trick in Tricks do
-			if trick.Section == currentSection then
-				local progress = if Skills.isLearnt(player, trick.Id)
-					then "✅"
-					else stars(Skills.getReps(player, trick.Id), Skills.REPS_TO_LEARN)
-				title.Text = `{action}  {trick.Icon}  {progress}`
-				sayOnce(`This is the {trick.Name:lower()}. Do it ten times to learn it!`)
+			if trick.Section ~= currentSection then
+				continue
+			end
+			if not Skills.isLearnt(player, trick.Id) then
+				local reps = Skills.getReps(player, trick.Id)
+				title.Text = `{action}{trick.Icon}  {stars(reps, Skills.REPS_TO_LEARN)}`
+				title.Visible = true
+				if isBeginner then
+					sayOnce(`This is the {trick.Name:lower()}. Do it ten times to learn it!`)
+				end
+			elseif isBeginner then
+				local payout = formatNumber(getPayout(player, trick.Section))
+				title.Text = `{action}{trick.Icon}   🏆 +{payout}  ⬇️`
+				title.Visible = true
+				sayOnce("Well done! Follow the arrow to get your wins!")
 			end
 		end
 	end
 	player.AttributeChanged:Connect(function(name)
-		if name == "WinReady" or name == "Aura" or name:sub(1, 6) == "Skill_" then
+		if name == "Aura" or name:sub(1, 6) == "Skill_" then
 			refresh()
 		end
 	end)

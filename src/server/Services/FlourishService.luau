@@ -18,7 +18,7 @@ function FlourishService.start()
 			DataService.buyTier(player, "Flourish", tier, flourish.Cost)
 		end
 		if flourish or tier == 0 then
-			DataService.useFlourish(player, tier)
+			DataService.useTier(player, "Flourish", tier)
 		end
 	end)
 end
