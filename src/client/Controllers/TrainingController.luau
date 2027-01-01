@@ -82,8 +82,10 @@ end
 function TrainingController.start()
 	RunService.PreAnimation:Connect(function()
 		forEachCharacter(moveBody)
-		-- Hide the "Train" prompt while already training.
-		ProximityPromptService.Enabled = not isTraining(Players.LocalPlayer)
+		-- Hide prompts while already on the bar, or on other equipment.
+		local character = Players.LocalPlayer.Character
+		local isRiding = character ~= nil and character:GetAttribute("RideStart") ~= nil
+		ProximityPromptService.Enabled = not isTraining(Players.LocalPlayer) and not isRiding
 	end)
 
 	RunService.PreSimulation:Connect(function()

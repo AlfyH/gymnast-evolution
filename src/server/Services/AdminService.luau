@@ -8,6 +8,7 @@ local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage.Shared
 local DataService = require(script.Parent.DataService)
+local ShowService = require(script.Parent.ShowService)
 local TrailService = require(script.Parent.TrailService)
 local Skills = require(Shared.Skills)
 local Tricks = require(Shared.Config.Tricks)
@@ -60,6 +61,9 @@ local ACTIONS: { [string]: (Player, BasePart) -> () } = {
 		DataService.resetEverything(player)
 		TrailService.resetSpeed(player)
 		player:LoadCharacterAsync() -- puts their own outfit back on, and starts them at the spawn
+	end,
+	StartShow = function()
+		ShowService.startEarly()
 	end,
 	DoubleSpeed = function(player)
 		TrailService.multiplySpeed(player, 2)

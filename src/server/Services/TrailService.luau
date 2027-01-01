@@ -1,5 +1,5 @@
--- Lobby: sells running trails for wins at Summer's store. Players' best one shows behind them
--- and sets how fast they run.
+-- Lobby: sells running trails for wins at Summer's store. Players' best one sets how fast they
+-- run, and the one they picked shows behind them.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -27,7 +27,7 @@ local function update(player: Player)
 	if humanoid and root and root:IsA("BasePart") then
 		humanoid.WalkSpeed =
 			math.clamp(getSpeed(player) * (factors[player] or 1), MIN_SPEED, MAX_SPEED)
-		TrailStyle.apply(root, Trails[DataService.getTier(player, "Trail")])
+		TrailStyle.apply(root, Trails[(player:GetAttribute("TrailInUse") :: number?) or 0])
 	end
 end
 
@@ -51,10 +51,12 @@ local function watchPlayer(player: Player)
 		character:WaitForChild("HumanoidRootPart", 10)
 		update(player)
 	end)
-	-- Fires when progress loads and when a trail is bought.
-	player:GetAttributeChangedSignal("Trail"):Connect(function()
-		update(player)
-	end)
+	-- These fire when progress loads, and when a trail is bought or picked.
+	for _, name in { "Trail", "TrailInUse" } do
+		player:GetAttributeChangedSignal(name):Connect(function()
+			update(player)
+		end)
+	end
 	update(player)
 end
 
@@ -67,10 +69,17 @@ function TrailService.start()
 		factors[player] = nil
 	end)
 
+	-- Choosing one that isn't owned yet buys it first. Choosing 0 shows none.
 	Shared.Remotes.BuyTrail.OnServerEvent:Connect(function(player: Player, tier: unknown)
-		local trail = if typeof(tier) == "number" then Trails[tier] else nil
-		if trail then
-			DataService.buyTier(player, "Trail", tier :: number, trail.Cost)
+		if typeof(tier) ~= "number" then
+			return
+		end
+		local trail = Trails[tier]
+		if trail and tier > DataService.getTier(player, "Trail") then
+			DataService.buyTier(player, "Trail", tier, trail.Cost)
+		end
+		if trail or tier == 0 then
+			DataService.useTier(player, "Trail", tier)
 		end
 	end)
 end

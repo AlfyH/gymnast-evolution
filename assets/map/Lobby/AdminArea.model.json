@@ -156,7 +156,7 @@
    "Properties": {
     "Anchored": true,
     "Size": [
-     7,
+     6.4,
      0.3,
      7
     ],
@@ -169,7 +169,7 @@
     "CFrame": {
      "CFrame": {
       "position": [
-       -24,
+       -27,
        0.75,
        -40
       ],
@@ -264,7 +264,7 @@
    "Properties": {
     "Anchored": true,
     "Size": [
-     7,
+     6.4,
      0.3,
      7
     ],
@@ -277,7 +277,7 @@
     "CFrame": {
      "CFrame": {
       "position": [
-       -14,
+       -18,
        0.75,
        -40
       ],
@@ -372,7 +372,7 @@
    "Properties": {
     "Anchored": true,
     "Size": [
-     7,
+     6.4,
      0.3,
      7
     ],
@@ -385,7 +385,7 @@
     "CFrame": {
      "CFrame": {
       "position": [
-       -4,
+       -9,
        0.75,
        -40
       ],
@@ -480,7 +480,7 @@
    "Properties": {
     "Anchored": true,
     "Size": [
-     7,
+     6.4,
      0.3,
      7
     ],
@@ -493,7 +493,7 @@
     "CFrame": {
      "CFrame": {
       "position": [
-       6,
+       0,
        0.75,
        -40
       ],
@@ -588,7 +588,7 @@
    "Properties": {
     "Anchored": true,
     "Size": [
-     7,
+     6.4,
      0.3,
      7
     ],
@@ -601,7 +601,7 @@
     "CFrame": {
      "CFrame": {
       "position": [
-       16,
+       9,
        0.75,
        -40
       ],
@@ -696,7 +696,7 @@
    "Properties": {
     "Anchored": true,
     "Size": [
-     7,
+     6.4,
      0.3,
      7
     ],
@@ -709,7 +709,7 @@
     "CFrame": {
      "CFrame": {
       "position": [
-       26,
+       18,
        0.75,
        -40
       ],
@@ -804,7 +804,7 @@
    "Properties": {
     "Anchored": true,
     "Size": [
-     7,
+     6.4,
      0.3,
      7
     ],
@@ -817,7 +817,7 @@
     "CFrame": {
      "CFrame": {
       "position": [
-       36,
+       27,
        0.75,
        -40
       ],
@@ -912,7 +912,7 @@
    "Properties": {
     "Anchored": true,
     "Size": [
-     7,
+     6.4,
      0.3,
      7
     ],
@@ -1003,6 +1003,114 @@
         },
         "BackgroundTransparency": 1,
         "Text": "⚠️ Reset EVERYTHING\nStand for 3 seconds",
+        "TextColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "TextStrokeTransparency": 0,
+        "Font": "GothamBold",
+        "TextScaled": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "StartShowPad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     6.4,
+     0.3,
+     7
+    ],
+    "Color": [
+     1.0,
+     0.549,
+     0.2353
+    ],
+    "Material": "Neon",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       36,
+       0.75,
+       -40
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Tags": [
+     "AdminPad"
+    ],
+    "Attributes": {
+     "Action": {
+      "String": "StartShow"
+     }
+    }
+   },
+   "Children": [
+    {
+     "Name": "Sign",
+     "ClassName": "BillboardGui",
+     "Properties": {
+      "Size": {
+       "UDim2": [
+        [
+         8,
+         0
+        ],
+        [
+         2.4,
+         0
+        ]
+       ]
+      },
+      "StudsOffsetWorldSpace": [
+       0,
+       6.5,
+       0
+      ],
+      "MaxDistance": 100
+     },
+     "Children": [
+      {
+       "Name": "Text",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BackgroundTransparency": 1,
+        "Text": "Start\nshow time",
         "TextColor3": [
          1.0,
          1.0,

@@ -1,5 +1,6 @@
 -- Gym: validates floor gymnastics tricks. Finishing one gives strength and progress towards
 -- learning it.
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
@@ -7,6 +8,8 @@ local DataService = require(script.Parent.DataService)
 local LeotardService = require(script.Parent.LeotardService)
 local PetService = require(script.Parent.PetService)
 local WinService = require(script.Parent.WinService)
+local Landings = require(script.Parent.Parent.Landings)
+local OpenGround = require(script.Parent.Parent.OpenGround)
 local TrickPlan = require(script.Parent.Parent.TrickPlan)
 local Shared = ReplicatedStorage.Shared
 local Skills = require(Shared.Skills)
@@ -22,7 +25,7 @@ local LINK_OUT = 0.9
 local LINK_IN = 0.06
 -- How far through a trick another press starts to count as asking for one more.
 local QUEUE_FROM = 0.5
--- The most tricks that can be waiting to follow the current one on the freestyle mat.
+-- The most tricks that can be waiting to follow the current one, outside the track.
 local MAX_QUEUED = 3
 -- Extra time to fall over and get up again after a trick that hasn't been learnt yet.
 local FALL_SECONDS = 1.3
@@ -31,10 +34,22 @@ type Performance = {
 	trick: Tricks.Trick,
 	startTime: number,
 	isRoutine: boolean,
-	floor: BasePart,
+	isFreeChoice: boolean, -- whether any learnt skill can follow, or only the same one again
 	queue: { Tricks.Trick }, -- to do straight after this one
 }
 local performing: { [Player]: Performance } = {}
+
+-- Where a trick starts from: a gym floor, or open ground. The ground is how high it is.
+type Place = { floor: BasePart?, ground: number }
+
+-- Where players last landed, and how many times in a row, so a trampoline can send them higher.
+local lastBounce: { [Player]: { floor: BasePart, count: number, time: number } } = {}
+
+local function countBounces(player: Player, floor: BasePart?): number
+	local last = lastBounce[player]
+	local isInTime = last and os.clock() - last.time <= TrickFloor.BOUNCE_SECONDS
+	return if last and isInTime and last.floor == floor then last.count else 0
+end
 
 -- Clients show what is coming next from this.
 local function showQueue(player: Player, queue: { Tricks.Trick })
@@ -67,11 +82,16 @@ local function findLearntTrick(player: Player, trickId: unknown): Tricks.Trick?
 	return nil
 end
 
--- Strength, and one more towards learning the skill.
-local function rewardSectionTrick(player: Player, trick: Tricks.Trick, position: Vector3)
+-- A trick gives the same strength wherever it is done: as much as in its own track section.
+local function rewardStrength(player: Player, trick: Tricks.Trick)
 	local section = Sections.List[trick.Section]
 	local multiplier = LeotardService.getMultiplier(player) * PetService.getMultiplier(player)
 	DataService.addStrength(player, section.StrengthPerTrick * multiplier)
+end
+
+-- Strength, and one more towards learning the skill.
+local function rewardSectionTrick(player: Player, trick: Tricks.Trick, position: Vector3)
+	rewardStrength(player, trick)
 
 	local wasLearnt = Skills.isLearnt(player, trick.Id)
 	DataService.addSkillRep(player, trick.Id)
@@ -80,20 +100,26 @@ local function rewardSectionTrick(player: Player, trick: Tricks.Trick, position:
 	end
 end
 
--- How high the middle of the body is when standing on a floor.
-local function getStandingY(floor: BasePart, humanoid: Humanoid, root: BasePart): number
-	local legs = if humanoid.RigType == Enum.HumanoidRigType.R15 then humanoid.HipHeight else 2
-	return floor.Position.Y + floor.Size.Y / 2 + legs + root.Size.Y / 2
+-- Outside the track: strength, and a chance to win one of the games there.
+local function rewardFreeTrick(player: Player, trick: Tricks.Trick, position: Vector3)
+	rewardStrength(player, trick)
+	Landings.fire(player, trick.Id, position)
 end
 
--- Does tricks one after another without stopping. Calls onLanded after each one with the landing
--- spot. adjustLanding can move each landing spot, given the start and the landing. With falls, the
+-- How high the middle of the body is when standing on ground at a height.
+local function getStandingY(ground: number, humanoid: Humanoid, root: BasePart): number
+	local legs = if humanoid.RigType == Enum.HumanoidRigType.R15 then humanoid.HipHeight else 2
+	return ground + legs + root.Size.Y / 2
+end
+
+-- Does tricks one after another without stopping, on a gym floor or on open ground. Calls onLanded
+-- after each one with the landing spot. adjustLanding can move each landing spot, given the start and the landing. With falls, the
 -- player falls over after the first trick.
 local function performTricks(
 	player: Player,
-	floor: BasePart,
+	place: Place,
 	tricks: { Tricks.Trick },
-	onLanded: (Vector3) -> (),
+	onLanded: (Vector3, Tricks.Trick) -> (),
 	adjustLanding: ((Vector3, Vector3) -> Vector3)?,
 	falls: boolean?
 )
@@ -108,7 +134,7 @@ local function performTricks(
 		trick = tricks[1],
 		startTime = 0,
 		isRoutine = #tricks > 1,
-		floor = floor,
+		isFreeChoice = not place.floor or TrickFloor.isFreestyle(place.floor),
 		queue = {},
 	}
 	performing[player] = performance
@@ -118,6 +144,7 @@ local function performTricks(
 		return player.Character == character and humanoid.Health > 0
 	end
 
+	local floor, ground = place.floor, place.ground
 	local _, yaw = root.CFrame:ToEulerAnglesYXZ()
 	local position = root.Position
 	local index = 1
@@ -127,10 +154,15 @@ local function performTricks(
 		if performance.isRoutine then
 			player:SetAttribute("RoutineStep", `{trick.Icon} {index}/{#tricks}`)
 		end
-		local plan = TrickPlan.make(floor, position, yaw, trick, performance.isRoutine or isLinked)
+		local bounces = countBounces(player, floor)
+		local canTurn = performance.isRoutine or isLinked
+		local plan = if floor
+			then TrickPlan.make(floor, position, yaw, trick, canTurn, bounces)
+			else TrickPlan.makeOnOpenGround(ground, position, yaw, trick, canTurn)
+		local isSameFloor = plan.floor == floor
 		local seconds = plan.seconds
 		yaw = plan.yaw
-		floor = plan.floor -- a springboard sends them to another one
+		floor, ground = plan.floor, plan.ground -- a springboard sends them to another floor
 
 		local from = CFrame.new(position) * CFrame.Angles(0, yaw, 0)
 		local landing = plan.landing
@@ -138,12 +170,11 @@ local function performTricks(
 			landing = adjustLanding(position, landing)
 		end
 		-- Always finish standing on the floor, even if the trick began mid-jump.
-		position = Vector3.new(landing.X, getStandingY(floor, humanoid, root), landing.Z)
+		position = Vector3.new(landing.X, getStandingY(ground, humanoid, root), landing.Z)
 		local to = from.Rotation + position
 
 		local skipped = if isLinked then seconds * LINK_IN else 0
 		performance.trick = trick
-		performance.floor = floor
 		performance.startTime = Workspace:GetServerTimeNow() - skipped
 
 		-- Clients read these to animate the trick (see TrickController).
@@ -167,7 +198,14 @@ local function performTricks(
 		if not isAlive() then
 			break
 		end
-		onLanded(position)
+		if floor then
+			lastBounce[player] = {
+				floor = floor,
+				count = if isSameFloor then bounces + 1 else 0,
+				time = os.clock(),
+			}
+		end
+		onLanded(position, trick)
 
 		local nextTrick = table.remove(performance.queue, 1)
 		if nextTrick then
@@ -199,14 +237,14 @@ local function performTricks(
 	root.Anchored = false
 end
 
--- Asking for a trick during another one links it on to the end. On the freestyle mat that can be
--- any learnt skill. In a track section it is the same one again, once it has been learnt.
+-- Asking for a trick during another one links it on to the end. Outside the track that can be any
+-- learnt skill. In a track section it is the same one again, once it has been learnt.
 local function queueAnother(player: Player, performance: Performance, trickId: unknown)
 	if performance.isRoutine then
 		return
 	end
 	local queue = performance.queue
-	if TrickFloor.isFreestyle(performance.floor) then
+	if performance.isFreeChoice then
 		local trick = findLearntTrick(player, trickId)
 		if trick and #queue < MAX_QUEUED then
 			table.insert(queue, trick)
@@ -225,8 +263,8 @@ local function queueAnother(player: Player, performance: Performance, trickId: u
 	end
 end
 
--- The floor the player is on, if they are free to start a trick.
-local function getReadyFloor(player: Player): BasePart?
+-- Where the player is, if they are free to start a trick there.
+local function getReadyPlace(player: Player): Place?
 	local character = player.Character
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	local root = humanoid and humanoid.RootPart
@@ -234,13 +272,18 @@ local function getReadyFloor(player: Player): BasePart?
 		return nil
 	end
 	-- An anchored body is already busy with something else, such as a pull-up bar.
-	if performing[player] or root.Anchored then
+	if performing[player] or root.Anchored or humanoid.Sit then
 		return nil
 	end
-	return TrickFloor.find(root.Position)
+	local floor = TrickFloor.find(root.Position)
+	if floor then
+		return { floor = floor, ground = floor.Position.Y + floor.Size.Y / 2 }
+	end
+	local ground = OpenGround.find(root.Position)
+	return if ground then { floor = nil, ground = ground } else nil
 end
 
--- In a track section, does that section's trick. On the freestyle mat, does the one asked for.
+-- In a track section, does that section's trick. Anywhere else, does the one asked for.
 local function onPerformTrick(player: Player, trickId: unknown)
 	local performance = performing[player]
 	if performance then
@@ -248,18 +291,18 @@ local function onPerformTrick(player: Player, trickId: unknown)
 		return
 	end
 
-	local floor = getReadyFloor(player)
-	if not floor then
+	local place = getReadyPlace(player)
+	if not place then
 		return
 	end
 
-	local sectionNumber = TrickFloor.getSection(floor)
+	local sectionNumber = if place.floor then TrickFloor.getSection(place.floor) else nil
 	if sectionNumber then
 		local trick = findSectionTrick(player, sectionNumber)
 		if trick then
 			-- They stay on their feet from the go that learns it.
 			local falls = Skills.getReps(player, trick.Id) + 1 < Skills.REPS_TO_LEARN
-			performTricks(player, floor, { trick }, function(position)
+			performTricks(player, place, { trick }, function(position)
 				rewardSectionTrick(player, trick, position)
 			end, function(start, landing)
 				-- The pad is covered by a solid block until the skill is learnt.
@@ -269,19 +312,24 @@ local function onPerformTrick(player: Player, trickId: unknown)
 				return WinService.keepOffPad(sectionNumber, start, landing)
 			end, falls)
 		end
-	elseif TrickFloor.isFreestyle(floor) then
+	else
 		local trick = findLearntTrick(player, trickId)
 		if trick then
-			performTricks(player, floor, { trick }, function() end)
+			performTricks(player, place, { trick }, function(position, landed)
+				rewardFreeTrick(player, landed, position)
+			end)
 		end
 	end
 end
 
--- Does a list of learnt tricks on the freestyle mat, and remembers it for next time.
+-- Does a list of learnt tricks outside the track, and remembers it for next time.
 -- Nothing in the game asks for this at the moment, as the routine button has been removed.
 local function onRunRoutine(player: Player, trickIds: unknown)
-	local floor = getReadyFloor(player)
-	if not floor or not TrickFloor.isFreestyle(floor) or typeof(trickIds) ~= "table" then
+	local place = getReadyPlace(player)
+	if not place or typeof(trickIds) ~= "table" then
+		return
+	end
+	if place.floor and not TrickFloor.isFreestyle(place.floor) then
 		return
 	end
 
@@ -301,12 +349,17 @@ local function onRunRoutine(player: Player, trickIds: unknown)
 	end
 
 	DataService.setRoutine(player, table.concat(names, ","))
-	performTricks(player, floor, tricks, function() end)
+	performTricks(player, place, tricks, function(position, landed)
+		rewardFreeTrick(player, landed, position)
+	end)
 end
 
 function TrickService.start()
 	Shared.Remotes.PerformTrick.OnServerEvent:Connect(onPerformTrick)
 	Shared.Remotes.RunRoutine.OnServerEvent:Connect(onRunRoutine)
+	Players.PlayerRemoving:Connect(function(player)
+		lastBounce[player] = nil
+	end)
 end
 
 return TrickService

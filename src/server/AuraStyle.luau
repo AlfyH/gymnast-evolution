@@ -20,7 +20,7 @@ local function addOrbs(folder: Folder, root: BasePart, aura: Auras.Aura, count: 
 		orb.Name = "Orb"
 		orb.Shape = Enum.PartType.Ball
 		orb.Size = Vector3.one * 0.45
-		orb.Material = Enum.Material.Neon
+		orb.Material = Enum.Material.SmoothPlastic
 		orb.Color = if aura.Rainbow
 			then Color3.fromHSV(index / count, 0.75, 1)
 			else aura.Color:Lerp(aura.Accent, index % 2)
@@ -75,9 +75,10 @@ function AuraStyle.apply(character: Model, root: BasePart, aura: Auras.Aura?)
 	wisps.Lifetime = NumberRange.new(0.7, 1.2)
 	wisps.Speed = NumberRange.new(2, 4)
 	wisps.Size = NumberSequence.new(1.6, 0.3)
-	wisps.Transparency = NumberSequence.new(0.75, 1) -- faint, so the player can still be seen
+	wisps.Transparency = NumberSequence.new(0.82, 1) -- faint, so the player can still be seen
 	wisps.Rotation = NumberRange.new(0, 360)
-	wisps.LightEmission = 0.8
+	wisps.LightEmission = 0.1 -- higher adds up to white where wisps overlap
+	wisps.LightInfluence = 1 -- as dark or light as everything around it
 	wisps.LockedToPart = true
 	wisps.Parent = holder
 
@@ -89,14 +90,15 @@ function AuraStyle.apply(character: Model, root: BasePart, aura: Auras.Aura?)
 		sparkles.Speed = NumberRange.new(1, 3)
 		sparkles.SpreadAngle = Vector2.new(180, 180)
 		sparkles.Size = NumberSequence.new(0.3, 0)
-		sparkles.LightEmission = 1
+		sparkles.LightEmission = 0.3
+		sparkles.LightInfluence = 1
 		sparkles.Parent = holder
 	end
 	if aura.Glow then
 		local light = Instance.new("PointLight")
 		light.Color = aura.Color
 		light.Brightness = aura.Glow
-		light.Range = 12
+		light.Range = 7
 		light.Parent = holder
 	end
 	if aura.Orbs then

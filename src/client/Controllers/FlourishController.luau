@@ -74,19 +74,14 @@ local function play(player: Player, character: Model, position: Vector3, withPos
 	end
 end
 
-local function isOnFreestyleMat(position: Vector3): boolean
-	local floor = TrickFloor.find(position)
-	return floor ~= nil and TrickFloor.isFreestyle(floor)
-end
-
 local function watchCharacter(player: Player, character: Model)
 	local landing: CFrame? = nil -- nil if they are going to fall over
 	character:GetAttributeChangedSignal("TrickStart"):Connect(function()
 		local isLinked = character:GetAttribute("TrickStart") ~= nil
 		local humanoid = character:FindFirstChildOfClass("Humanoid")
 		if landing and humanoid and humanoid.Health > 0 then
-			-- On the freestyle mat, a chain or routine only gets a flourish after its last trick.
-			if not (isLinked and isOnFreestyleMat(landing.Position)) then
+			-- Outside the track, a chain or routine only gets a flourish after its last trick.
+			if not (isLinked and TrickFloor.isFreeChoice(landing.Position)) then
 				-- There's no time to pose when the next trick starts straight away.
 				play(player, character, landing.Position, not isLinked)
 			end

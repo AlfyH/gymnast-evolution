@@ -4,6 +4,8 @@ local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
+local ShowService = require(script.Parent.ShowService)
+
 local SEAT_TAG = "BenchSeat"
 local SECONDS_BETWEEN = 1.5
 
@@ -21,6 +23,7 @@ function CheerService.start()
 		local last = (character:GetAttribute("CheerStart") :: number?) or 0
 		if now - last >= SECONDS_BETWEEN then
 			character:SetAttribute("CheerStart", now)
+			ShowService.addCheer()
 		end
 	end)
 end

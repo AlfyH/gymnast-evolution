@@ -51,6 +51,7 @@ function AuraController.start()
 		tag = "AuraStore",
 		items = items,
 		ownedAttribute = "Aura",
+		inUseAttribute = "AuraInUse",
 		allOwnedSpeech = "You have every aura I make. You look amazing!",
 		onChoose = function(tier)
 			buyAura:FireServer(tier)

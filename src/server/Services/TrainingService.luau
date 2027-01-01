@@ -99,6 +99,9 @@ local function startTraining(player: Player, bar: BasePart)
 	if sessions[player] or not character or not humanoid or not root or humanoid.Health <= 0 then
 		return
 	end
+	if root.Anchored then -- busy with something else, such as a trick
+		return
+	end
 
 	local session: Session = { character = character, root = root, temporary = {} }
 	sessions[player] = session

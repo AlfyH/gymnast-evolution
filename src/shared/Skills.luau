@@ -7,6 +7,16 @@ local Skills = {}
 -- At this many, the skill joins the player's index and works on the freestyle mat.
 Skills.REPS_TO_LEARN = 10
 
+-- Whether a name is a trick's Id, and not a piece of equipment's.
+function Skills.isTrick(name: string): boolean
+	for _, trick in Tricks do
+		if trick.Id == name then
+			return true
+		end
+	end
+	return false
+end
+
 -- Players stop being shown hints once they have learnt this many.
 Skills.BEGINNER_UNTIL = 2
 

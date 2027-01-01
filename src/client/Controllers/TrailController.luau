@@ -29,6 +29,7 @@ function TrailController.start()
 		tag = "TrailStore",
 		items = items,
 		ownedAttribute = "Trail",
+		inUseAttribute = "TrailInUse",
 		allOwnedSpeech = "You've got every trail. Nobody can catch you now!",
 		onChoose = function(tier)
 			buyTrail:FireServer(tier)

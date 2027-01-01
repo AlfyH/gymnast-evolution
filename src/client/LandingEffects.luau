@@ -6,6 +6,14 @@ local Workspace = game:GetService("Workspace")
 
 local FEET = Vector3.yAxis * -2.5 -- from the middle of the body
 
+local SPLASH_COLORS = {
+	Color3.fromRGB(255, 95, 150),
+	Color3.fromRGB(90, 190, 255),
+	Color3.fromRGB(255, 210, 70),
+	Color3.fromRGB(110, 225, 140),
+}
+local SPLASH_COUNT = 10 -- of each color
+
 local LandingEffects = {}
 
 local function createPart(name: string, shape: Enum.PartType, color: Color3): Part
@@ -95,6 +103,14 @@ function LandingEffects.bubbles(position: Vector3, color: Color3, count: number)
 			Transparency = 1,
 		}):Play()
 		Debris:AddItem(bubble, seconds)
+	end
+end
+
+-- Colorful balls and bubbles flying up, for landing in the ball pit.
+function LandingEffects.ballSplash(position: Vector3)
+	for _, color in SPLASH_COLORS do
+		LandingEffects.bubbles(position, color, SPLASH_COUNT)
+		LandingEffects.confetti(position, color, SPLASH_COUNT)
 	end
 end
 

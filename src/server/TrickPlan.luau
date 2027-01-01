@@ -10,15 +10,18 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage.Shared
 local TrickFloor = require(Shared.TrickFloor)
 local Tricks = require(Shared.Config.Tricks)
+local OpenGround = require(script.Parent.OpenGround)
 
 local LOWEST_ARC = 4 -- studs; flat tricks count as this high when working out the longer airtime
 local LONGEST = 1.5 -- most a boost can multiply a trick's length by
+local LONGEST_BOUNCING = 2 -- the same, after bouncing higher and higher on a trampoline
 local LANDING_SPREAD = 2.5 -- studs either way from the middle, after a springboard
 
 export type Plan = {
 	yaw: number,
 	landing: Vector3,
-	floor: BasePart, -- where the next trick starts from
+	floor: BasePart?, -- where the next trick starts from, or nil for open ground
+	ground: number, -- how high the floor is at the landing
 	seconds: number,
 	height: number,
 }
@@ -86,21 +89,26 @@ local function findEquipment(name: unknown): BasePart?
 	return nil
 end
 
+-- Bounces is how many times in a row they have already landed on this floor.
 function TrickPlan.make(
 	floor: BasePart,
 	position: Vector3,
 	yaw: number,
 	trick: Tricks.Trick,
-	isLinked: boolean
+	isLinked: boolean,
+	bounces: number?
 ): Plan
 	local equipment = floor:GetAttribute("Equipment")
-	local boost = (floor:GetAttribute("HeightBoost") :: number?) or 0
+	local bounceHeight = TrickFloor.getBounceHeight(floor, bounces or 0)
+	local boost = ((floor:GetAttribute("HeightBoost") :: number?) or 0) + bounceHeight
+	local longest = if bounceHeight > 0 then LONGEST_BOUNCING else LONGEST
 	local arc = math.max(trick.Height, LOWEST_ARC)
 	local plan = {
 		yaw = yaw,
 		landing = position,
-		floor = floor,
-		seconds = trick.Seconds * math.min(math.sqrt((arc + boost) / arc), LONGEST),
+		floor = floor :: BasePart?,
+		ground = floor.Position.Y + floor.Size.Y / 2,
+		seconds = trick.Seconds * math.min(math.sqrt((arc + boost) / arc), longest),
 		height = trick.Height + boost,
 	}
 
@@ -112,6 +120,7 @@ function TrickPlan.make(
 		plan.landing = target.Position + Vector3.new(spread(), 0, spread())
 		plan.yaw = faceToMove(trick, plan.landing - position)
 		plan.floor = target
+		plan.ground = target.Position.Y + target.Size.Y / 2
 		return plan
 	end
 
@@ -126,6 +135,36 @@ function TrickPlan.make(
 		plan.landing = TrickFloor.avoidObstacles(floor, plan.landing)
 	end
 	return plan
+end
+
+-- The same for anywhere else, where the ground is at a height. Linked tricks turn whichever way has
+-- the most room.
+function TrickPlan.makeOnOpenGround(
+	ground: number,
+	position: Vector3,
+	yaw: number,
+	trick: Tricks.Trick,
+	isLinked: boolean
+): Plan
+	local bestYaw, bestLanding = yaw, position
+	local furthest = -1
+	for _, turn in if isLinked then { 0, 180, 90, -90 } else { 0 } do
+		local turned = yaw + math.rad(turn)
+		local move = CFrame.Angles(0, turned, 0):VectorToWorldSpace(trick.Travel)
+		local landing = OpenGround.travel(position, ground, move)
+		local distance = ((landing - position) * Vector3.new(1, 0, 1)).Magnitude
+		if distance > furthest + 0.5 then
+			bestYaw, bestLanding, furthest = turned, landing, distance
+		end
+	end
+	return {
+		yaw = bestYaw,
+		landing = bestLanding,
+		floor = nil,
+		ground = bestLanding.Y,
+		seconds = trick.Seconds,
+		height = trick.Height,
+	}
 end
 
 return TrickPlan

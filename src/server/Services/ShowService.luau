@@ -1,0 +1,159 @@
+-- Lobby: show time. Every few minutes, everyone on the freestyle mat has a minute to earn points.
+-- Doing different things earns the most, as repeats are worth less each time. Then the top three
+-- stand on the podium, and everyone who joined in wins something.
+-- Clients follow it from attributes on Workspace: "ShowStartsAt" before it, "ShowEndsAt" during it.
+-- Podium steps are parts tagged "Podium" with a "Place" attribute.
+local CollectionService = game:GetService("CollectionService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
+
+local DataService = require(script.Parent.DataService)
+local WinService = require(script.Parent.WinService)
+local Landings = require(script.Parent.Parent.Landings)
+local Shared = ReplicatedStorage.Shared
+local TrickFloor = require(Shared.TrickFloor)
+
+local SECONDS_BETWEEN = 240
+local WARNING_SECONDS = 10
+local SHOW_SECONDS = 60
+local FINISH_SECONDS = 3 -- for the last tricks to land before the podium
+local POINTS = { 10, 5, 3, 2 } -- for the first time doing something, the second, and so on
+local LEAST_POINTS = 1
+local CHEER_POINTS = 1 -- for everyone taking part, each time someone on a bench cheers
+local PRIZE_PAYOUTS = { 5, 3, 2 } -- of the player's best win pad, by place
+local JOINING_PAYOUTS = 1
+
+type Score = { points: number, times: { [string]: number }, reachedAt: number }
+
+local ShowService = {}
+local scores: { [Player]: Score } = {}
+local isOn = false
+local startEarly = false
+
+local function addPoints(player: Player, score: Score, points: number)
+	score.points += points
+	score.reachedAt = os.clock()
+	player:SetAttribute("ShowPoints", score.points)
+end
+
+local function onLanded(player: Player, name: string, position: Vector3)
+	local floor = TrickFloor.find(position)
+	if not isOn or not floor or not TrickFloor.isFreestyle(floor) then
+		return
+	end
+	local score = scores[player]
+	if not score then
+		score = { points = 0, times = {}, reachedAt = 0 }
+		scores[player] = score
+	end
+	local times = (score.times[name] or 0) + 1
+	score.times[name] = times
+	addPoints(player, score, POINTS[times] or LEAST_POINTS)
+end
+
+-- Someone on a bench cheered.
+function ShowService.addCheer()
+	if isOn then
+		for player, score in scores do
+			addPoints(player, score, CHEER_POINTS)
+		end
+	end
+end
+
+-- For testing: starts the next show straight away.
+function ShowService.startEarly()
+	startEarly = true
+end
+
+-- Best first. Whoever got there first wins a tie.
+local function getRanking(): { Player }
+	local ranking = {}
+	for player in scores do
+		if player.Parent then
+			table.insert(ranking, player)
+		end
+	end
+	table.sort(ranking, function(a, b)
+		local first, second = scores[a], scores[b]
+		if first.points ~= second.points then
+			return first.points > second.points
+		end
+		return first.reachedAt < second.reachedAt
+	end)
+	return ranking
+end
+
+local function standOnPodium(player: Player, place: number)
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	local root = humanoid and humanoid.RootPart
+	if not character or not humanoid or not root or humanoid.Health <= 0 then
+		return
+	end
+	-- Leave anyone who is busy, or has gone to the track.
+	if root.Anchored or not TrickFloor.isFreeChoice(root.Position) then
+		return
+	end
+	for _, step in CollectionService:GetTagged("Podium") do
+		if step:IsA("BasePart") and step:GetAttribute("Place") == place then
+			local spot = step.Position + Vector3.yAxis * (step.Size.Y / 2 + 3)
+			humanoid.Sit = false
+			root.AssemblyLinearVelocity = Vector3.zero
+			character:PivotTo(CFrame.lookAlong(spot, Vector3.zAxis)) -- facing the mat
+		end
+	end
+end
+
+local function giveResults()
+	for place, player in getRanking() do
+		local payouts = PRIZE_PAYOUTS[place] or JOINING_PAYOUTS
+		local prize = math.max(math.round(WinService.getBestPayout(player) * payouts), payouts)
+		DataService.addWins(player, prize)
+		if place <= #PRIZE_PAYOUTS then
+			standOnPodium(player, place)
+		end
+		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+		if root and root:IsA("BasePart") then
+			Shared.Remotes.Celebrate:FireClient(player, root.Position, prize)
+		end
+	end
+end
+
+local function runShow()
+	startEarly = false
+	Workspace:SetAttribute("ShowStartsAt", Workspace:GetServerTimeNow() + WARNING_SECONDS)
+	task.wait(WARNING_SECONDS)
+
+	table.clear(scores)
+	for _, player in Players:GetPlayers() do
+		player:SetAttribute("ShowPoints", 0)
+	end
+	isOn = true
+	Workspace:SetAttribute("ShowStartsAt", nil)
+	Workspace:SetAttribute("ShowEndsAt", Workspace:GetServerTimeNow() + SHOW_SECONDS)
+	task.wait(SHOW_SECONDS)
+	isOn = false
+	Workspace:SetAttribute("ShowEndsAt", nil)
+	task.wait(FINISH_SECONDS)
+	giveResults()
+	table.clear(scores)
+end
+
+function ShowService.start()
+	Landings.connect(onLanded)
+	Players.PlayerRemoving:Connect(function(player)
+		scores[player] = nil
+	end)
+	while true do
+		local nextAt = os.clock() + SECONDS_BETWEEN
+		while os.clock() < nextAt and not startEarly do
+			task.wait(0.5)
+		end
+		if #Players:GetPlayers() > 0 then
+			runShow()
+		end
+	end
+end
+
+return ShowService

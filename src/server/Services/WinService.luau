@@ -76,6 +76,17 @@ local function canClaim(player: Player, sectionNumber: number): boolean
 	return false
 end
 
+-- What the best win pad this player can use pays them, or 0 if they can't use any yet.
+function WinService.getBestPayout(player: Player): number
+	local best = 0
+	for sectionNumber in Sections.List do
+		if canClaim(player, sectionNumber) then
+			best = math.max(best, getPayout(player, sectionNumber))
+		end
+	end
+	return best
+end
+
 local function returnToLobby(character: Model, root: BasePart)
 	local spawn = CollectionService:GetTagged(LOBBY_TAG)[1]
 	if spawn and spawn:IsA("BasePart") then

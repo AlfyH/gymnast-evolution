@@ -58,7 +58,7 @@ function HudController.start()
 	gui.Parent = player:WaitForChild("PlayerGui")
 
 	local hint = Theme.createBanner(gui, "Hint", 10, 22)
-	hint.Text = "⬆️ Jump to get off"
+	hint.Text = "⬆️ Jump!"
 	hint.Visible = false
 
 	-- Set by the server if this player's progress could not be loaded.
@@ -74,7 +74,7 @@ function HudController.start()
 	RunService.Heartbeat:Connect(function()
 		local character = player.Character
 		hint.Visible = character ~= nil
-			and character:GetAttribute("PullUpStart") ~= nil
+			and (character:GetAttribute("PullUpStart") ~= nil or character:GetAttribute("RideKind") == "Hang")
 			and Skills.isBeginner(player)
 	end)
 

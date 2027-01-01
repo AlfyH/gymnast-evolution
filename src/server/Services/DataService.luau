@@ -31,6 +31,10 @@ local STATS = { "Strength", "Wins" }
 
 type Upgrade = "Leotard" | "Bar" | "Aura" | "Flourish" | "Trail" | "Pet"
 
+-- Upgrades where players can pick any one they own, saved as "<upgrade>InUse".
+type Switchable = "Aura" | "Flourish" | "Trail" | "Pet"
+local SWITCHABLE: { Switchable } = { "Aura", "Flourish", "Trail", "Pet" }
+
 type Data = {
 	Strength: number,
 	Wins: number,
@@ -40,6 +44,8 @@ type Data = {
 	Flourish: number, -- the same, for Config.Flourishes
 	Trail: number, -- the same, for Config.Trails
 	Pet: number, -- the same, for Config.Pets
+	AuraInUse: number, -- which owned aura to show (0 for none)
+	TrailInUse: number, -- which owned trail to show (0 for none)
 	FlourishInUse: number, -- which owned flourish to do on landing (0 for none)
 	PetInUse: number, -- which owned pet follows the player (0 for none)
 	Routine: string, -- trick Ids in order, separated by commas
@@ -142,6 +148,9 @@ local function setUpPlayer(player: Player)
 			Flourish = saved.Flourish or 0,
 			Trail = saved.Trail or 0,
 			Pet = saved.Pet or 0,
+			-- Saves from before these could be picked have no choice yet, so show the best one.
+			AuraInUse = math.min(saved.AuraInUse or saved.Aura or 0, saved.Aura or 0),
+			TrailInUse = math.min(saved.TrailInUse or saved.Trail or 0, saved.Trail or 0),
 			FlourishInUse = math.min(saved.FlourishInUse or 0, saved.Flourish or 0),
 			PetInUse = math.min(saved.PetInUse or 0, saved.Pet or 0),
 			Routine = saved.Routine or "",
@@ -173,8 +182,10 @@ local function setUpPlayer(player: Player)
 	for upgrade, tier in profile.tiers do
 		player:SetAttribute(upgrade, tier)
 	end
-	player:SetAttribute("FlourishInUse", profile.data.FlourishInUse)
-	player:SetAttribute("PetInUse", profile.data.PetInUse)
+	for _, upgrade in SWITCHABLE do
+		local name = upgrade .. "InUse"
+		player:SetAttribute(name, (profile.data :: any)[name])
+	end
 
 	-- Roblox shows values inside a folder named "leaderstats" on the player list.
 	local leaderstats = Instance.new("Folder")
@@ -240,8 +251,8 @@ function DataService.setRoutine(player: Player, routine: string)
 	end
 end
 
--- Switches to a flourish or pet the player owns, or to none with 0.
-function DataService.useTier(player: Player, upgrade: "Flourish" | "Pet", tier: number)
+-- Switches to an aura, flourish, trail or pet the player owns, or to none with 0.
+function DataService.useTier(player: Player, upgrade: Switchable, tier: number)
 	local profile = profiles[player]
 	if profile and tier >= 0 and tier <= profile.tiers[upgrade] then
 		local name = upgrade .. "InUse"
@@ -279,9 +290,10 @@ function DataService.clearStats(player: Player)
 			profile.tiers[upgrade] = owned
 			player:SetAttribute(upgrade, owned)
 		end
-		local data = profile.data
-		DataService.useTier(player, "Flourish", math.min(data.FlourishInUse, data.Flourish))
-		DataService.useTier(player, "Pet", math.min(data.PetInUse, data.Pet))
+		for _, upgrade in SWITCHABLE do
+			local inUse = (profile.data :: any)[upgrade .. "InUse"]
+			DataService.useTier(player, upgrade, math.min(inUse, profile.tiers[upgrade]))
+		end
 	end
 end
 

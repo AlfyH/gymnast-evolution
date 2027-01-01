@@ -12,9 +12,9 @@
      46
     ],
     "Color": [
-     1.0,
-     0.9333,
-     0.8824
+     0.82,
+     0.74,
+     0.69
     ],
     "Material": "SmoothPlastic",
     "CFrame": {
@@ -144,9 +144,9 @@
        4
       ],
       "Color": [
-       1.0,
-       0.9804,
-       0.9882
+       0.84,
+       0.78,
+       0.81
       ],
       "Material": "SmoothPlastic",
       "Tags": [
@@ -378,9 +378,9 @@
        4
       ],
       "Color": [
-       1.0,
-       0.9804,
-       0.9882
+       0.84,
+       0.78,
+       0.81
       ],
       "Material": "SmoothPlastic",
       "Tags": [
@@ -612,9 +612,9 @@
        4
       ],
       "Color": [
-       1.0,
-       0.9804,
-       0.9882
+       0.84,
+       0.78,
+       0.81
       ],
       "Material": "SmoothPlastic",
       "Tags": [
@@ -846,9 +846,9 @@
        4
       ],
       "Color": [
-       1.0,
-       0.9804,
-       0.9882
+       0.84,
+       0.78,
+       0.81
       ],
       "Material": "SmoothPlastic",
       "Tags": [
@@ -1080,9 +1080,9 @@
        4
       ],
       "Color": [
-       1.0,
-       0.9804,
-       0.9882
+       0.84,
+       0.78,
+       0.81
       ],
       "Material": "SmoothPlastic",
       "Tags": [
@@ -1136,7 +1136,7 @@
        0.3529,
        1.0
       ],
-      "Material": "Neon",
+      "Material": "Foil",
       "CFrame": {
        "CFrame": {
         "position": [
@@ -1180,7 +1180,7 @@
        0.1373,
        0.6275
       ],
-      "Material": "Neon",
+      "Material": "Foil",
       "CFrame": {
        "CFrame": {
         "position": [
@@ -1224,7 +1224,7 @@
        0.3529,
        1.0
       ],
-      "Material": "Neon",
+      "Material": "Foil",
       "CFrame": {
        "CFrame": {
         "position": [
@@ -1268,7 +1268,7 @@
        0.3529,
        1.0
       ],
-      "Material": "Neon",
+      "Material": "Foil",
       "CFrame": {
        "CFrame": {
         "position": [
@@ -1314,9 +1314,9 @@
        4
       ],
       "Color": [
-       1.0,
-       0.9804,
-       0.9882
+       0.84,
+       0.78,
+       0.81
       ],
       "Material": "SmoothPlastic",
       "Tags": [
@@ -1370,7 +1370,7 @@
        0.7451,
        0.1569
       ],
-      "Material": "Neon",
+      "Material": "Foil",
       "CFrame": {
        "CFrame": {
         "position": [
@@ -1414,7 +1414,7 @@
        0.2745,
        0.0784
       ],
-      "Material": "Neon",
+      "Material": "Foil",
       "CFrame": {
        "CFrame": {
         "position": [
@@ -1458,7 +1458,7 @@
        0.7451,
        0.1569
       ],
-      "Material": "Neon",
+      "Material": "Foil",
       "CFrame": {
        "CFrame": {
         "position": [
@@ -1502,7 +1502,7 @@
        0.7451,
        0.1569
       ],
-      "Material": "Neon",
+      "Material": "Foil",
       "CFrame": {
        "CFrame": {
         "position": [
@@ -1548,9 +1548,9 @@
        4
       ],
       "Color": [
-       1.0,
-       0.9804,
-       0.9882
+       0.84,
+       0.78,
+       0.81
       ],
       "Material": "SmoothPlastic",
       "Tags": [
@@ -1604,7 +1604,7 @@
        0.4706,
        1.0
       ],
-      "Material": "Neon",
+      "Material": "Foil",
       "CFrame": {
        "CFrame": {
         "position": [
@@ -1648,7 +1648,7 @@
        1.0,
        0.6667
       ],
-      "Material": "Neon",
+      "Material": "Foil",
       "CFrame": {
        "CFrame": {
         "position": [
@@ -1692,7 +1692,7 @@
        0.4706,
        1.0
       ],
-      "Material": "Neon",
+      "Material": "Foil",
       "CFrame": {
        "CFrame": {
         "position": [
@@ -1736,7 +1736,7 @@
        0.4706,
        1.0
       ],
-      "Material": "Neon",
+      "Material": "Foil",
       "CFrame": {
        "CFrame": {
         "position": [
@@ -1782,9 +1782,9 @@
        4
       ],
       "Color": [
-       1.0,
-       0.9804,
-       0.9882
+       0.84,
+       0.78,
+       0.81
       ],
       "Material": "SmoothPlastic",
       "Tags": [
@@ -1838,7 +1838,7 @@
        0.3529,
        1.0
       ],
-      "Material": "Neon",
+      "Material": "Foil",
       "CFrame": {
        "CFrame": {
         "position": [
@@ -1882,7 +1882,7 @@
        0.9216,
        0.2353
       ],
-      "Material": "Neon",
+      "Material": "Foil",
       "CFrame": {
        "CFrame": {
         "position": [
@@ -1926,7 +1926,7 @@
        0.3529,
        1.0
       ],
-      "Material": "Neon",
+      "Material": "Foil",
       "CFrame": {
        "CFrame": {
         "position": [
@@ -1970,7 +1970,7 @@
        0.3529,
        1.0
       ],
-      "Material": "Neon",
+      "Material": "Foil",
       "CFrame": {
        "CFrame": {
         "position": [
@@ -2016,9 +2016,9 @@
        4
       ],
       "Color": [
-       1.0,
-       0.9804,
-       0.9882
+       0.84,
+       0.78,
+       0.81
       ],
       "Material": "SmoothPlastic",
       "Tags": [
@@ -2072,7 +2072,7 @@
        1.0,
        0.8235
       ],
-      "Material": "Neon",
+      "Material": "Foil",
       "CFrame": {
        "CFrame": {
         "position": [
@@ -2116,7 +2116,7 @@
        0.549,
        0.0
       ],
-      "Material": "Neon",
+      "Material": "Foil",
       "CFrame": {
        "CFrame": {
         "position": [
@@ -2160,7 +2160,7 @@
        1.0,
        0.8235
       ],
-      "Material": "Neon",
+      "Material": "Foil",
       "CFrame": {
        "CFrame": {
         "position": [
@@ -2204,7 +2204,7 @@
        1.0,
        0.8235
       ],
-      "Material": "Neon",
+      "Material": "Foil",
       "CFrame": {
        "CFrame": {
         "position": [
@@ -2250,9 +2250,9 @@
        4
       ],
       "Color": [
-       1.0,
-       0.9804,
-       0.9882
+       0.84,
+       0.78,
+       0.81
       ],
       "Material": "SmoothPlastic",
       "Tags": [
@@ -2306,7 +2306,7 @@
        1.0,
        1.0
       ],
-      "Material": "Neon",
+      "Material": "Foil",
       "CFrame": {
        "CFrame": {
         "position": [
@@ -2350,7 +2350,7 @@
        0.4706,
        0.8627
       ],
-      "Material": "Neon",
+      "Material": "Foil",
       "CFrame": {
        "CFrame": {
         "position": [
@@ -2394,7 +2394,7 @@
        1.0,
        1.0
       ],
-      "Material": "Neon",
+      "Material": "Foil",
       "CFrame": {
        "CFrame": {
         "position": [
@@ -2438,7 +2438,7 @@
        1.0,
        1.0
       ],
-      "Material": "Neon",
+      "Material": "Foil",
       "CFrame": {
        "CFrame": {
         "position": [

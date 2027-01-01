@@ -1,4 +1,5 @@
--- Lobby: sells auras for wins at Beth's store, and puts players' best one around them.
+-- Lobby: sells auras for wins at Beth's store, and puts the one each player picked around them.
+-- Their best one multiplies their wins whichever they show (see getPayout).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -13,7 +14,7 @@ local function showAura(player: Player)
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	if character and root and root:IsA("BasePart") then
-		AuraStyle.apply(character, root, Auras[DataService.getTier(player, "Aura")])
+		AuraStyle.apply(character, root, Auras[(player:GetAttribute("AuraInUse") :: number?) or 0])
 	end
 end
 
@@ -22,8 +23,8 @@ local function watchPlayer(player: Player)
 		character:WaitForChild("HumanoidRootPart", 10)
 		showAura(player)
 	end)
-	-- Fires when progress loads and when an aura is bought.
-	player:GetAttributeChangedSignal("Aura"):Connect(function()
+	-- Fires when progress loads and when another aura is picked.
+	player:GetAttributeChangedSignal("AuraInUse"):Connect(function()
 		showAura(player)
 	end)
 	showAura(player)
@@ -35,10 +36,17 @@ function AuraService.start()
 		watchPlayer(player)
 	end
 
+	-- Choosing one that isn't owned yet buys it first. Choosing 0 shows none.
 	Shared.Remotes.BuyAura.OnServerEvent:Connect(function(player: Player, tier: unknown)
-		local aura = if typeof(tier) == "number" then Auras[tier] else nil
-		if aura then
-			DataService.buyTier(player, "Aura", tier :: number, aura.Cost)
+		if typeof(tier) ~= "number" then
+			return
+		end
+		local aura = Auras[tier]
+		if aura and tier > DataService.getTier(player, "Aura") then
+			DataService.buyTier(player, "Aura", tier, aura.Cost)
+		end
+		if aura or tier == 0 then
+			DataService.useTier(player, "Aura", tier)
 		end
 	end)
 end

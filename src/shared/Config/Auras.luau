@@ -9,7 +9,7 @@ export type Aura = {
 	Accent: Color3,
 	Wisps: number, -- rising wisps per second
 	Sparkles: number?, -- sparkles per second
-	Orbs: number?, -- balls of light circling the player
+	Orbs: number?, -- little balls circling the player
 	Glow: number?, -- brightness of the light it gives off
 	Rainbow: boolean?, -- wisps and orbs in every color
 }
@@ -22,7 +22,7 @@ local Auras: { Aura } = {
 		Multiplier = 2,
 		Color = Color3.fromRGB(255, 255, 255),
 		Accent = Color3.fromRGB(255, 205, 230),
-		Wisps = 8,
+		Wisps = 6,
 	},
 	{
 		Name = "Bubblegum",
@@ -31,7 +31,7 @@ local Auras: { Aura } = {
 		Multiplier = 3,
 		Color = Color3.fromRGB(255, 105, 180),
 		Accent = Color3.fromRGB(255, 190, 225),
-		Wisps = 14,
+		Wisps = 8,
 	},
 	{
 		Name = "Mint Frost",
@@ -40,8 +40,8 @@ local Auras: { Aura } = {
 		Multiplier = 4,
 		Color = Color3.fromRGB(90, 240, 200),
 		Accent = Color3.fromRGB(215, 255, 245),
-		Wisps = 18,
-		Sparkles = 8,
+		Wisps = 10,
+		Sparkles = 4,
 	},
 	{
 		Name = "Honey Flame",
@@ -50,9 +50,9 @@ local Auras: { Aura } = {
 		Multiplier = 5,
 		Color = Color3.fromRGB(255, 150, 20),
 		Accent = Color3.fromRGB(255, 230, 90),
-		Wisps = 24,
-		Sparkles = 12,
-		Glow = 1.5,
+		Wisps = 12,
+		Sparkles = 6,
+		Glow = 0.2,
 	},
 	{
 		Name = "Berry Storm",
@@ -61,10 +61,10 @@ local Auras: { Aura } = {
 		Multiplier = 6,
 		Color = Color3.fromRGB(120, 60, 255),
 		Accent = Color3.fromRGB(90, 190, 255),
-		Wisps = 28,
-		Sparkles = 16,
+		Wisps = 14,
+		Sparkles = 8,
 		Orbs = 2,
-		Glow = 2,
+		Glow = 0.25,
 	},
 	{
 		Name = "Cosmic Candy",
@@ -73,10 +73,10 @@ local Auras: { Aura } = {
 		Multiplier = 8,
 		Color = Color3.fromRGB(230, 60, 255),
 		Accent = Color3.fromRGB(70, 230, 255),
-		Wisps = 32,
-		Sparkles = 22,
+		Wisps = 16,
+		Sparkles = 10,
 		Orbs = 4,
-		Glow = 2.5,
+		Glow = 0.3,
 	},
 	{
 		Name = "Golden Syrup",
@@ -85,10 +85,10 @@ local Auras: { Aura } = {
 		Multiplier = 10,
 		Color = Color3.fromRGB(255, 200, 40),
 		Accent = Color3.fromRGB(255, 250, 200),
-		Wisps = 38,
-		Sparkles = 30,
+		Wisps = 18,
+		Sparkles = 13,
 		Orbs = 6,
-		Glow = 3,
+		Glow = 0.4,
 	},
 	{
 		Name = "Rainbow Rush",
@@ -97,10 +97,10 @@ local Auras: { Aura } = {
 		Multiplier = 15,
 		Color = Color3.fromRGB(255, 90, 160),
 		Accent = Color3.fromRGB(255, 255, 255),
-		Wisps = 46,
-		Sparkles = 40,
+		Wisps = 20,
+		Sparkles = 16,
 		Orbs = 8,
-		Glow = 4,
+		Glow = 0.5,
 		Rainbow = true,
 	},
 }

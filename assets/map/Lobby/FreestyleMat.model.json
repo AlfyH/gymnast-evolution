@@ -9,7 +9,7 @@
     "Size": [
      52,
      0.5,
-     91
+     166
     ],
     "Color": [
      1.0,
@@ -22,7 +22,7 @@
       "position": [
        -2,
        0.45,
-       54.5
+       92.0
       ],
       "orientation": [
        [
@@ -51,63 +51,7 @@
       "Bool": true
      }
     }
-   },
-   "Children": [
-    {
-     "Name": "Sign",
-     "ClassName": "BillboardGui",
-     "Properties": {
-      "Size": {
-       "UDim2": [
-        [
-         16,
-         0
-        ],
-        [
-         4,
-         0
-        ]
-       ]
-      },
-      "StudsOffsetWorldSpace": [
-       0,
-       12,
-       0
-      ],
-      "MaxDistance": 120
-     },
-     "Children": [
-      {
-       "Name": "Text",
-       "ClassName": "TextLabel",
-       "Properties": {
-        "Size": {
-         "UDim2": [
-          [
-           1,
-           0
-          ],
-          [
-           1,
-           0
-          ]
-         ]
-        },
-        "BackgroundTransparency": 1,
-        "Text": "FREESTYLE MAT",
-        "TextColor3": [
-         1,
-         1,
-         1
-        ],
-        "TextStrokeTransparency": 0,
-        "Font": "GothamBold",
-        "TextScaled": true
-       }
-      }
-     ]
-    }
-   ]
+   }
   },
   {
    "Name": "Panel",
@@ -117,7 +61,7 @@
     "Size": [
      12.0,
      0.04,
-     89
+     164
     ],
     "Color": [
      1.0,
@@ -130,7 +74,7 @@
       "position": [
        -21.5,
        0.71,
-       54.5
+       92.0
       ],
       "orientation": [
        [
@@ -165,7 +109,7 @@
     "Size": [
      12.0,
      0.04,
-     89
+     164
     ],
     "Color": [
      0.7843,
@@ -178,7 +122,7 @@
       "position": [
        -8.5,
        0.71,
-       54.5
+       92.0
       ],
       "orientation": [
        [
@@ -213,7 +157,7 @@
     "Size": [
      12.0,
      0.04,
-     89
+     164
     ],
     "Color": [
      1.0,
@@ -226,7 +170,7 @@
       "position": [
        4.5,
        0.71,
-       54.5
+       92.0
       ],
       "orientation": [
        [
@@ -261,7 +205,7 @@
     "Size": [
      12.0,
      0.04,
-     89
+     164
     ],
     "Color": [
      0.8039,
@@ -274,7 +218,7 @@
       "position": [
        17.5,
        0.71,
-       54.5
+       92.0
       ],
       "orientation": [
        [
@@ -353,7 +297,7 @@
     "Size": [
      0.5,
      0.7,
-     91
+     166
     ],
     "Color": [
      1.0,
@@ -366,7 +310,7 @@
       "position": [
        -28.25,
        0.4,
-       54.5
+       92.0
       ],
       "orientation": [
        [
@@ -410,7 +354,7 @@
       "position": [
        -2,
        0.4,
-       100.25
+       175.25
       ],
       "orientation": [
        [
@@ -441,7 +385,7 @@
     "Size": [
      0.5,
      0.7,
-     91
+     166
     ],
     "Color": [
      1.0,
@@ -454,7 +398,7 @@
       "position": [
        24.25,
        0.4,
-       54.5
+       92.0
       ],
       "orientation": [
        [
@@ -547,7 +491,7 @@
       "position": [
        -28.0,
        0.9,
-       100.0
+       175.0
       ],
       "orientation": [
        [
@@ -645,7 +589,7 @@
       "position": [
        24.0,
        0.9,
-       100.0
+       175.0
       ],
       "orientation": [
        [

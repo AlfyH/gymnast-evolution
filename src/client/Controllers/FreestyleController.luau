@@ -1,7 +1,8 @@
--- The freestyle mat: hold the mouse button, E or the on-screen button, drag towards a skill on the
+-- Doing any learnt skill, outside the track: hold the mouse button, E or the on-screen button, drag towards a skill on the
 -- wheel and let go to do it. Doing the same during a skill links the next one on. A quick press
 -- without dragging repeats the last skill.
 local Players = game:GetService("Players")
+local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
@@ -69,6 +70,16 @@ function FreestyleController.start()
 	local hold: Hold? = nil
 	local lastTrickId: string? = nil
 	local explained = false -- whether the instructions have been read aloud
+	local isOnMat = false
+
+	-- E and X belong to shopkeepers, stands and the pull-up bar while their prompts are showing.
+	local prompts: { [ProximityPrompt]: boolean } = {}
+	ProximityPromptService.PromptShown:Connect(function(prompt)
+		prompts[prompt] = true
+	end)
+	ProximityPromptService.PromptHidden:Connect(function(prompt)
+		prompts[prompt] = nil
+	end)
 
 	local function cancelHold()
 		if hold and hold.wheel then
@@ -93,7 +104,8 @@ function FreestyleController.start()
 
 	-- Shows the skills coming next, or how to play for beginners.
 	local function updateTitle()
-		title.Visible = player:GetAttribute("NextTricks") ~= nil or Skills.isBeginner(player)
+		title.Visible = player:GetAttribute("NextTricks") ~= nil
+			or (isOnMat and Skills.isBeginner(player))
 		if player:GetAttribute("NextTricks") then
 			title.Text = `➡️ {player:GetAttribute("NextTricks")}`
 		elseif #getLearnt() == 0 then
@@ -173,10 +185,22 @@ function FreestyleController.start()
 			return
 		end
 		local character = player.Character
-		local root = character and character:FindFirstChild("HumanoidRootPart")
-		local floor = if root and root:IsA("BasePart") then TrickFloor.find(root.Position) else nil
-		gui.Enabled = floor ~= nil and TrickFloor.isFreestyle(floor)
-		if gui.Enabled and not explained and Skills.isBeginner(player) then
+		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+		local root = humanoid and humanoid.RootPart
+		local floor = if root then TrickFloor.find(root.Position) else nil
+		local wasOnMat = isOnMat
+		isOnMat = floor ~= nil and TrickFloor.isFreestyle(floor)
+		if isOnMat ~= wasOnMat then
+			updateTitle()
+		end
+		-- Everywhere else, only once there's a skill to do.
+		local isBusy = not character
+			or not humanoid
+			or humanoid.Sit
+			or character:GetAttribute("PullUpStart") ~= nil
+			or character:GetAttribute("RideStart") ~= nil
+		gui.Enabled = not isBusy and (isOnMat or (floor == nil and #getLearnt() > 0))
+		if isOnMat and not explained and Skills.isBeginner(player) then
 			explained = true
 			Speech.say(
 				if #getLearnt() > 0
@@ -185,7 +209,7 @@ function FreestyleController.start()
 			)
 		end
 		if hold and not gui.Enabled then
-			cancelHold() -- walked off the mat
+			cancelHold() -- walked onto the track, or sat down
 		end
 	end)
 
@@ -195,6 +219,8 @@ function FreestyleController.start()
 		end
 		if input.UserInputType == Enum.UserInputType.MouseButton1 then
 			beginHold(input, toVector2(input.Position))
+		elseif next(prompts) then
+			return
 		elseif input.KeyCode == Enum.KeyCode.E then
 			-- The mouse location includes the top bar, but positions in the gui don't.
 			beginHold(input, UserInputService:GetMouseLocation() - GuiService:GetGuiInset())
