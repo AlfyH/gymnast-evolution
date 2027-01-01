@@ -17,8 +17,8 @@ local ADMIN_PADS_FOR_EVERYONE = false
 -- The extra amount, and upgrades bought with it, are never saved.
 -- Use the number from the profile link: roblox.com/users/<number>/profile
 -- In Studio everyone is an admin, but starts with normal progress.
--- local TESTER_USER_IDS: { number } = { 10143054596 }
-local TESTER_USER_IDS: { number } = {}
+local TESTER_USER_IDS: { number } = { 10143054596 }
+-- local TESTER_USER_IDS: { number } = {}
 local UNLIMITED_AMOUNT = 1_000_000_000
 
 -- Studio has its own saves, so testing never changes progress in the published game.
@@ -26,6 +26,7 @@ local STORE_NAME = if RunService:IsStudio() then "PlayerData_Studio" else "Playe
 local AUTOSAVE_SECONDS = 60
 local MAX_ATTEMPTS = 3
 local RETRY_SECONDS = 1
+local MAX_RECEIPTS = 50 -- Robux purchases to remember, so that none is given twice
 
 local STATS = { "Strength", "Wins" }
 
@@ -50,6 +51,8 @@ type Data = {
 	PetInUse: number, -- which owned pet follows the player (0 for none)
 	Routine: string, -- trick Ids in order, separated by commas
 	Skills: { [string]: number }, -- trick Id -> times done, up to Skills.REPS_TO_LEARN
+	Receipts: { string }, -- the latest Robux purchases that have been given
+	PassesOff: { [string]: boolean }, -- Robux passes the player has switched off, by key
 }
 
 type Profile = {
@@ -87,8 +90,10 @@ local function request(action: string, callback: (DataStore) -> any): (boolean, 
 	return false, nil
 end
 
-local function saveProfile(profile: Profile)
+-- Returns whether everything up to now is saved.
+local function saveProfile(profile: Profile): boolean
 	activeSaves += 1
+	local isSaved = profile.canSave
 	-- One save at a time, so an older save can never land on top of a newer one.
 	while profile.saving do
 		task.wait()
@@ -103,10 +108,12 @@ local function saveProfile(profile: Profile)
 		end)
 		if not success then
 			profile.changed = true
+			isSaved = false
 		end
 		profile.saving = false
 	end
 	activeSaves -= 1
+	return isSaved
 end
 
 -- Admins can see and use the admin pads in the lobby and on the track.
@@ -155,6 +162,8 @@ local function setUpPlayer(player: Player)
 			PetInUse = math.min(saved.PetInUse or 0, saved.Pet or 0),
 			Routine = saved.Routine or "",
 			Skills = saved.Skills or {},
+			Receipts = saved.Receipts or {},
+			PassesOff = saved.PassesOff or {},
 		},
 		bonus = if hasUnlimited(player) then UNLIMITED_AMOUNT else 0,
 		tiers = {
@@ -185,6 +194,10 @@ local function setUpPlayer(player: Player)
 	for _, upgrade in SWITCHABLE do
 		local name = upgrade .. "InUse"
 		player:SetAttribute(name, (profile.data :: any)[name])
+	end
+
+	for pass in profile.data.PassesOff do
+		player:SetAttribute("PassOff_" .. pass, true)
 	end
 
 	-- Roblox shows values inside a folder named "leaderstats" on the player list.
@@ -261,6 +274,38 @@ function DataService.useTier(player: Player, upgrade: Switchable, tier: number)
 		profile.changed = true
 		player:SetAttribute(name, tier)
 	end
+end
+
+-- Switches one of the player's Robux passes off or back on (see Shared.Passes).
+function DataService.setPassOff(player: Player, key: string, isOff: boolean)
+	local profile = profiles[player]
+	if profile then
+		profile.data.PassesOff[key] = if isOff then true else nil
+		profile.changed = true
+		player:SetAttribute("PassOff_" .. key, isOff)
+	end
+end
+
+-- Gives a Robux purchase, unless it has been given already, and saves straight away. Returns whether
+-- it is safely saved; if not, call this again later with the same purchase. Yields.
+function DataService.applyReceipt(player: Player, purchaseId: string, give: () -> ()): boolean
+	while player.Parent and not profiles[player] do
+		task.wait(RETRY_SECONDS) -- still loading
+	end
+	local profile = profiles[player]
+	if not profile or not profile.canSave then
+		return false
+	end
+	local receipts = profile.data.Receipts
+	if not table.find(receipts, purchaseId) then
+		give()
+		table.insert(receipts, purchaseId)
+		if #receipts > MAX_RECEIPTS then
+			table.remove(receipts, 1)
+		end
+		profile.changed = true
+	end
+	return saveProfile(profile)
 end
 
 -- For testing: gives plenty of strength and wins until the player leaves or clears their stats.

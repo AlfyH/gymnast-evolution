@@ -1,4 +1,4 @@
--- A store window for upgrades bought in order with wins. It opens from the prompt on a shop's
+-- Store windows, and one kind of store: upgrades bought in order with wins. That one opens from the prompt on a shop's
 -- counter: a part with the store's tag, holding a ProximityPrompt named "TalkPrompt".
 -- The server checks every purchase.
 local CollectionService = game:GetService("CollectionService")
@@ -12,15 +12,16 @@ local Theme = require(script.Parent:WaitForChild("Theme"))
 
 local CLOSE_DISTANCE = 18 -- walking further than this from the counter closes the window
 
-export type Item = {
+export type Look = {
 	name: string,
 	icon: string,
 	detail: string,
-	cost: number,
 	color: Color3,
 	accent: Color3,
 	rainbow: boolean?,
 }
+
+export type Item = Look & { cost: number }
 
 export type Store = {
 	player: Player,
@@ -76,8 +77,11 @@ local function createButton(
 	return button
 end
 
--- Returns the window, what the shopkeeper is saying, and the list for the items.
-local function createWindow(gui: ScreenGui, titleText: string): (Frame, TextLabel, ScrollingFrame)
+-- Returns the window, the message at the top, and the list for the items.
+function StoreWindow.createWindow(
+	gui: ScreenGui,
+	titleText: string
+): (Frame, TextLabel, ScrollingFrame)
 	local window = Instance.new("Frame")
 	window.Name = "Window"
 	window.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -124,7 +128,7 @@ local function createWindow(gui: ScreenGui, titleText: string): (Frame, TextLabe
 end
 
 -- Creates one item's row. Returns its button, and a bar that fills up as the player saves for it.
-local function createRow(list: Instance, tier: number, item: Item): (TextButton, Frame)
+function StoreWindow.createRow(list: Instance, tier: number, item: Look): (TextButton, Frame)
 	local row = Instance.new("Frame")
 	row.Name = item.name
 	row.LayoutOrder = tier
@@ -188,7 +192,7 @@ function StoreWindow.create(store: Store)
 	gui.DisplayOrder = 10
 	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 	gui.Parent = player:WaitForChild("PlayerGui")
-	local window, speech, list = createWindow(gui, store.title)
+	local window, speech, list = StoreWindow.createWindow(gui, store.title)
 
 	local function getOwned(): number
 		return (player:GetAttribute(store.ownedAttribute) :: number?) or 0
@@ -201,7 +205,7 @@ function StoreWindow.create(store: Store)
 	local fills = {}
 	local tracks = {}
 	for tier, item in store.items do
-		local button, fill = createRow(list, tier, item)
+		local button, fill = StoreWindow.createRow(list, tier, item)
 		fills[tier] = fill
 		tracks[tier] = fill.Parent :: Frame
 		button.Activated:Connect(function()

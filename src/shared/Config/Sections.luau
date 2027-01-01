@@ -2,7 +2,7 @@
 return {
 	-- StrengthRequired: needed to open the gate.
 	-- StrengthPerTrick: gained for each trick, before the leotard multiplier.
-	-- Wins: paid by the win pad.
+	-- Wins: what the lobby's games base their prizes on, once its skill is learnt.
 	List = {
 		{ Name = "Beginner", StrengthRequired = 0, StrengthPerTrick = 1, Wins = 1 },
 		{ Name = "Intermediate", StrengthRequired = 50, StrengthPerTrick = 2, Wins = 5 },

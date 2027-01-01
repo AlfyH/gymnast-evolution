@@ -13,8 +13,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local DataService = require(script.Parent.DataService)
-local LeotardService = require(script.Parent.LeotardService)
-local PetService = require(script.Parent.PetService)
+local getStrengthMultiplier = require(script.Parent.Parent.getStrengthMultiplier)
 local Landings = require(script.Parent.Parent.Landings)
 local RideMotion = require(ReplicatedStorage.Shared.RideMotion)
 
@@ -121,7 +120,7 @@ end
 local function finish(player: Player, session: Session, name: string, landing: CFrame)
 	session.root.CFrame = landing
 	stop(player)
-	local multiplier = LeotardService.getMultiplier(player) * PetService.getMultiplier(player)
+	local multiplier = getStrengthMultiplier(player)
 	DataService.addStrength(player, STRENGTH_PER_MOVE * multiplier)
 	Landings.fire(player, name, landing.Position)
 end
@@ -217,8 +216,7 @@ local function onMoveRide(player: Player)
 		task.wait(FLY_SECONDS)
 		if sessions[player] == session then
 			hang(player, session, nextRide, target)
-			local multiplier = LeotardService.getMultiplier(player)
-				* PetService.getMultiplier(player)
+			local multiplier = getStrengthMultiplier(player)
 			DataService.addStrength(player, STRENGTH_PER_MOVE * multiplier)
 		end
 	else

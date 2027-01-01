@@ -5,9 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local DataService = require(script.Parent.DataService)
-local LeotardService = require(script.Parent.LeotardService)
-local PetService = require(script.Parent.PetService)
-local WinService = require(script.Parent.WinService)
+local getStrengthMultiplier = require(script.Parent.Parent.getStrengthMultiplier)
 local Landings = require(script.Parent.Parent.Landings)
 local OpenGround = require(script.Parent.Parent.OpenGround)
 local TrickPlan = require(script.Parent.Parent.TrickPlan)
@@ -85,7 +83,7 @@ end
 -- A trick gives the same strength wherever it is done: as much as in its own track section.
 local function rewardStrength(player: Player, trick: Tricks.Trick)
 	local section = Sections.List[trick.Section]
-	local multiplier = LeotardService.getMultiplier(player) * PetService.getMultiplier(player)
+	local multiplier = getStrengthMultiplier(player)
 	DataService.addStrength(player, section.StrengthPerTrick * multiplier)
 end
 
@@ -113,14 +111,12 @@ local function getStandingY(ground: number, humanoid: Humanoid, root: BasePart):
 end
 
 -- Does tricks one after another without stopping, on a gym floor or on open ground. Calls onLanded
--- after each one with the landing spot. adjustLanding can move each landing spot, given the start and the landing. With falls, the
--- player falls over after the first trick.
+-- after each one with the landing spot. With falls, the player falls over after the first trick.
 local function performTricks(
 	player: Player,
 	place: Place,
 	tricks: { Tricks.Trick },
 	onLanded: (Vector3, Tricks.Trick) -> (),
-	adjustLanding: ((Vector3, Vector3) -> Vector3)?,
 	falls: boolean?
 )
 	local character = player.Character
@@ -166,9 +162,6 @@ local function performTricks(
 
 		local from = CFrame.new(position) * CFrame.Angles(0, yaw, 0)
 		local landing = plan.landing
-		if adjustLanding then
-			landing = adjustLanding(position, landing)
-		end
 		-- Always finish standing on the floor, even if the trick began mid-jump.
 		position = Vector3.new(landing.X, getStandingY(ground, humanoid, root), landing.Z)
 		local to = from.Rotation + position
@@ -304,12 +297,6 @@ local function onPerformTrick(player: Player, trickId: unknown)
 			local falls = Skills.getReps(player, trick.Id) + 1 < Skills.REPS_TO_LEARN
 			performTricks(player, place, { trick }, function(position)
 				rewardSectionTrick(player, trick, position)
-			end, function(start, landing)
-				-- The pad is covered by a solid block until the skill is learnt.
-				if Skills.isLearnt(player, trick.Id) then
-					return landing
-				end
-				return WinService.keepOffPad(sectionNumber, start, landing)
 			end, falls)
 		end
 	else

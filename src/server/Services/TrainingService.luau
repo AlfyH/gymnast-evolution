@@ -7,8 +7,7 @@ local Workspace = game:GetService("Workspace")
 
 local BarService = require(script.Parent.BarService)
 local DataService = require(script.Parent.DataService)
-local LeotardService = require(script.Parent.LeotardService)
-local PetService = require(script.Parent.PetService)
+local getStrengthMultiplier = require(script.Parent.Parent.getStrengthMultiplier)
 local Shared = ReplicatedStorage.Shared
 local TrainingConfig = require(Shared.Config.Training)
 
@@ -137,8 +136,7 @@ local function startTraining(player: Player, bar: BasePart)
 			end
 			count += 1
 			local amount = BarService.getStrengthForRep(player, count)
-				* LeotardService.getMultiplier(player)
-				* PetService.getMultiplier(player)
+				* getStrengthMultiplier(player)
 			DataService.addStrength(player, amount)
 		end
 	end)

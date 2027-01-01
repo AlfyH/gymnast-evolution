@@ -32,7 +32,7 @@ function Skills.isLearnt(player: Player, trickId: string): boolean
 end
 
 -- Whether to show the player hints on how to play. Lasts until they have learnt a couple of skills,
--- so that they have also been shown the win pads and the freestyle mat.
+-- so that they have also been shown the freestyle mat.
 function Skills.isBeginner(player: Player): boolean
 	local learnt = 0
 	for _, trick in Tricks do

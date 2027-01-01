@@ -7,7 +7,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local DataService = require(script.Parent.DataService)
-local WinService = require(script.Parent.WinService)
+local getBestPayout = require(script.Parent.Parent.getBestPayout)
+local Passes = require(ReplicatedStorage.Shared.Passes)
 local Landings = require(script.Parent.Parent.Landings)
 local Shared = ReplicatedStorage.Shared
 local Skills = require(Shared.Skills)
@@ -16,7 +17,7 @@ local Tricks = require(Shared.Config.Tricks)
 local TAG = "Coach"
 local FIRST_LENGTH = 2
 local ROUNDS = 7
-local PRIZE_PAYOUTS = 0.2 -- of the player's best win pad, times the round
+local PRIZE_PAYOUTS = 0.2 -- times the player's best section (see getBestPayout) and the round
 local SHOW_SECONDS = 2 -- the pictures stay up for this long...
 local SHOW_SECONDS_EACH = 1 -- ...and this much more for each one
 local TIME_LIMIT = 25
@@ -117,8 +118,9 @@ local function onLanded(player: Player, name: string, position: Vector3)
 		update(player, current)
 		return
 	end
-	local payout = WinService.getBestPayout(player) * PRIZE_PAYOUTS * current.round
-	local prize = math.max(math.round(payout), current.round)
+	local payout = getBestPayout(player) * PRIZE_PAYOUTS * current.round
+	local prize =
+		math.max(math.round(payout), current.round * Passes.getBoost(player, "DoubleWins"))
 	DataService.addWins(player, prize)
 	if current.round == ROUNDS then
 		Shared.Remotes.Celebrate:FireClient(player, position, prize)

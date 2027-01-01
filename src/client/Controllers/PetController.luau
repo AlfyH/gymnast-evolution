@@ -7,6 +7,8 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Pets = require(Shared:WaitForChild("Config"):WaitForChild("Pets"))
+local LionPet = require(Shared:WaitForChild("Config"):WaitForChild("LionPet"))
+local Passes = require(Shared:WaitForChild("Passes"))
 local choosePet = Shared:WaitForChild("Remotes"):WaitForChild("ChoosePet") :: RemoteEvent
 
 local PetModel = require(script.Parent.Parent:WaitForChild("PetModel"))
@@ -22,6 +24,7 @@ local HOP_HEIGHT = 0.6
 local EXCITED_HEIGHT = 1.4 -- while its owner does a trick
 local GROUND_ABOVE = 3 -- where to start looking for the ground, above the owner's middle
 local GROUND_BELOW = 30
+local LION_TIER = -1 -- stands for the lion, which isn't in Config.Pets
 
 type Follower = {
 	tier: number,
@@ -60,10 +63,11 @@ local function getYaw(direction: Vector3): number
 end
 
 local function update(player: Player, deltaTime: number, characters: { Instance })
-	local tier = (player:GetAttribute("PetInUse") :: number?) or 0
+	local isLion = Passes.isUsing(player, "LionPet")
+	local tier = if isLion then LION_TIER else (player:GetAttribute("PetInUse") :: number?) or 0
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
-	local pet = Pets[tier]
+	local pet = if isLion then LionPet else Pets[tier]
 	if not pet or not character or not root or not root:IsA("BasePart") then
 		remove(player)
 		return

@@ -99,6 +99,15 @@ function PetModel.getPieces(pet: Pets.Pet): { Piece }
 			ball(0.48, 0, HEAD.Y + math.cos(angle) * 0.68, HEAD.Z + math.sin(angle) * 0.68, color)
 		end
 	end
+	if pet.LionMane then
+		for step = 0, 11 do
+			local angle = math.rad(step * 30)
+			local color = Color3.fromHSV(step / 12, 0.5, 1)
+			local x, y = math.sin(angle) * 0.8, math.cos(angle) * 0.76
+			ball(0.58, x, HEAD.Y + y, HEAD.Z + 0.02, color)
+		end
+		ball(0.36, 0, 1.55, 1.3, Color3.fromHSV(0.9, 0.5, 1)) -- the tuft on its tail
+	end
 	if pet.Spikes then
 		local turned = CFrame.Angles(math.rad(45), 0, 0)
 		for step, place in

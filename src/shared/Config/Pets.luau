@@ -13,7 +13,8 @@ export type Pet = {
 	Beak: boolean?, -- instead of a muzzle and nose
 	Patches: Color3?, -- around the eyes
 	Horn: boolean?,
-	Mane: boolean?, -- rainbow colored
+	Mane: boolean?, -- rainbow colored, down the back of the head
+	LionMane: boolean?, -- rainbow colored, all around the face
 	Wings: Color3?,
 	Spikes: Color3?, -- along the back
 	Rainbow: boolean?, -- body color cycles through the rainbow

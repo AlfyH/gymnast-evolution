@@ -107,7 +107,7 @@
    }
   },
   {
-   "Name": "Section1WinPad",
+   "Name": "Section1HomePad",
    "ClassName": "Part",
    "Properties": {
     "Anchored": true,
@@ -117,13 +117,13 @@
      10
     ],
     "Color": [
-     1.0,
-     0.8,
-     0.149
+     0.3725,
+     0.6471,
+     0.9216
     ],
-    "Material": "Neon",
+    "Material": "SmoothPlastic",
     "Tags": [
-     "WinPad"
+     "HomePad"
     ],
     "Attributes": {
      "Section": {
@@ -156,7 +156,153 @@
       ]
      }
     }
-   }
+   },
+   "Children": [
+    {
+     "Name": "Roof",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       4.6,
+       0.04,
+       4.6
+      ],
+      "Color": [
+       0.9412,
+       0.3725,
+       0.5098
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         90.9,
+         1.07,
+         9.5
+        ],
+        "orientation": [
+         [
+          0.70710678,
+          0,
+          0.70710678
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          -0.70710678,
+          0,
+          0.70710678
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "House",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       3.8,
+       0.06,
+       4.6
+      ],
+      "Color": [
+       1.0,
+       0.9098,
+       0.8039
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         89,
+         1.1,
+         9.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Door",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       1.6,
+       0.06,
+       1.3
+      ],
+      "Color": [
+       0.5882,
+       0.3725,
+       0.2549
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         87.9,
+         1.13,
+         9.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
   },
   {
    "Name": "Section2Floor",
@@ -264,7 +410,7 @@
    }
   },
   {
-   "Name": "Section2WinPad",
+   "Name": "Section2HomePad",
    "ClassName": "Part",
    "Properties": {
     "Anchored": true,
@@ -274,13 +420,13 @@
      10
     ],
     "Color": [
-     1.0,
-     0.8,
-     0.149
+     0.3725,
+     0.6471,
+     0.9216
     ],
-    "Material": "Neon",
+    "Material": "SmoothPlastic",
     "Tags": [
-     "WinPad"
+     "HomePad"
     ],
     "Attributes": {
      "Section": {
@@ -313,7 +459,153 @@
       ]
      }
     }
-   }
+   },
+   "Children": [
+    {
+     "Name": "Roof",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       4.6,
+       0.04,
+       4.6
+      ],
+      "Color": [
+       0.9412,
+       0.3725,
+       0.5098
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         150.9,
+         1.07,
+         9.5
+        ],
+        "orientation": [
+         [
+          0.70710678,
+          0,
+          0.70710678
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          -0.70710678,
+          0,
+          0.70710678
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "House",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       3.8,
+       0.06,
+       4.6
+      ],
+      "Color": [
+       1.0,
+       0.9098,
+       0.8039
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         149,
+         1.1,
+         9.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Door",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       1.6,
+       0.06,
+       1.3
+      ],
+      "Color": [
+       0.5882,
+       0.3725,
+       0.2549
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         147.9,
+         1.13,
+         9.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
   },
   {
    "Name": "Section3Floor",
@@ -421,7 +713,7 @@
    }
   },
   {
-   "Name": "Section3WinPad",
+   "Name": "Section3HomePad",
    "ClassName": "Part",
    "Properties": {
     "Anchored": true,
@@ -431,13 +723,13 @@
      10
     ],
     "Color": [
-     1.0,
-     0.8,
-     0.149
+     0.3725,
+     0.6471,
+     0.9216
     ],
-    "Material": "Neon",
+    "Material": "SmoothPlastic",
     "Tags": [
-     "WinPad"
+     "HomePad"
     ],
     "Attributes": {
      "Section": {
@@ -470,7 +762,153 @@
       ]
      }
     }
-   }
+   },
+   "Children": [
+    {
+     "Name": "Roof",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       4.6,
+       0.04,
+       4.6
+      ],
+      "Color": [
+       0.9412,
+       0.3725,
+       0.5098
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         210.9,
+         1.07,
+         9.5
+        ],
+        "orientation": [
+         [
+          0.70710678,
+          0,
+          0.70710678
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          -0.70710678,
+          0,
+          0.70710678
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "House",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       3.8,
+       0.06,
+       4.6
+      ],
+      "Color": [
+       1.0,
+       0.9098,
+       0.8039
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         209,
+         1.1,
+         9.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Door",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       1.6,
+       0.06,
+       1.3
+      ],
+      "Color": [
+       0.5882,
+       0.3725,
+       0.2549
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         207.9,
+         1.13,
+         9.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
   },
   {
    "Name": "Section4Floor",
@@ -578,7 +1016,7 @@
    }
   },
   {
-   "Name": "Section4WinPad",
+   "Name": "Section4HomePad",
    "ClassName": "Part",
    "Properties": {
     "Anchored": true,
@@ -588,13 +1026,13 @@
      10
     ],
     "Color": [
-     1.0,
-     0.8,
-     0.149
+     0.3725,
+     0.6471,
+     0.9216
     ],
-    "Material": "Neon",
+    "Material": "SmoothPlastic",
     "Tags": [
-     "WinPad"
+     "HomePad"
     ],
     "Attributes": {
      "Section": {
@@ -627,7 +1065,153 @@
       ]
      }
     }
-   }
+   },
+   "Children": [
+    {
+     "Name": "Roof",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       4.6,
+       0.04,
+       4.6
+      ],
+      "Color": [
+       0.9412,
+       0.3725,
+       0.5098
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         270.9,
+         1.07,
+         9.5
+        ],
+        "orientation": [
+         [
+          0.70710678,
+          0,
+          0.70710678
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          -0.70710678,
+          0,
+          0.70710678
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "House",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       3.8,
+       0.06,
+       4.6
+      ],
+      "Color": [
+       1.0,
+       0.9098,
+       0.8039
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         269,
+         1.1,
+         9.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Door",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       1.6,
+       0.06,
+       1.3
+      ],
+      "Color": [
+       0.5882,
+       0.3725,
+       0.2549
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         267.9,
+         1.13,
+         9.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
   },
   {
    "Name": "Section5Floor",
@@ -735,7 +1319,7 @@
    }
   },
   {
-   "Name": "Section5WinPad",
+   "Name": "Section5HomePad",
    "ClassName": "Part",
    "Properties": {
     "Anchored": true,
@@ -745,13 +1329,13 @@
      10
     ],
     "Color": [
-     1.0,
-     0.8,
-     0.149
+     0.3725,
+     0.6471,
+     0.9216
     ],
-    "Material": "Neon",
+    "Material": "SmoothPlastic",
     "Tags": [
-     "WinPad"
+     "HomePad"
     ],
     "Attributes": {
      "Section": {
@@ -784,7 +1368,153 @@
       ]
      }
     }
-   }
+   },
+   "Children": [
+    {
+     "Name": "Roof",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       4.6,
+       0.04,
+       4.6
+      ],
+      "Color": [
+       0.9412,
+       0.3725,
+       0.5098
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         330.9,
+         1.07,
+         9.5
+        ],
+        "orientation": [
+         [
+          0.70710678,
+          0,
+          0.70710678
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          -0.70710678,
+          0,
+          0.70710678
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "House",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       3.8,
+       0.06,
+       4.6
+      ],
+      "Color": [
+       1.0,
+       0.9098,
+       0.8039
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         329,
+         1.1,
+         9.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Door",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       1.6,
+       0.06,
+       1.3
+      ],
+      "Color": [
+       0.5882,
+       0.3725,
+       0.2549
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         327.9,
+         1.13,
+         9.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
   },
   {
    "Name": "Section6Floor",
@@ -892,7 +1622,7 @@
    }
   },
   {
-   "Name": "Section6WinPad",
+   "Name": "Section6HomePad",
    "ClassName": "Part",
    "Properties": {
     "Anchored": true,
@@ -902,13 +1632,13 @@
      10
     ],
     "Color": [
-     1.0,
-     0.8,
-     0.149
+     0.3725,
+     0.6471,
+     0.9216
     ],
-    "Material": "Neon",
+    "Material": "SmoothPlastic",
     "Tags": [
-     "WinPad"
+     "HomePad"
     ],
     "Attributes": {
      "Section": {
@@ -941,7 +1671,153 @@
       ]
      }
     }
-   }
+   },
+   "Children": [
+    {
+     "Name": "Roof",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       4.6,
+       0.04,
+       4.6
+      ],
+      "Color": [
+       0.9412,
+       0.3725,
+       0.5098
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         390.9,
+         1.07,
+         9.5
+        ],
+        "orientation": [
+         [
+          0.70710678,
+          0,
+          0.70710678
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          -0.70710678,
+          0,
+          0.70710678
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "House",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       3.8,
+       0.06,
+       4.6
+      ],
+      "Color": [
+       1.0,
+       0.9098,
+       0.8039
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         389,
+         1.1,
+         9.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Door",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       1.6,
+       0.06,
+       1.3
+      ],
+      "Color": [
+       0.5882,
+       0.3725,
+       0.2549
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         387.9,
+         1.13,
+         9.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
   },
   {
    "Name": "Section7Floor",
@@ -1049,7 +1925,7 @@
    }
   },
   {
-   "Name": "Section7WinPad",
+   "Name": "Section7HomePad",
    "ClassName": "Part",
    "Properties": {
     "Anchored": true,
@@ -1059,13 +1935,13 @@
      10
     ],
     "Color": [
-     1.0,
-     0.8,
-     0.149
+     0.3725,
+     0.6471,
+     0.9216
     ],
-    "Material": "Neon",
+    "Material": "SmoothPlastic",
     "Tags": [
-     "WinPad"
+     "HomePad"
     ],
     "Attributes": {
      "Section": {
@@ -1098,7 +1974,153 @@
       ]
      }
     }
-   }
+   },
+   "Children": [
+    {
+     "Name": "Roof",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       4.6,
+       0.04,
+       4.6
+      ],
+      "Color": [
+       0.9412,
+       0.3725,
+       0.5098
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         450.9,
+         1.07,
+         9.5
+        ],
+        "orientation": [
+         [
+          0.70710678,
+          0,
+          0.70710678
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          -0.70710678,
+          0,
+          0.70710678
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "House",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       3.8,
+       0.06,
+       4.6
+      ],
+      "Color": [
+       1.0,
+       0.9098,
+       0.8039
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         449,
+         1.1,
+         9.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Door",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       1.6,
+       0.06,
+       1.3
+      ],
+      "Color": [
+       0.5882,
+       0.3725,
+       0.2549
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         447.9,
+         1.13,
+         9.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
   },
   {
    "Name": "Section8Floor",
@@ -1206,7 +2228,7 @@
    }
   },
   {
-   "Name": "Section8WinPad",
+   "Name": "Section8HomePad",
    "ClassName": "Part",
    "Properties": {
     "Anchored": true,
@@ -1216,13 +2238,13 @@
      10
     ],
     "Color": [
-     1.0,
-     0.8,
-     0.149
+     0.3725,
+     0.6471,
+     0.9216
     ],
-    "Material": "Neon",
+    "Material": "SmoothPlastic",
     "Tags": [
-     "WinPad"
+     "HomePad"
     ],
     "Attributes": {
      "Section": {
@@ -1255,7 +2277,153 @@
       ]
      }
     }
-   }
+   },
+   "Children": [
+    {
+     "Name": "Roof",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       4.6,
+       0.04,
+       4.6
+      ],
+      "Color": [
+       0.9412,
+       0.3725,
+       0.5098
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         510.9,
+         1.07,
+         9.5
+        ],
+        "orientation": [
+         [
+          0.70710678,
+          0,
+          0.70710678
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          -0.70710678,
+          0,
+          0.70710678
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "House",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       3.8,
+       0.06,
+       4.6
+      ],
+      "Color": [
+       1.0,
+       0.9098,
+       0.8039
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         509,
+         1.1,
+         9.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Door",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       1.6,
+       0.06,
+       1.3
+      ],
+      "Color": [
+       0.5882,
+       0.3725,
+       0.2549
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         507.9,
+         1.13,
+         9.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
   },
   {
    "Name": "Section9Floor",
@@ -1363,7 +2531,7 @@
    }
   },
   {
-   "Name": "Section9WinPad",
+   "Name": "Section9HomePad",
    "ClassName": "Part",
    "Properties": {
     "Anchored": true,
@@ -1373,13 +2541,13 @@
      10
     ],
     "Color": [
-     1.0,
-     0.8,
-     0.149
+     0.3725,
+     0.6471,
+     0.9216
     ],
-    "Material": "Neon",
+    "Material": "SmoothPlastic",
     "Tags": [
-     "WinPad"
+     "HomePad"
     ],
     "Attributes": {
      "Section": {
@@ -1412,7 +2580,153 @@
       ]
      }
     }
-   }
+   },
+   "Children": [
+    {
+     "Name": "Roof",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       4.6,
+       0.04,
+       4.6
+      ],
+      "Color": [
+       0.9412,
+       0.3725,
+       0.5098
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         570.9,
+         1.07,
+         9.5
+        ],
+        "orientation": [
+         [
+          0.70710678,
+          0,
+          0.70710678
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          -0.70710678,
+          0,
+          0.70710678
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "House",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       3.8,
+       0.06,
+       4.6
+      ],
+      "Color": [
+       1.0,
+       0.9098,
+       0.8039
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         569,
+         1.1,
+         9.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Door",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       1.6,
+       0.06,
+       1.3
+      ],
+      "Color": [
+       0.5882,
+       0.3725,
+       0.2549
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         567.9,
+         1.13,
+         9.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
   },
   {
    "Name": "Section10Floor",
@@ -1520,7 +2834,7 @@
    }
   },
   {
-   "Name": "Section10WinPad",
+   "Name": "Section10HomePad",
    "ClassName": "Part",
    "Properties": {
     "Anchored": true,
@@ -1530,13 +2844,13 @@
      10
     ],
     "Color": [
-     1.0,
-     0.8,
-     0.149
+     0.3725,
+     0.6471,
+     0.9216
     ],
-    "Material": "Neon",
+    "Material": "SmoothPlastic",
     "Tags": [
-     "WinPad"
+     "HomePad"
     ],
     "Attributes": {
      "Section": {
@@ -1569,7 +2883,153 @@
       ]
      }
     }
-   }
+   },
+   "Children": [
+    {
+     "Name": "Roof",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       4.6,
+       0.04,
+       4.6
+      ],
+      "Color": [
+       0.9412,
+       0.3725,
+       0.5098
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         630.9,
+         1.07,
+         9.5
+        ],
+        "orientation": [
+         [
+          0.70710678,
+          0,
+          0.70710678
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          -0.70710678,
+          0,
+          0.70710678
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "House",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       3.8,
+       0.06,
+       4.6
+      ],
+      "Color": [
+       1.0,
+       0.9098,
+       0.8039
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         629,
+         1.1,
+         9.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Door",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       1.6,
+       0.06,
+       1.3
+      ],
+      "Color": [
+       0.5882,
+       0.3725,
+       0.2549
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         627.9,
+         1.13,
+         9.5
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
   },
   {
    "Name": "LeftWall",

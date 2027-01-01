@@ -10,11 +10,12 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local DataService = require(script.Parent.DataService)
-local WinService = require(script.Parent.WinService)
+local getBestPayout = require(script.Parent.Parent.getBestPayout)
+local Passes = require(ReplicatedStorage.Shared.Passes)
 local Remotes = ReplicatedStorage.Shared.Remotes
 
 local CHECK_SECONDS = 0.1
-local PRIZE_PAYOUTS = 8 -- as many wins as this many trips to the player's best win pad
+local PRIZE_PAYOUTS = 8 -- times the player's best section (see getBestPayout)
 local MIN_PRIZE = 20
 local WAIT_SECONDS = 180
 local REACH = 6 -- how far above a platform still counts as being on it
@@ -62,7 +63,8 @@ local function finish(player: Player, position: Vector3)
 		return
 	end
 	player:SetAttribute("ObbyReadyAt", now + WAIT_SECONDS)
-	local prize = math.max(WinService.getBestPayout(player) * PRIZE_PAYOUTS, MIN_PRIZE)
+	local least = MIN_PRIZE * Passes.getBoost(player, "DoubleWins")
+	local prize = math.max(getBestPayout(player) * PRIZE_PAYOUTS, least)
 	DataService.addWins(player, prize)
 	Remotes.Celebrate:FireClient(player, position, prize)
 end

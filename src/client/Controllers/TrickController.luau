@@ -9,8 +9,6 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Skills = require(Shared:WaitForChild("Skills"))
 local TrickFloor = require(Shared:WaitForChild("TrickFloor"))
 local Tricks = require(Shared:WaitForChild("Config"):WaitForChild("Tricks"))
-local formatNumber = require(Shared:WaitForChild("formatNumber"))
-local getPayout = require(Shared:WaitForChild("getPayout"))
 local performTrick = Shared:WaitForChild("Remotes"):WaitForChild("PerformTrick") :: RemoteEvent
 
 local BodyPose = require(script.Parent.Parent:WaitForChild("BodyPose"))
@@ -289,15 +287,11 @@ function TrickController.start()
 				local reps = Skills.getReps(player, trick.Id)
 				title.Text = `{action}{trick.Icon}  {stars(reps, Skills.REPS_TO_LEARN)}`
 				title.Visible = true
-			elseif isBeginner then
-				local payout = formatNumber(getPayout(player, trick.Section))
-				title.Text = `{action}{trick.Icon}   🏆 +{payout}  ⬇️`
-				title.Visible = true
 			end
 		end
 	end
 	player.AttributeChanged:Connect(function(name)
-		if name == "Aura" or name:sub(1, 6) == "Skill_" then
+		if name:sub(1, 6) == "Skill_" then
 			refresh()
 		end
 	end)

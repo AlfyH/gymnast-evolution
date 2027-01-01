@@ -10,7 +10,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local DataService = require(script.Parent.DataService)
-local WinService = require(script.Parent.WinService)
+local getBestPayout = require(script.Parent.Parent.getBestPayout)
+local Passes = require(ReplicatedStorage.Shared.Passes)
 local Landings = require(script.Parent.Parent.Landings)
 local Shared = ReplicatedStorage.Shared
 local TrickFloor = require(Shared.TrickFloor)
@@ -22,7 +23,7 @@ local FINISH_SECONDS = 3 -- for the last tricks to land before the podium
 local POINTS = { 10, 5, 3, 2 } -- for the first time doing something, the second, and so on
 local LEAST_POINTS = 1
 local CHEER_POINTS = 1 -- for everyone taking part, each time someone on a bench cheers
-local PRIZE_PAYOUTS = { 5, 3, 2 } -- of the player's best win pad, by place
+local PRIZE_PAYOUTS = { 5, 3, 2 } -- times the player's best section (see getBestPayout), by place
 local JOINING_PAYOUTS = 1
 
 type Score = { points: number, times: { [string]: number }, reachedAt: number }
@@ -31,6 +32,7 @@ local ShowService = {}
 local scores: { [Player]: Score } = {}
 local isOn = false
 local startEarly = false
+local extraShows = 0 -- bought, and still to come
 
 local function addPoints(player: Player, score: Score, points: number)
 	score.points += points
@@ -65,6 +67,11 @@ end
 -- For testing: starts the next show straight away.
 function ShowService.startEarly()
 	startEarly = true
+end
+
+-- Adds a show straight away, or after the one that is on.
+function ShowService.addShow()
+	extraShows += 1
 end
 
 -- Best first. Whoever got there first wins a tie.
@@ -109,7 +116,8 @@ end
 local function giveResults()
 	for place, player in getRanking() do
 		local payouts = PRIZE_PAYOUTS[place] or JOINING_PAYOUTS
-		local prize = math.max(math.round(WinService.getBestPayout(player) * payouts), payouts)
+		local least = payouts * Passes.getBoost(player, "DoubleWins")
+		local prize = math.max(math.round(getBestPayout(player) * payouts), least)
 		DataService.addWins(player, prize)
 		if place <= #PRIZE_PAYOUTS then
 			standOnPodium(player, place)
@@ -123,6 +131,7 @@ end
 
 local function runShow()
 	startEarly = false
+	extraShows = math.max(extraShows - 1, 0)
 	Workspace:SetAttribute("ShowNextAt", nil)
 	Workspace:SetAttribute("ShowStartsAt", Workspace:GetServerTimeNow() + WARNING_SECONDS)
 	task.wait(WARNING_SECONDS)
@@ -153,11 +162,14 @@ function ShowService.start()
 			"ShowNextAt",
 			Workspace:GetServerTimeNow() + SECONDS_BETWEEN + WARNING_SECONDS
 		)
-		while os.clock() < nextAt and not startEarly do
+		while os.clock() < nextAt and not startEarly and extraShows == 0 do
 			task.wait(0.5)
 		end
 		if #Players:GetPlayers() > 0 then
 			runShow()
+		else
+			startEarly = false
+			extraShows = 0
 		end
 	end
 end

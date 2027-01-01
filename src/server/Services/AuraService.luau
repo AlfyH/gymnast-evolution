@@ -1,5 +1,5 @@
 -- Lobby: sells auras for wins at Beth's store, and puts the one each player picked around them.
--- Their best one multiplies their wins whichever they show (see getPayout).
+-- Their best one multiplies their wins whichever they show (see getBestPayout).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 

@@ -7,11 +7,12 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local DataService = require(script.Parent.DataService)
-local WinService = require(script.Parent.WinService)
+local getBestPayout = require(script.Parent.Parent.getBestPayout)
+local Passes = require(ReplicatedStorage.Shared.Passes)
 local Remotes = ReplicatedStorage.Shared.Remotes
 
 local TAG = "Star"
-local PRIZE_PAYOUTS = 5 -- as many wins as this many trips to the player's best win pad
+local PRIZE_PAYOUTS = 5 -- times the player's best section (see getBestPayout)
 local MIN_PRIZE = 10
 local RETURN_SECONDS = 180
 -- Sideways only and generous, as the server doesn't see how high the body goes during a trick.
@@ -49,7 +50,8 @@ local function onCollectStar(player: Player, index: unknown)
 
 	found = found:sub(1, place - 1) .. "1" .. found:sub(place + 1)
 	if not found:find("0") then
-		local prize = math.max(WinService.getBestPayout(player) * PRIZE_PAYOUTS, MIN_PRIZE)
+		local least = MIN_PRIZE * Passes.getBoost(player, "DoubleWins")
+		local prize = math.max(getBestPayout(player) * PRIZE_PAYOUTS, least)
 		DataService.addWins(player, prize)
 		Remotes.Celebrate:FireClient(player, star.Position, prize)
 		player:SetAttribute("StarsReadyAt", Workspace:GetServerTimeNow() + RETURN_SECONDS)

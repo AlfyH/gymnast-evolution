@@ -1,5 +1,5 @@
 -- Auras sold by Beth in the lobby, in the order they must be bought: cost in wins, how much they
--- multiply wins from the track's win pads, and looks (see AuraStyle).
+-- multiply wins from the lobby's games, and looks (see AuraStyle).
 export type Aura = {
 	Name: string,
 	Icon: string, -- picture in the store

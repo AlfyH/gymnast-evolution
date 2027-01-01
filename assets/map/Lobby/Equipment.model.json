@@ -58,63 +58,7 @@
         "String": "Beam"
        }
       }
-     },
-     "Children": [
-      {
-       "Name": "Sign",
-       "ClassName": "BillboardGui",
-       "Properties": {
-        "Size": {
-         "UDim2": [
-          [
-           7,
-           0
-          ],
-          [
-           2.2,
-           0
-          ]
-         ]
-        },
-        "StudsOffsetWorldSpace": [
-         0,
-         5,
-         0
-        ],
-        "MaxDistance": 70
-       },
-       "Children": [
-        {
-         "Name": "Text",
-         "ClassName": "TextLabel",
-         "Properties": {
-          "Size": {
-           "UDim2": [
-            [
-             1,
-             0
-            ],
-            [
-             1,
-             0
-            ]
-           ]
-          },
-          "BackgroundTransparency": 1,
-          "Text": "🤸 ➡️",
-          "TextColor3": [
-           1,
-           1,
-           1
-          ],
-          "TextStrokeTransparency": 0,
-          "Font": "FredokaOne",
-          "TextScaled": true
-         }
-        }
-       ]
-      }
-     ]
+     }
     },
     {
      "Name": "BeamEdge",
@@ -673,63 +617,7 @@
         "String": "Beam"
        }
       }
-     },
-     "Children": [
-      {
-       "Name": "Sign",
-       "ClassName": "BillboardGui",
-       "Properties": {
-        "Size": {
-         "UDim2": [
-          [
-           7,
-           0
-          ],
-          [
-           2.2,
-           0
-          ]
-         ]
-        },
-        "StudsOffsetWorldSpace": [
-         0,
-         5,
-         0
-        ],
-        "MaxDistance": 70
-       },
-       "Children": [
-        {
-         "Name": "Text",
-         "ClassName": "TextLabel",
-         "Properties": {
-          "Size": {
-           "UDim2": [
-            [
-             1,
-             0
-            ],
-            [
-             1,
-             0
-            ]
-           ]
-          },
-          "BackgroundTransparency": 1,
-          "Text": "🤸 ➡️",
-          "TextColor3": [
-           1,
-           1,
-           1
-          ],
-          "TextStrokeTransparency": 0,
-          "Font": "FredokaOne",
-          "TextScaled": true
-         }
-        }
-       ]
-      }
-     ]
+     }
     },
     {
      "Name": "BeamEdge",
@@ -1394,63 +1282,7 @@
         "Float64": 70
        }
       }
-     },
-     "Children": [
-      {
-       "Name": "Sign",
-       "ClassName": "BillboardGui",
-       "Properties": {
-        "Size": {
-         "UDim2": [
-          [
-           7,
-           0
-          ],
-          [
-           2.2,
-           0
-          ]
-         ]
-        },
-        "StudsOffsetWorldSpace": [
-         0,
-         7,
-         0
-        ],
-        "MaxDistance": 70
-       },
-       "Children": [
-        {
-         "Name": "Text",
-         "ClassName": "TextLabel",
-         "Properties": {
-          "Size": {
-           "UDim2": [
-            [
-             1,
-             0
-            ],
-            [
-             1,
-             0
-            ]
-           ]
-          },
-          "BackgroundTransparency": 1,
-          "Text": "⬆️ 🤸 ⬆️",
-          "TextColor3": [
-           1,
-           1,
-           1
-          ],
-          "TextStrokeTransparency": 0,
-          "Font": "FredokaOne",
-          "TextScaled": true
-         }
-        }
-       ]
-      }
-     ]
+     }
     },
     {
      "Name": "BedRing",
@@ -2156,63 +1988,7 @@
         "Float64": 10
        }
       }
-     },
-     "Children": [
-      {
-       "Name": "Sign",
-       "ClassName": "BillboardGui",
-       "Properties": {
-        "Size": {
-         "UDim2": [
-          [
-           7,
-           0
-          ],
-          [
-           2.2,
-           0
-          ]
-         ]
-        },
-        "StudsOffsetWorldSpace": [
-         0,
-         6,
-         0
-        ],
-        "MaxDistance": 70
-       },
-       "Children": [
-        {
-         "Name": "Text",
-         "ClassName": "TextLabel",
-         "Properties": {
-          "Size": {
-           "UDim2": [
-            [
-             1,
-             0
-            ],
-            [
-             1,
-             0
-            ]
-           ]
-          },
-          "BackgroundTransparency": 1,
-          "Text": "🤸 ➡️ 🔵🟡🔴",
-          "TextColor3": [
-           1,
-           1,
-           1
-          ],
-          "TextStrokeTransparency": 0,
-          "Font": "FredokaOne",
-          "TextScaled": true
-         }
-        }
-       ]
-      }
-     ]
+     }
     },
     {
      "Name": "BoardBase",
@@ -3227,63 +3003,7 @@
         "String": "BallPit"
        }
       }
-     },
-     "Children": [
-      {
-       "Name": "Sign",
-       "ClassName": "BillboardGui",
-       "Properties": {
-        "Size": {
-         "UDim2": [
-          [
-           7,
-           0
-          ],
-          [
-           2.2,
-           0
-          ]
-         ]
-        },
-        "StudsOffsetWorldSpace": [
-         0,
-         6,
-         0
-        ],
-        "MaxDistance": 70
-       },
-       "Children": [
-        {
-         "Name": "Text",
-         "ClassName": "TextLabel",
-         "Properties": {
-          "Size": {
-           "UDim2": [
-            [
-             1,
-             0
-            ],
-            [
-             1,
-             0
-            ]
-           ]
-          },
-          "BackgroundTransparency": 1,
-          "Text": "🔵 🟡 🔴 🟢",
-          "TextColor3": [
-           1,
-           1,
-           1
-          ],
-          "TextStrokeTransparency": 0,
-          "Font": "FredokaOne",
-          "TextScaled": true
-         }
-        }
-       ]
-      }
-     ]
+     }
     },
     {
      "Name": "Wall",

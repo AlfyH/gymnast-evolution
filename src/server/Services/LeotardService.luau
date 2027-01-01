@@ -1,4 +1,4 @@
--- Lobby: sells leotards for wins, and dresses players in their best one.
+-- Lobby: sells leotards for wins, and dresses players in their best one, or the VIP one.
 -- Shop stands are parts tagged "LeotardStand" with a "Tier" attribute (position in Config.Leotards).
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
@@ -7,6 +7,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local DataService = require(script.Parent.DataService)
 local LeotardStyle = require(script.Parent.Parent.LeotardStyle)
 local Leotards = require(ReplicatedStorage.Shared.Config.Leotards)
+local Passes = require(ReplicatedStorage.Shared.Passes)
+local VipLeotard = require(ReplicatedStorage.Shared.Config.VipLeotard)
 
 local STAND_TAG = "LeotardStand"
 
@@ -63,7 +65,9 @@ end
 
 local function dress(player: Player)
 	local character = player.Character
-	local leotard = Leotards[DataService.getTier(player, "Leotard")]
+	local leotard = if Passes.isUsing(player, "VIP")
+		then VipLeotard
+		else Leotards[DataService.getTier(player, "Leotard")]
 	if not character or not leotard then
 		return -- no leotard yet, so keep the player's own outfit
 	end
@@ -91,6 +95,16 @@ local function watchPlayer(player: Player)
 	-- Fires when progress loads and when a leotard is bought.
 	player:GetAttributeChangedSignal("Leotard"):Connect(function()
 		dress(player)
+	end)
+	local wasVip = Passes.isUsing(player, "VIP")
+	Passes.onChange(player, "VIP", function()
+		local isVip = Passes.isUsing(player, "VIP")
+		if wasVip and not isVip and DataService.getTier(player, "Leotard") == 0 then
+			player:LoadCharacterAsync() -- puts their own outfit back on
+		elseif wasVip ~= isVip then
+			dress(player)
+		end
+		wasVip = isVip
 	end)
 	dress(player)
 end
