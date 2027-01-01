@@ -1,2 +1,127 @@
--- Floor tricks: strength required and reward for each.
-return {}
+-- Floor tricks, in the order shown on screen. Each can only be done in its track section.
+export type Trick = {
+	Id: string,
+	Name: string,
+	Section: number, -- position in Sections.List
+	RepsToMaster: number, -- times to do it to fill its bar in the skills index
+	Coins: number, -- earned each time
+	Seconds: number,
+	Height: number, -- studs the body rises at the top of the trick
+	Travel: Vector3, -- studs moved: +X is right, -Z is forwards
+	Turn: Vector3, -- whole turns: -X flips forwards, +X backwards, -Z cartwheels right, Y twists
+}
+
+local Tricks: { Trick } = {
+	{
+		Id = "Cartwheel",
+		Name = "Cartwheel",
+		Section = 1,
+		RepsToMaster = 5,
+		Coins = 1,
+		Seconds = 1,
+		Height = 0.5,
+		Travel = Vector3.new(8, 0, 0),
+		Turn = Vector3.new(0, 0, -1),
+	},
+	{
+		Id = "FrontWalkover",
+		Name = "Front Walkover",
+		Section = 1,
+		RepsToMaster = 5,
+		Coins = 2,
+		Seconds = 1.4,
+		Height = 0.3,
+		Travel = Vector3.new(0, 0, -8),
+		Turn = Vector3.new(-1, 0, 0),
+	},
+	{
+		Id = "FrontHandspring",
+		Name = "Front Handspring",
+		Section = 2,
+		RepsToMaster = 10,
+		Coins = 5,
+		Seconds = 1,
+		Height = 1.5,
+		Travel = Vector3.new(0, 0, -10),
+		Turn = Vector3.new(-1, 0, 0),
+	},
+	{
+		Id = "BackHandspring",
+		Name = "Back Handspring",
+		Section = 2,
+		RepsToMaster = 10,
+		Coins = 7,
+		Seconds = 1,
+		Height = 1.5,
+		Travel = Vector3.new(0, 0, 10),
+		Turn = Vector3.new(1, 0, 0),
+	},
+	{
+		Id = "FrontFlip",
+		Name = "Front Flip",
+		Section = 3,
+		RepsToMaster = 15,
+		Coins = 14,
+		Seconds = 1,
+		Height = 5,
+		Travel = Vector3.new(0, 0, -6),
+		Turn = Vector3.new(-1, 0, 0),
+	},
+	{
+		Id = "Backflip",
+		Name = "Backflip",
+		Section = 3,
+		RepsToMaster = 15,
+		Coins = 18,
+		Seconds = 1,
+		Height = 5,
+		Travel = Vector3.new(0, 0, 4),
+		Turn = Vector3.new(1, 0, 0),
+	},
+	{
+		Id = "SideFlip",
+		Name = "Side Flip",
+		Section = 4,
+		RepsToMaster = 20,
+		Coins = 35,
+		Seconds = 1,
+		Height = 6,
+		Travel = Vector3.new(8, 0, 0),
+		Turn = Vector3.new(0, 0, -1),
+	},
+	{
+		Id = "FullTwist",
+		Name = "Full Twist",
+		Section = 4,
+		RepsToMaster = 20,
+		Coins = 45,
+		Seconds = 1.2,
+		Height = 7,
+		Travel = Vector3.new(0, 0, 6),
+		Turn = Vector3.new(1, 1, 0),
+	},
+	{
+		Id = "DoubleBackflip",
+		Name = "Double Backflip",
+		Section = 5,
+		RepsToMaster = 30,
+		Coins = 90,
+		Seconds = 1.5,
+		Height = 9,
+		Travel = Vector3.new(0, 0, 6),
+		Turn = Vector3.new(2, 0, 0),
+	},
+	{
+		Id = "DoubleDouble",
+		Name = "Double Double",
+		Section = 5,
+		RepsToMaster = 30,
+		Coins = 120,
+		Seconds = 1.7,
+		Height = 11,
+		Travel = Vector3.new(0, 0, 8),
+		Turn = Vector3.new(2, 2, 0),
+	},
+}
+
+return Tricks

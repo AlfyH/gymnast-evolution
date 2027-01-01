@@ -1,0 +1,392 @@
+{
+  "ClassName": "Model",
+  "Children": [
+    {
+      "Name": "Section1Floor",
+      "ClassName": "Part",
+      "Properties": {
+        "Anchored": true,
+        "Size": [
+          60,
+          1,
+          30
+        ],
+        "Position": [
+          66.0,
+          0.25,
+          0
+        ],
+        "Color": [
+          0.3,
+          0.75,
+          0.4
+        ],
+        "Material": "Fabric",
+        "Tags": [
+          "TrickFloor"
+        ],
+        "Attributes": {
+          "Section": {
+            "Float64": 1
+          }
+        }
+      }
+    },
+    {
+      "Name": "Section1Gate",
+      "ClassName": "Part",
+      "Properties": {
+        "Anchored": true,
+        "Size": [
+          1,
+          16,
+          30
+        ],
+        "Position": [
+          36.5,
+          8,
+          0
+        ],
+        "Color": [
+          0.3,
+          0.75,
+          0.4
+        ],
+        "Material": "SmoothPlastic",
+        "Transparency": 0.3,
+        "Tags": [
+          "TrackGate"
+        ],
+        "Attributes": {
+          "Section": {
+            "Float64": 1
+          }
+        }
+      }
+    },
+    {
+      "Name": "Section2Floor",
+      "ClassName": "Part",
+      "Properties": {
+        "Anchored": true,
+        "Size": [
+          60,
+          1,
+          30
+        ],
+        "Position": [
+          126.0,
+          0.25,
+          0
+        ],
+        "Color": [
+          0.2,
+          0.7,
+          0.8
+        ],
+        "Material": "Fabric",
+        "Tags": [
+          "TrickFloor"
+        ],
+        "Attributes": {
+          "Section": {
+            "Float64": 2
+          }
+        }
+      }
+    },
+    {
+      "Name": "Section2Gate",
+      "ClassName": "Part",
+      "Properties": {
+        "Anchored": true,
+        "Size": [
+          1,
+          16,
+          30
+        ],
+        "Position": [
+          96.5,
+          8,
+          0
+        ],
+        "Color": [
+          0.2,
+          0.7,
+          0.8
+        ],
+        "Material": "SmoothPlastic",
+        "Transparency": 0.3,
+        "Tags": [
+          "TrackGate"
+        ],
+        "Attributes": {
+          "Section": {
+            "Float64": 2
+          }
+        }
+      }
+    },
+    {
+      "Name": "Section3Floor",
+      "ClassName": "Part",
+      "Properties": {
+        "Anchored": true,
+        "Size": [
+          60,
+          1,
+          30
+        ],
+        "Position": [
+          186.0,
+          0.25,
+          0
+        ],
+        "Color": [
+          0.95,
+          0.65,
+          0.2
+        ],
+        "Material": "Fabric",
+        "Tags": [
+          "TrickFloor"
+        ],
+        "Attributes": {
+          "Section": {
+            "Float64": 3
+          }
+        }
+      }
+    },
+    {
+      "Name": "Section3Gate",
+      "ClassName": "Part",
+      "Properties": {
+        "Anchored": true,
+        "Size": [
+          1,
+          16,
+          30
+        ],
+        "Position": [
+          156.5,
+          8,
+          0
+        ],
+        "Color": [
+          0.95,
+          0.65,
+          0.2
+        ],
+        "Material": "SmoothPlastic",
+        "Transparency": 0.3,
+        "Tags": [
+          "TrackGate"
+        ],
+        "Attributes": {
+          "Section": {
+            "Float64": 3
+          }
+        }
+      }
+    },
+    {
+      "Name": "Section4Floor",
+      "ClassName": "Part",
+      "Properties": {
+        "Anchored": true,
+        "Size": [
+          60,
+          1,
+          30
+        ],
+        "Position": [
+          246.0,
+          0.25,
+          0
+        ],
+        "Color": [
+          0.85,
+          0.3,
+          0.35
+        ],
+        "Material": "Fabric",
+        "Tags": [
+          "TrickFloor"
+        ],
+        "Attributes": {
+          "Section": {
+            "Float64": 4
+          }
+        }
+      }
+    },
+    {
+      "Name": "Section4Gate",
+      "ClassName": "Part",
+      "Properties": {
+        "Anchored": true,
+        "Size": [
+          1,
+          16,
+          30
+        ],
+        "Position": [
+          216.5,
+          8,
+          0
+        ],
+        "Color": [
+          0.85,
+          0.3,
+          0.35
+        ],
+        "Material": "SmoothPlastic",
+        "Transparency": 0.3,
+        "Tags": [
+          "TrackGate"
+        ],
+        "Attributes": {
+          "Section": {
+            "Float64": 4
+          }
+        }
+      }
+    },
+    {
+      "Name": "Section5Floor",
+      "ClassName": "Part",
+      "Properties": {
+        "Anchored": true,
+        "Size": [
+          60,
+          1,
+          30
+        ],
+        "Position": [
+          306.0,
+          0.25,
+          0
+        ],
+        "Color": [
+          0.6,
+          0.3,
+          0.85
+        ],
+        "Material": "Fabric",
+        "Tags": [
+          "TrickFloor"
+        ],
+        "Attributes": {
+          "Section": {
+            "Float64": 5
+          }
+        }
+      }
+    },
+    {
+      "Name": "Section5Gate",
+      "ClassName": "Part",
+      "Properties": {
+        "Anchored": true,
+        "Size": [
+          1,
+          16,
+          30
+        ],
+        "Position": [
+          276.5,
+          8,
+          0
+        ],
+        "Color": [
+          0.6,
+          0.3,
+          0.85
+        ],
+        "Material": "SmoothPlastic",
+        "Transparency": 0.3,
+        "Tags": [
+          "TrackGate"
+        ],
+        "Attributes": {
+          "Section": {
+            "Float64": 5
+          }
+        }
+      }
+    },
+    {
+      "Name": "LeftWall",
+      "ClassName": "Part",
+      "Properties": {
+        "Anchored": true,
+        "Size": [
+          300,
+          16,
+          1
+        ],
+        "Position": [
+          186.0,
+          8,
+          -15.5
+        ],
+        "Color": [
+          0.8,
+          0.9,
+          1
+        ],
+        "Material": "SmoothPlastic",
+        "Transparency": 0.8
+      }
+    },
+    {
+      "Name": "RightWall",
+      "ClassName": "Part",
+      "Properties": {
+        "Anchored": true,
+        "Size": [
+          300,
+          16,
+          1
+        ],
+        "Position": [
+          186.0,
+          8,
+          15.5
+        ],
+        "Color": [
+          0.8,
+          0.9,
+          1
+        ],
+        "Material": "SmoothPlastic",
+        "Transparency": 0.8
+      }
+    },
+    {
+      "Name": "EndWall",
+      "ClassName": "Part",
+      "Properties": {
+        "Anchored": true,
+        "Size": [
+          1,
+          16,
+          32
+        ],
+        "Position": [
+          336.5,
+          8,
+          0
+        ],
+        "Color": [
+          0.8,
+          0.9,
+          1
+        ],
+        "Material": "SmoothPlastic",
+        "Transparency": 0.8
+      }
+    }
+  ]
+}
