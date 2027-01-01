@@ -10,8 +10,8 @@ local Skills = require(Shared.Skills)
 local Tricks = require(Shared.Config.Tricks)
 
 -- Testing: lets every player see and use the admin pads, including in the published game.
--- Set this to false before release, so that only the accounts below can use them there.
-local ADMIN_PADS_FOR_EVERYONE = true
+-- Keep this false in the released game, so that only the accounts below can use them there.
+local ADMIN_PADS_FOR_EVERYONE = false
 
 -- Testing: these accounts have plenty of everything in the published game.
 -- The extra amount, and upgrades bought with it, are never saved.
