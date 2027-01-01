@@ -13,6 +13,7 @@ local Skills = require(Shared:WaitForChild("Skills"))
 local TrickFloor = require(Shared:WaitForChild("TrickFloor"))
 local Tricks = require(Shared:WaitForChild("Config"):WaitForChild("Tricks"))
 local Theme = require(script.Parent.Parent:WaitForChild("Theme"))
+local SideBar = require(script.Parent.Parent:WaitForChild("SideBar"))
 local SkillWheel = require(script.Parent.Parent:WaitForChild("SkillWheel"))
 local performTrick = Shared:WaitForChild("Remotes"):WaitForChild("PerformTrick") :: RemoteEvent
 
@@ -29,6 +30,11 @@ type Hold = {
 	wheel: SkillWheel.Wheel?,
 }
 
+local BUTTON_SIZE = 64
+local BUTTON_GAP = 14 -- from the side bar
+local BUTTON_DOWN = 113 -- from the top of the side bar to the middle of the button
+local BUTTON_FROM_EDGE = 165 -- at least this far in, so that the wheel has room to open around it
+
 local FreestyleController = {}
 
 -- Touch screens drag from this button, as dragging anywhere else turns the camera.
@@ -36,14 +42,24 @@ local function createTouchButton(gui: ScreenGui): TextButton
 	local button = Instance.new("TextButton")
 	button.Name = "SkillButton"
 	button.AnchorPoint = Vector2.new(0.5, 0.5)
-	button.Position = UDim2.new(1, -165, 0.45, 0)
-	button.Size = UDim2.fromOffset(92, 92)
+	button.Size = UDim2.fromOffset(BUTTON_SIZE, BUTTON_SIZE)
 	button.BackgroundColor3 = Theme.PINK
-	button.TextSize = 32
-	button.Text = "👆\n🤸"
+	button.TextSize = 36
+	button.Text = "🤸"
 	button.Visible = UserInputService.TouchEnabled
 	Theme.addCorner(button)
-	Theme.addOutline(button, 4)
+	Theme.addOutline(button, 3)
+	-- Stays beside the side bar as it slides in and out.
+	local bar = SideBar.bar
+	local function follow()
+		local corner = bar.AbsolutePosition
+		button.Position = UDim2.fromOffset(
+			math.min(corner.X - BUTTON_GAP - BUTTON_SIZE / 2, gui.AbsoluteSize.X - BUTTON_FROM_EDGE),
+			corner.Y + BUTTON_DOWN
+		)
+	end
+	bar:GetPropertyChangedSignal("AbsolutePosition"):Connect(follow)
+	follow()
 	button.Parent = gui
 	return button
 end
@@ -60,7 +76,7 @@ function FreestyleController.start()
 	gui.Name = "FreestyleGui"
 	gui.ResetOnSpawn = false
 	gui.Enabled = false
-	gui.DisplayOrder = 1 -- the wheel covers the stats on small screens
+	gui.DisplayOrder = 6 -- above GestureController's, so the next skill can be picked mid-trick
 	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 	gui.Parent = player:WaitForChild("PlayerGui")
 	local title = Theme.createBanner(gui, "Title", 10, 24)
@@ -105,7 +121,7 @@ function FreestyleController.start()
 		title.Visible = player:GetAttribute("NextTricks") ~= nil
 			or (isOnMat and Skills.isBeginner(player))
 		if player:GetAttribute("NextTricks") then
-			title.Text = `➡️ {player:GetAttribute("NextTricks")}`
+			title.Text = player:GetAttribute("NextTricks") :: string
 		elseif #getLearnt() == 0 then
 			title.Text = "🔒 🤸 ⭐⭐⭐"
 		elseif UserInputService.TouchEnabled and not UserInputService.MouseEnabled then

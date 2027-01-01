@@ -1,13 +1,20 @@
--- The left edge of the screen: badges for totals, with a row of picture buttons underneath.
+-- The right edge of the screen: badges for totals, with a row of picture buttons underneath.
+-- A tab beside the top badge slides it all out of the way and back again.
 local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
 
 local Theme = require(script.Parent:WaitForChild("Theme"))
 
 local EDGE = 12 -- from the side of the screen
-local MIDDLE = 0.47 -- how far down; clear of the chat above and the thumbstick below
+-- The top of it is clear of the player list above, and leaves room for the jump button below.
+local TOP = UDim.new(0.47, -90)
+local SMALL_TOP = UDim.new(0, 8) -- on phones, where the jump button is nearer and the list is hidden
+local SMALL_HEIGHT = 500
 local GAP = 8
 local BADGE_SIZE = Vector2.new(128, 36)
 local BUTTON_SIZE = 50
+local TAB_SIZE = Vector2.new(44, 36)
+local SLIDE = TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 
 local SideBar = {}
 
@@ -19,6 +26,7 @@ local function createList(name: string, direction: Enum.FillDirection): Frame
 	local layout = Instance.new("UIListLayout")
 	layout.FillDirection = direction
 	layout.Padding = UDim.new(0, GAP)
+	layout.HorizontalAlignment = Enum.HorizontalAlignment.Right
 	layout.SortOrder = Enum.SortOrder.LayoutOrder
 	layout.Parent = list
 	return list
@@ -29,13 +37,64 @@ gui.Name = "SideBar"
 gui.ResetOnSpawn = false
 gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 local bar = createList("Bar", Enum.FillDirection.Vertical)
-bar.AnchorPoint = Vector2.new(0, 0.5)
-bar.Position = UDim2.new(0, EDGE, MIDDLE, 0)
+bar.AnchorPoint = Vector2.new(1, 0)
 bar.Parent = gui
 local buttons = createList("Buttons", Enum.FillDirection.Horizontal)
 buttons.LayoutOrder = 100 -- below the badges
 buttons.Parent = bar
+
+local tab = Instance.new("TextButton")
+tab.Name = "DrawerTab"
+tab.AnchorPoint = Vector2.new(1, 0)
+tab.Size = UDim2.fromOffset(TAB_SIZE.X, TAB_SIZE.Y)
+tab.BackgroundColor3 = Theme.PANEL
+tab.BackgroundTransparency = 0.15
+tab.TextColor3 = Theme.TEXT
+tab.Font = Theme.FONT
+tab.TextSize = 26
+Theme.addCorner(tab, 12)
+Theme.addOutline(tab, 2)
+tab.Parent = gui
 gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+
+local isOpen = true
+local width = 0 -- of the bar, in pixels
+
+local function getPositions(): (UDim2, UDim2)
+	local top = if gui.AbsoluteSize.Y < SMALL_HEIGHT then SMALL_TOP else TOP
+	local edge = UDim.new(1, -EDGE)
+	if isOpen then
+		return UDim2.new(edge, top), UDim2.new(edge - UDim.new(0, BADGE_SIZE.X + GAP), top)
+	end
+	return UDim2.new(UDim.new(1, width + EDGE), top), UDim2.new(edge, top)
+end
+
+-- Puts everything in place, without sliding.
+local function place()
+	if isOpen then
+		width = bar.AbsoluteSize.X
+	end
+	bar.Position, tab.Position = getPositions()
+end
+bar:GetPropertyChangedSignal("AbsoluteSize"):Connect(place)
+gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(place)
+place()
+tab.Text = ">"
+SideBar.bar = bar -- for placing other things beside it
+
+tab.Activated:Connect(function()
+	isOpen = not isOpen
+	tab.Text = if isOpen then ">" else "<"
+	bar.Visible = true
+	local barPosition, tabPosition = getPositions()
+	local slide = TweenService:Create(bar, SLIDE, { Position = barPosition })
+	slide.Completed:Connect(function()
+		-- Hidden too, as phones with a notch have room to see past the edge.
+		bar.Visible = isOpen
+	end)
+	slide:Play()
+	TweenService:Create(tab, SLIDE, { Position = tabPosition }):Play()
+end)
 
 -- Lower orders are nearer the top. Returns a function that changes the badge's text, and the badge.
 function SideBar.addBadge(

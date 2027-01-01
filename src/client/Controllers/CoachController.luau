@@ -1,5 +1,5 @@
--- The coach's copying game: shows the skills to do, then hides them, both on the screen and in a
--- bubble above the coach. See CoachService.
+-- The coach's copying game: shows the skills to do, then hides them, in a bubble above the coach.
+-- See CoachService.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -44,23 +44,20 @@ end
 
 function CoachController.start()
 	local player = Players.LocalPlayer
-	local gui = Instance.new("ScreenGui")
-	gui.Name = "CoachGui"
-	gui.ResetOnSpawn = false
-	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-	gui.Parent = player:WaitForChild("PlayerGui")
-	local banner = Theme.createBanner(gui, "Coach", 140, 28)
-	banner.Visible = false
-
 	local bubbles: { [BasePart]: TextLabel } = {}
+	local function popBubbles(from: number)
+		for _, bubble in bubbles do
+			Theme.pop(bubble, from)
+		end
+	end
 
 	player:GetAttributeChangedSignal("CoachSaysAt"):Connect(function()
 		if SAYINGS[player:GetAttribute("CoachSays") :: string] then
-			Theme.pop(banner, 1.3)
+			popBubbles(1.3)
 		end
 	end)
 	player:GetAttributeChangedSignal("CoachDone"):Connect(function()
-		Theme.pop(banner, 1.15)
+		popBubbles(1.15)
 	end)
 
 	-- Everything while it is being shown, then only the ones already done.
@@ -92,10 +89,6 @@ function CoachController.start()
 
 	RunService.Heartbeat:Connect(function()
 		local text = getText()
-		banner.Visible = text ~= nil
-		if text then
-			banner.Text = text
-		end
 		for _, coach in CollectionService:GetTagged("Coach") do
 			if coach:IsA("BasePart") then
 				local bubble = bubbles[coach] or createBubble(coach)

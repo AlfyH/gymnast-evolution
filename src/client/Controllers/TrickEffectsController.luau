@@ -64,7 +64,7 @@ end
 
 local function watchCharacter(character: Model)
 	local effects: { Instance }? = nil
-	local landing: CFrame? = nil -- nil if they are going to fall over
+	local landing: CFrame? = nil
 
 	local function finishEffects()
 		if effects then
@@ -72,7 +72,9 @@ local function watchCharacter(character: Model)
 				effect:Destroy()
 			end
 			effects = nil
-			if landing then
+			local hasFallen = character:GetAttribute("TrickStart") == nil
+				and character:GetAttribute("TrickFalls") ~= nil
+			if landing and not hasFallen then
 				LandingEffects.shockwave(landing.Position, SHOCKWAVE_COLORS)
 			end
 		end
@@ -86,8 +88,7 @@ local function watchCharacter(character: Model)
 			if not hasEffects(character:GetAttribute("TrickId")) then
 				return
 			end
-			local falls = character:GetAttribute("TrickFalls") ~= nil
-			landing = if falls then nil else character:GetAttribute("TrickTo") :: CFrame?
+			landing = character:GetAttribute("TrickTo") :: CFrame?
 			local current = addBodyEffects(root)
 			effects = current
 

@@ -6,6 +6,7 @@ local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Flourishes = require(Shared:WaitForChild("Config"):WaitForChild("Flourishes"))
+local Skills = require(Shared:WaitForChild("Skills"))
 local TrickFloor = require(Shared:WaitForChild("TrickFloor"))
 local chooseFlourish = Shared:WaitForChild("Remotes"):WaitForChild("ChooseFlourish") :: RemoteEvent
 
@@ -75,21 +76,23 @@ local function play(player: Player, character: Model, position: Vector3, withPos
 end
 
 local function watchCharacter(player: Player, character: Model)
-	local landing: CFrame? = nil -- nil if they are going to fall over
+	local landing: CFrame? = nil
+	local trickId = ""
 	character:GetAttributeChangedSignal("TrickStart"):Connect(function()
 		local isLinked = character:GetAttribute("TrickStart") ~= nil
 		local humanoid = character:FindFirstChildOfClass("Humanoid")
-		if landing and humanoid and humanoid.Health > 0 then
+		local hasFallen = not isLinked and character:GetAttribute("TrickFalls") ~= nil
+		-- Only for skills they have learnt, including the go that learns it.
+		local isLearnt = Skills.isLearnt(player, trickId)
+		if landing and isLearnt and not hasFallen and humanoid and humanoid.Health > 0 then
 			-- Outside the track, a chain or routine only gets a flourish after its last trick.
 			if not (isLinked and TrickFloor.isFreeChoice(landing.Position)) then
 				-- There's no time to pose when the next trick starts straight away.
 				play(player, character, landing.Position, not isLinked)
 			end
 		end
-		local falls = character:GetAttribute("TrickFalls") ~= nil
-		landing = if isLinked and not falls
-			then character:GetAttribute("TrickTo") :: CFrame?
-			else nil
+		landing = if isLinked then character:GetAttribute("TrickTo") :: CFrame? else nil
+		trickId = (character:GetAttribute("TrickId") :: string?) or ""
 	end)
 end
 

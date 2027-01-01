@@ -5,12 +5,15 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local DataService = require(script.Parent.DataService)
+local ComboBonus = require(script.Parent.Parent.ComboBonus)
 local getStandingY = require(script.Parent.Parent.getStandingY)
 local getStrengthMultiplier = require(script.Parent.Parent.getStrengthMultiplier)
 local Landings = require(script.Parent.Parent.Landings)
 local OpenGround = require(script.Parent.Parent.OpenGround)
 local TrickPlan = require(script.Parent.Parent.TrickPlan)
 local Shared = ReplicatedStorage.Shared
+local Combos = require(Shared.Combos)
+local Gestures = require(Shared.Gestures)
 local Skills = require(Shared.Skills)
 local TrickFloor = require(Shared.TrickFloor)
 local Sections = require(Shared.Config.Sections)
@@ -24,17 +27,23 @@ local LINK_OUT = 0.9
 local LINK_IN = 0.06
 -- How far through a trick another press starts to count as asking for one more.
 local QUEUE_FROM = 0.5
+-- How far through a trick the next one has to be asked for by. This is just before landing, so
+-- anyone slower finishes their combo, and gets their landing flourish.
+local QUEUE_UNTIL = 0.8
 -- The most tricks that can be waiting to follow the current one, outside the track.
 local MAX_QUEUED = 3
--- Extra time to fall over and get up again after a trick that hasn't been learnt yet.
+-- Extra time to fall over and get up again after missing a swipe.
 local FALL_SECONDS = 1.3
 
 type Performance = {
 	trick: Tricks.Trick,
 	startTime: number,
+	seconds: number, -- how long the trick lasts
 	isRoutine: boolean,
 	isFreeChoice: boolean, -- whether any learnt skill can follow, or only the same one again
 	queue: { Tricks.Trick }, -- to do straight after this one
+	gestures: { Gestures.Gesture }, -- swipes still to do, or they fall over
+	hasFallen: boolean,
 }
 local performing: { [Player]: Performance } = {}
 
@@ -88,9 +97,17 @@ local function rewardStrength(player: Player, trick: Tricks.Trick)
 	DataService.addStrength(player, section.StrengthPerTrick * multiplier)
 end
 
--- Strength, and one more towards learning the skill.
-local function rewardSectionTrick(player: Player, trick: Tricks.Trick, position: Vector3)
+-- Strength, and one more towards learning the skill if they stayed on their feet.
+local function rewardSectionTrick(
+	player: Player,
+	trick: Tricks.Trick,
+	position: Vector3,
+	hasFallen: boolean
+)
 	rewardStrength(player, trick)
+	if hasFallen then
+		return
+	end
 
 	local wasLearnt = Skills.isLearnt(player, trick.Id)
 	DataService.addSkillRep(player, trick.Id)
@@ -99,20 +116,28 @@ local function rewardSectionTrick(player: Player, trick: Tricks.Trick, position:
 	end
 end
 
--- Outside the track: strength, and a chance to win one of the games there.
-local function rewardFreeTrick(player: Player, trick: Tricks.Trick, position: Vector3)
+-- Outside the track: strength, and if they stayed on their feet, it counts in the games there.
+local function rewardFreeTrick(
+	player: Player,
+	trick: Tricks.Trick,
+	position: Vector3,
+	hasFallen: boolean,
+	combo: number
+)
 	rewardStrength(player, trick)
-	Landings.fire(player, trick.Id, position)
+	if not hasFallen then
+		Landings.fire(player, trick.Id, position, combo)
+	end
 end
 
 -- Does tricks one after another without stopping, on a gym floor or on open ground. Calls onLanded
--- after each one with the landing spot. With falls, the player falls over after the first trick.
+-- after each one with the landing spot, whether they fell over and how long their combo is. They fall unless they do each
+-- trick's swipes in time, and that ends the chain.
 local function performTricks(
 	player: Player,
 	place: Place,
 	tricks: { Tricks.Trick },
-	onLanded: (Vector3, Tricks.Trick) -> (),
-	falls: boolean?
+	onLanded: (Vector3, Tricks.Trick, boolean, number) -> ()
 )
 	local character = player.Character
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
@@ -124,9 +149,12 @@ local function performTricks(
 	local performance: Performance = {
 		trick = tricks[1],
 		startTime = 0,
+		seconds = 0,
 		isRoutine = #tricks > 1,
 		isFreeChoice = not place.floor or TrickFloor.isFreestyle(place.floor),
 		queue = {},
+		gestures = {},
+		hasFallen = false,
 	}
 	performing[player] = performance
 	root.Anchored = true
@@ -139,6 +167,7 @@ local function performTricks(
 	local _, yaw = root.CFrame:ToEulerAnglesYXZ()
 	local position = root.Position
 	local index = 1
+	local combo = 0 -- how many tricks long (see Combos)
 	while true do
 		local trick = tricks[index]
 		local isLinked = index > 1
@@ -151,7 +180,9 @@ local function performTricks(
 			then TrickPlan.make(floor, position, yaw, trick, canTurn, bounces)
 			else TrickPlan.makeOnOpenGround(ground, position, yaw, trick, canTurn)
 		local isSameFloor = plan.floor == floor
-		local seconds = plan.seconds
+		local isLearnt = Skills.isLearnt(player, trick.Id)
+		performance.gestures = table.clone(trick.Gestures)
+		local seconds = Gestures.getSeconds(plan.seconds, #trick.Gestures, isLearnt)
 		yaw = plan.yaw
 		floor, ground = plan.floor, plan.ground -- a springboard sends them to another floor
 
@@ -163,6 +194,7 @@ local function performTricks(
 
 		local skipped = if isLinked then seconds * LINK_IN else 0
 		performance.trick = trick
+		performance.seconds = seconds
 		performance.startTime = Workspace:GetServerTimeNow() - skipped
 
 		-- Clients read these to animate the trick (see TrickController).
@@ -171,36 +203,59 @@ local function performTricks(
 		character:SetAttribute("TrickId", trick.Id)
 		character:SetAttribute("TrickSeconds", seconds)
 		character:SetAttribute("TrickHeight", plan.height)
-		character:SetAttribute("TrickFalls", if falls and not isLinked then FALL_SECONDS else nil)
+		character:SetAttribute("TrickCombo", combo + 1)
+		-- Cleared by onGesture once they have done every swipe. It is left alone after a fall, so
+		-- that clients can tell how the trick ended.
+		character:SetAttribute("TrickFalls", FALL_SECONDS)
 		character:SetAttribute("TrickStart", performance.startTime)
 		root.CFrame = to
 
-		if falls and not isLinked then
-			task.wait(seconds + FALL_SECONDS)
-		else
-			task.wait(seconds * LINK_OUT - skipped)
-			if index == #tricks and #performance.queue == 0 then
-				task.wait(seconds * (1 - LINK_OUT)) -- nothing to link to, so stand up
-			end
+		task.wait(seconds * LINK_OUT - skipped)
+		local isLast = index == #tricks and #performance.queue == 0
+		if isLast or #performance.gestures > 0 then
+			-- Nothing to link to, so stand up. This also lets a last moment swipe arrive.
+			task.wait(seconds * (1 - LINK_OUT))
+		end
+		local hasFallen = #performance.gestures > 0
+		if hasFallen then
+			performance.hasFallen = true
+			performance.gestures = {} -- too late now
+			table.clear(performance.queue)
+			showQueue(player, {})
+			task.wait(FALL_SECONDS)
 		end
 		if not isAlive() then
 			break
 		end
-		if floor then
+		if floor and not hasFallen then
 			lastBounce[player] = {
 				floor = floor,
 				count = if isSameFloor then bounces + 1 else 0,
 				time = os.clock(),
 			}
 		end
-		onLanded(position, trick)
+		onLanded(position, trick, hasFallen, combo + 1)
 
 		local nextTrick = table.remove(performance.queue, 1)
 		if nextTrick then
 			table.insert(tricks, nextTrick)
 			showQueue(player, performance.queue)
 		end
-		if index == #tricks then
+		local isOver = hasFallen or index == #tricks
+		if not hasFallen then
+			combo += 1
+			-- Doing the same trick twice in a row ends the combo and starts another.
+			local isComboOver = isOver or tricks[index + 1] == trick
+			if combo >= Combos.SHORTEST then
+				ComboBonus.pay(player, combo, position)
+				Shared.Remotes.ComboLanded:FireClient(player, combo, position)
+			end
+			if isComboOver then
+				combo = 0
+			end
+			player:SetAttribute("Combo", combo)
+		end
+		if isOver then
 			break
 		end
 		index += 1
@@ -209,13 +264,14 @@ local function performTricks(
 	performing[player] = nil
 	showQueue(player, {})
 	player:SetAttribute("RoutineStep", nil)
+	player:SetAttribute("Combo", nil)
 	for _, name in
 		{
 			"TrickStart",
-			"TrickFalls",
 			"TrickId",
 			"TrickSeconds",
 			"TrickHeight",
+			"TrickCombo",
 			"TrickFrom",
 			"TrickTo",
 		}
@@ -228,10 +284,14 @@ end
 -- Asking for a trick during another one links it on to the end. Outside the track that can be any
 -- learnt skill. In a track section it is the same one again, once it has been learnt.
 local function queueAnother(player: Player, performance: Performance, trickId: unknown)
-	if performance.isRoutine then
+	if performance.isRoutine or performance.hasFallen then
 		return
 	end
+	local elapsed = Workspace:GetServerTimeNow() - performance.startTime
 	local queue = performance.queue
+	if #queue == 0 and elapsed > performance.seconds * QUEUE_UNTIL then
+		return
+	end
 	if performance.isFreeChoice then
 		local trick = findLearntTrick(player, trickId)
 		if trick and #queue < MAX_QUEUED then
@@ -241,13 +301,25 @@ local function queueAnother(player: Player, performance: Performance, trickId: u
 		return
 	end
 
-	local elapsed = Workspace:GetServerTimeNow() - performance.startTime
 	if
 		#queue == 0
 		and elapsed >= performance.trick.Seconds * QUEUE_FROM
 		and Skills.isLearnt(player, performance.trick.Id)
 	then
 		table.insert(queue, performance.trick)
+	end
+end
+
+-- A swipe during a trick. Only the next one in order counts, and wrong ones are let off.
+local function onGesture(player: Player, gesture: unknown)
+	local performance = performing[player]
+	local gestures = performance and performance.gestures
+	if not gestures or #gestures == 0 or gestures[1] ~= gesture then
+		return
+	end
+	table.remove(gestures, 1)
+	if #gestures == 0 and player.Character then
+		player.Character:SetAttribute("TrickFalls", nil)
 	end
 end
 
@@ -288,17 +360,15 @@ local function onPerformTrick(player: Player, trickId: unknown)
 	if sectionNumber then
 		local trick = findSectionTrick(player, sectionNumber)
 		if trick then
-			-- They stay on their feet from the go that learns it.
-			local falls = Skills.getReps(player, trick.Id) + 1 < Skills.REPS_TO_LEARN
-			performTricks(player, place, { trick }, function(position)
-				rewardSectionTrick(player, trick, position)
-			end, falls)
+			performTricks(player, place, { trick }, function(position, _, hasFallen)
+				rewardSectionTrick(player, trick, position, hasFallen)
+			end)
 		end
 	else
 		local trick = findLearntTrick(player, trickId)
 		if trick then
-			performTricks(player, place, { trick }, function(position, landed)
-				rewardFreeTrick(player, landed, position)
+			performTricks(player, place, { trick }, function(position, landed, hasFallen, combo)
+				rewardFreeTrick(player, landed, position, hasFallen, combo)
 			end)
 		end
 	end
@@ -331,13 +401,14 @@ local function onRunRoutine(player: Player, trickIds: unknown)
 	end
 
 	DataService.setRoutine(player, table.concat(names, ","))
-	performTricks(player, place, tricks, function(position, landed)
-		rewardFreeTrick(player, landed, position)
+	performTricks(player, place, tricks, function(position, landed, hasFallen, combo)
+		rewardFreeTrick(player, landed, position, hasFallen, combo)
 	end)
 end
 
 function TrickService.start()
 	Shared.Remotes.PerformTrick.OnServerEvent:Connect(onPerformTrick)
+	Shared.Remotes.TrickGesture.OnServerEvent:Connect(onGesture)
 	Shared.Remotes.RunRoutine.OnServerEvent:Connect(onRunRoutine)
 	Players.PlayerRemoving:Connect(function(player)
 		lastBounce[player] = nil

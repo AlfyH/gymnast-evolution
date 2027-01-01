@@ -13,9 +13,9 @@
      126
     ],
     "Color": [
-     0.5882,
-     0.8824,
-     0.9216
+     0.47,
+     0.7,
+     0.75
     ],
     "Material": "SmoothPlastic",
     "CFrame": {
@@ -61,9 +61,9 @@
      24
     ],
     "Color": [
-     0.9804,
-     0.8039,
-     0.549
+     0.79,
+     0.64,
+     0.47
     ],
     "Material": "SmoothPlastic",
     "CFrame": {

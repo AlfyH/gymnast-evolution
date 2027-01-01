@@ -12,9 +12,9 @@
      166
     ],
     "Color": [
-     1.0,
-     0.5882,
-     0.8039
+     0.42,
+     0.247,
+     0.3376
     ],
     "Material": "SmoothPlastic",
     "CFrame": {
@@ -64,9 +64,9 @@
      164
     ],
     "Color": [
-     1.0,
-     0.7255,
-     0.8431
+     0.5,
+     0.33,
+     0.4028
     ],
     "Material": "SmoothPlastic",
     "CFrame": {
@@ -112,9 +112,9 @@
      164
     ],
     "Color": [
-     0.7843,
-     0.9216,
-     1.0
+     0.33,
+     0.4382,
+     0.5
     ],
     "Material": "SmoothPlastic",
     "CFrame": {
@@ -160,9 +160,9 @@
      164
     ],
     "Color": [
-     1.0,
-     0.9412,
-     0.7059
+     0.4,
+     0.33,
+     0.56
     ],
     "Material": "SmoothPlastic",
     "CFrame": {
@@ -208,9 +208,9 @@
      164
     ],
     "Color": [
-     0.8039,
-     0.9608,
-     0.8627
+     0.33,
+     0.5,
+     0.3937
     ],
     "Material": "SmoothPlastic",
     "CFrame": {
@@ -256,9 +256,9 @@
      0.5
     ],
     "Color": [
-     1.0,
-     0.9804,
-     0.9882
+     0.72,
+     0.68,
+     0.72
     ],
     "Material": "SmoothPlastic",
     "CFrame": {
@@ -300,9 +300,9 @@
      166
     ],
     "Color": [
-     1.0,
-     0.9804,
-     0.9882
+     0.72,
+     0.68,
+     0.72
     ],
     "Material": "SmoothPlastic",
     "CFrame": {
@@ -344,9 +344,9 @@
      0.5
     ],
     "Color": [
-     1.0,
-     0.9804,
-     0.9882
+     0.72,
+     0.68,
+     0.72
     ],
     "Material": "SmoothPlastic",
     "CFrame": {
@@ -388,9 +388,9 @@
      166
     ],
     "Color": [
-     1.0,
-     0.9804,
-     0.9882
+     0.72,
+     0.68,
+     0.72
     ],
     "Material": "SmoothPlastic",
     "CFrame": {

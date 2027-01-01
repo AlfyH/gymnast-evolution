@@ -1,5 +1,5 @@
--- Show time in the lobby: a timer at the side of the screen until the next one, then a countdown
--- and points at the top, evening light, and colored spotlights sweeping over the mat. See ShowService.
+-- Show time in the lobby: a timer at the side of the screen until the next one, which also counts
+-- down and shows points during it, evening light, and colored spotlights sweeping over the mat. See ShowService.
 local CollectionService = game:GetService("CollectionService")
 local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
@@ -32,6 +32,7 @@ local OPEN_MIDDLE = -36 -- middle of the mat's open part, from the middle of the
 local SPOTLIGHT_BRIGHTNESS = 3
 local SWEEP_SECONDS = 5
 local BADGE_ORDER = 40 -- below wins and strength, above the stars
+local POINTS_ROOM = UDim2.fromOffset(50, 0)
 
 local ShowController = {}
 
@@ -74,15 +75,9 @@ end
 
 function ShowController.start()
 	local player = Players.LocalPlayer
-	local gui = Instance.new("ScreenGui")
-	gui.Name = "ShowGui"
-	gui.ResetOnSpawn = false
-	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-	gui.Parent = player:WaitForChild("PlayerGui")
-	local banner = Theme.createBanner(gui, "Show", 96, 24)
-	banner.Visible = false
 	local setTimer, badge = SideBar.addBadge("🎪", Theme.PINK, BADGE_ORDER)
 	badge.Visible = false
+	local normalSize = badge.Size
 
 	local day = {}
 	for property in EVENING do
@@ -100,8 +95,9 @@ function ShowController.start()
 		end
 	end
 
+	local hasScored = false
 	player:GetAttributeChangedSignal("ShowPoints"):Connect(function()
-		Theme.pop(banner, 1.2)
+		hasScored = true
 	end)
 
 	RunService.Heartbeat:Connect(function()
@@ -116,16 +112,17 @@ function ShowController.start()
 			and TrickFloor.isFreeChoice(root.Position)
 
 		local nextAt = Workspace:GetAttribute("ShowNextAt") :: number?
-		badge.Visible = isInLobby and nextAt ~= nil
-		if nextAt then
-			setTimer(formatWait(nextAt - now), false)
-		end
-		banner.Visible = isInLobby and (startsAt ~= nil or endsAt ~= nil)
-		if startsAt then
-			banner.Text = `🎪 ⏳ {formatWait(startsAt - now)}`
-		elseif endsAt then
-			local points = (player:GetAttribute("ShowPoints") :: number?) or 0
-			banner.Text = `🎪 {formatWait(endsAt - now)}   💯 {points}`
+		local isOn = endsAt ~= nil and startsAt == nil
+		local countTo = startsAt or endsAt or nextAt
+		badge.Visible = isInLobby and countTo ~= nil
+		badge.Size = if isOn then normalSize + POINTS_ROOM else normalSize
+		if countTo then
+			local text = formatWait(countTo - now)
+			if isOn then
+				text ..= ` 💯{(player:GetAttribute("ShowPoints") :: number?) or 0}`
+			end
+			setTimer(text, hasScored)
+			hasScored = false
 		end
 		setEvening(isInLobby and endsAt ~= nil)
 

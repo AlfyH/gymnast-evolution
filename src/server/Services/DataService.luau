@@ -11,7 +11,7 @@ local Tricks = require(Shared.Config.Tricks)
 
 -- Testing: lets every player see and use the admin pads, including in the published game.
 -- Keep this false in the released game, so that only the accounts below can use them there.
-local ADMIN_PADS_FOR_EVERYONE = false
+local ADMIN_PADS_FOR_EVERYONE = true
 
 -- Testing: these accounts have plenty of everything in the published game.
 -- The extra amount, and upgrades bought with it, are never saved.
@@ -30,11 +30,11 @@ local MAX_RECEIPTS = 50 -- Robux purchases to remember, so that none is given tw
 
 local STATS = { "Strength", "Wins" }
 
-type Upgrade = "Leotard" | "Bar" | "Aura" | "Flourish" | "Trail" | "Pet"
+type Upgrade = "Leotard" | "Bar" | "Aura" | "Flourish" | "ComboFlourish" | "Trail" | "Pet"
 
 -- Upgrades where players can pick any one they own, saved as "<upgrade>InUse".
-type Switchable = "Aura" | "Flourish" | "Trail" | "Pet"
-local SWITCHABLE: { Switchable } = { "Aura", "Flourish", "Trail", "Pet" }
+type Switchable = "Aura" | "Flourish" | "ComboFlourish" | "Trail" | "Pet"
+local SWITCHABLE: { Switchable } = { "Aura", "Flourish", "ComboFlourish", "Trail", "Pet" }
 
 type Data = {
 	Strength: number,
@@ -43,11 +43,13 @@ type Data = {
 	Bar: number, -- the same, for Config.Bars
 	Aura: number, -- the same, for Config.Auras
 	Flourish: number, -- the same, for Config.Flourishes
+	ComboFlourish: number, -- the same, for Config.ComboFlourishes
 	Trail: number, -- the same, for Config.Trails
 	Pet: number, -- the same, for Config.Pets
 	AuraInUse: number, -- which owned aura to show (0 for none)
 	TrailInUse: number, -- which owned trail to show (0 for none)
 	FlourishInUse: number, -- which owned flourish to do on landing (0 for none)
+	ComboFlourishInUse: number, -- the same, for combos
 	PetInUse: number, -- which owned pet follows the player (0 for none)
 	Routine: string, -- trick Ids in order, separated by commas
 	Skills: { [string]: number }, -- trick Id -> times done, up to Skills.REPS_TO_LEARN
@@ -153,12 +155,14 @@ local function setUpPlayer(player: Player)
 			Bar = saved.Bar or 0,
 			Aura = saved.Aura or 0,
 			Flourish = saved.Flourish or 0,
+			ComboFlourish = saved.ComboFlourish or 0,
 			Trail = saved.Trail or 0,
 			Pet = saved.Pet or 0,
 			-- Saves from before these could be picked have no choice yet, so show the best one.
 			AuraInUse = math.min(saved.AuraInUse or saved.Aura or 0, saved.Aura or 0),
 			TrailInUse = math.min(saved.TrailInUse or saved.Trail or 0, saved.Trail or 0),
 			FlourishInUse = math.min(saved.FlourishInUse or 0, saved.Flourish or 0),
+			ComboFlourishInUse = math.min(saved.ComboFlourishInUse or 0, saved.ComboFlourish or 0),
 			PetInUse = math.min(saved.PetInUse or 0, saved.Pet or 0),
 			Routine = saved.Routine or "",
 			Skills = saved.Skills or {},
@@ -171,6 +175,7 @@ local function setUpPlayer(player: Player)
 			Bar = saved.Bar or 0,
 			Aura = saved.Aura or 0,
 			Flourish = saved.Flourish or 0,
+			ComboFlourish = saved.ComboFlourish or 0,
 			Trail = saved.Trail or 0,
 			Pet = saved.Pet or 0,
 		},

@@ -1,4 +1,6 @@
 -- Floor tricks: one for each track section, and only done there.
+local Gestures = require(script.Parent.Parent:WaitForChild("Gestures"))
+
 export type Trick = {
 	Id: string,
 	Name: string,
@@ -8,6 +10,7 @@ export type Trick = {
 	Height: number, -- studs the body rises at the top of the trick
 	Travel: Vector3, -- studs moved: +X is right, -Z is forwards
 	Turn: Vector3, -- whole turns: -X flips forwards, +X backwards, -Z cartwheels right, Y twists
+	Gestures: { Gestures.Gesture }, -- swipes to do during it, in order (see Gestures)
 	Effects: boolean?, -- fireworks and more (see TrickEffectsController)
 }
 
@@ -21,6 +24,7 @@ local Tricks: { Trick } = {
 		Height = 0.2,
 		Travel = Vector3.new(8, 0, 0),
 		Turn = Vector3.new(0, 0, -1),
+		Gestures = { "Right" },
 	},
 	{
 		Id = "FrontHandspring",
@@ -31,6 +35,7 @@ local Tricks: { Trick } = {
 		Height = 0,
 		Travel = Vector3.new(0, 0, -10),
 		Turn = Vector3.new(-1, 0, 0),
+		Gestures = { "Up" },
 	},
 	{
 		Id = "Backflip",
@@ -41,6 +46,7 @@ local Tricks: { Trick } = {
 		Height = 5,
 		Travel = Vector3.new(0, 0, 4),
 		Turn = Vector3.new(1, 0, 0),
+		Gestures = { "Down" },
 	},
 	{
 		Id = "FullTwist",
@@ -51,6 +57,7 @@ local Tricks: { Trick } = {
 		Height = 6.5,
 		Travel = Vector3.new(0, 0, 6),
 		Turn = Vector3.new(1, 1, 0),
+		Gestures = { "Up", "Right" },
 	},
 	{
 		Id = "DoubleDouble",
@@ -61,6 +68,7 @@ local Tricks: { Trick } = {
 		Height = 9,
 		Travel = Vector3.new(0, 0, 8),
 		Turn = Vector3.new(2, 2, 0),
+		Gestures = { "Down", "Left" },
 	},
 	{
 		Id = "DoubleLayout",
@@ -71,6 +79,7 @@ local Tricks: { Trick } = {
 		Height = 11,
 		Travel = Vector3.new(0, 0, 8),
 		Turn = Vector3.new(2, 0, 0),
+		Gestures = { "Up", "Down" },
 	},
 	{
 		Id = "TripleBack",
@@ -81,6 +90,7 @@ local Tricks: { Trick } = {
 		Height = 14,
 		Travel = Vector3.new(0, 0, 8),
 		Turn = Vector3.new(3, 0, 0),
+		Gestures = { "Down", "Up", "Down" },
 	},
 	{
 		Id = "QuadTwist",
@@ -91,6 +101,7 @@ local Tricks: { Trick } = {
 		Height = 16,
 		Travel = Vector3.new(0, 0, 8),
 		Turn = Vector3.new(1, 4, 0),
+		Gestures = { "Left", "Right", "Left" },
 	},
 	{
 		Id = "TripleTriple",
@@ -101,6 +112,7 @@ local Tricks: { Trick } = {
 		Height = 24,
 		Travel = Vector3.new(0, 0, 10),
 		Turn = Vector3.new(3, 3, 0),
+		Gestures = { "Up", "Right", "Down" },
 	},
 	{
 		Id = "SugarRushSupernova",
@@ -111,6 +123,7 @@ local Tricks: { Trick } = {
 		Height = 65,
 		Travel = Vector3.new(0, 0, 12),
 		Turn = Vector3.new(9, 12, 0),
+		Gestures = { "Up", "Right", "Down", "Left" },
 		Effects = true,
 	},
 }

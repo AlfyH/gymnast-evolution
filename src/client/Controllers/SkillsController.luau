@@ -1,4 +1,5 @@
 -- Skills index: a panel listing every skill with its counter, and a message when one is learnt.
+-- Learnt skills show what to swipe instead of the counter.
 -- Opened with the Skills button or the K key.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -7,6 +8,7 @@ local UserInputService = game:GetService("UserInputService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = Shared:WaitForChild("Config")
 local Tricks = require(Config:WaitForChild("Tricks"))
+local Gestures = require(Shared:WaitForChild("Gestures"))
 local Skills = require(Shared:WaitForChild("Skills"))
 local skillLearnt = Shared:WaitForChild("Remotes"):WaitForChild("SkillLearnt") :: RemoteEvent
 
@@ -88,6 +90,14 @@ local function createPanel(gui: ScreenGui): (Frame, ScrollingFrame, TextButton)
 	return panel, list, closeButton
 end
 
+local function getSwipes(trick: Tricks.Trick): string
+	local icons = {}
+	for index, gesture in trick.Gestures do
+		icons[index] = Gestures.ICONS[gesture]
+	end
+	return table.concat(icons, " ")
+end
+
 -- Creates one skill's row and returns a function that updates it.
 local function createRow(list: Instance, index: number, trick: Tricks.Trick): () -> ()
 	local row = Instance.new("Frame")
@@ -110,8 +120,9 @@ local function createRow(list: Instance, index: number, trick: Tricks.Trick): ()
 
 	return function()
 		local reps = Skills.getReps(Players.LocalPlayer, trick.Id)
-		progress.Text = stars(reps, Skills.REPS_TO_LEARN)
-		status.Text = if Skills.isLearnt(Players.LocalPlayer, trick.Id) then "✅" else ""
+		local isLearnt = Skills.isLearnt(Players.LocalPlayer, trick.Id)
+		progress.Text = if isLearnt then getSwipes(trick) else stars(reps, Skills.REPS_TO_LEARN)
+		status.Text = if isLearnt then "✅" else ""
 	end
 end
 

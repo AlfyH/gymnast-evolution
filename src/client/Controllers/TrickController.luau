@@ -73,11 +73,12 @@ local function blendFromLast(motion: Motion)
 end
 
 -- How far through falling over the character is, from 0 to 1, or nil if they aren't. They fall
--- from touching down until the end of the trick plus the seconds in "TrickFalls".
+-- from touching down until the end of the trick plus the seconds in "TrickFalls". The server clears
+-- that once they have done every swipe, but GestureController marks it in "TrickSaved" sooner.
 local function getFallTime(character: Model, trick: Tricks.Trick): number?
 	local fallSeconds = character:GetAttribute("TrickFalls") :: number?
 	local startTime = character:GetAttribute("TrickStart") :: number?
-	if not fallSeconds or not startTime then
+	if not fallSeconds or not startTime or character:GetAttribute("TrickSaved") == startTime then
 		return nil
 	end
 	local touchdown = trick.Seconds * TrickAnimations.getLanding(trick.Id)

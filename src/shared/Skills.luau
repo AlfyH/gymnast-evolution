@@ -1,4 +1,4 @@
--- Skill progress: how many times a player has done each trick in its track section.
+-- Skill progress: how many times a player has landed each trick in its track section.
 -- Stored as attributes on the player. Only the server changes them; clients read them.
 local Tricks = require(script.Parent:WaitForChild("Config"):WaitForChild("Tricks"))
 

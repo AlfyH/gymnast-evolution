@@ -283,6 +283,11 @@ function TrickAnimations.sample(trickId: string, time: number): (Pose, number)
 	return pose, math.clamp(flight, 0, 1)
 end
 
+-- When a trick's feet leave the floor, from 0 to 1.
+function TrickAnimations.getTakeoff(trickId: string): number
+	return (animations[trickId] or DEFAULT).Takeoff
+end
+
 -- When a trick's feet touch down, from 0 to 1.
 function TrickAnimations.getLanding(trickId: string): number
 	return (animations[trickId] or DEFAULT).Landing

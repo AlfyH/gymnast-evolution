@@ -1,5 +1,6 @@
 -- Lobby: show time. Every few minutes, everyone on the freestyle mat has a minute to earn points.
--- Doing different things earns the most, as repeats are worth less each time. Then copies of
+-- Doing different things earns the most, as repeats are worth less each time. Harder tricks and long
+-- combos multiply what each landing is worth. Then copies of
 -- the top three cheer on the podium, and everyone who joined in wins something.
 -- Clients follow it from attributes on Workspace: "ShowNextAt" while waiting for the
 -- next one, "ShowStartsAt" just before it, and "ShowEndsAt" during it.
@@ -13,7 +14,9 @@ local Passes = require(ReplicatedStorage.Shared.Passes)
 local Landings = require(script.Parent.Parent.Landings)
 local PodiumWinners = require(script.Parent.Parent.PodiumWinners)
 local Shared = ReplicatedStorage.Shared
+local Combos = require(Shared.Combos)
 local TrickFloor = require(Shared.TrickFloor)
+local Tricks = require(Shared.Config.Tricks)
 
 local SECONDS_BETWEEN = 240
 local WARNING_SECONDS = 10
@@ -21,6 +24,9 @@ local SHOW_SECONDS = 60
 local FINISH_SECONDS = 3 -- for the last tricks to land before the podium
 local POINTS = { 10, 5, 3, 2 } -- for the first time doing something, the second, and so on
 local LEAST_POINTS = 1
+local EXTRA_PER_SECTION = 0.2 -- each track section further along a trick is from adds this much
+local EXTRA_PER_COMBO = 0.25 -- and so does each trick in a combo, from the one that makes it a combo
+local MOST_COMBO_EXTRA = 2
 local CHEER_POINTS = 1 -- for everyone taking part, each time someone on a bench cheers
 local PRIZE_PAYOUTS = { 5, 3, 2 } -- times the player's best section (see getBestPayout), by place
 local JOINING_PAYOUTS = 1
@@ -38,7 +44,19 @@ local function addPoints(player: Player, score: Score, points: number)
 	player:SetAttribute("ShowPoints", score.points)
 end
 
-local function onLanded(player: Player, name: string, position: Vector3)
+-- What to multiply a landing's points by, for how hard it is and the combo it is part of.
+local function getBonus(name: string, combo: number): number
+	local difficulty = 1
+	for _, trick in Tricks do
+		if trick.Id == name then
+			difficulty += (trick.Section - 1) * EXTRA_PER_SECTION
+		end
+	end
+	local extraTricks = math.max(combo - Combos.SHORTEST + 1, 0)
+	return difficulty * (1 + math.min(extraTricks * EXTRA_PER_COMBO, MOST_COMBO_EXTRA))
+end
+
+local function onLanded(player: Player, name: string, position: Vector3, combo: number)
 	local floor = TrickFloor.find(position)
 	if not isOn or not floor or not TrickFloor.isFreestyle(floor) then
 		return
@@ -51,7 +69,8 @@ local function onLanded(player: Player, name: string, position: Vector3)
 	local times = (score.times[name] or 0) + 1
 	score.times[name] = times
 	score.reachedAt = os.clock() -- cheers don't change this, so they can't decide a tie
-	addPoints(player, score, POINTS[times] or LEAST_POINTS)
+	local points = POINTS[times] or LEAST_POINTS
+	addPoints(player, score, math.round(points * getBonus(name, combo)))
 end
 
 -- Someone on a bench cheered.
