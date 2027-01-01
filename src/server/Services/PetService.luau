@@ -5,7 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local DataService = require(script.Parent.DataService)
 local Shared = ReplicatedStorage.Shared
-local LionPet = require(Shared.Config.LionPet)
+local UnicornPet = require(Shared.Config.UnicornPet)
 local Passes = require(Shared.Passes)
 local Pets = require(Shared.Config.Pets)
 
@@ -16,14 +16,14 @@ function PetService.getMultiplier(player: Player): number
 	local pet = Pets[DataService.getTier(player, "Pet")]
 	return math.max(
 		if pet then pet.Multiplier else 1,
-		if Passes.owns(player, "LionPet") then LionPet.Multiplier else 1
+		if Passes.owns(player, "UnicornPet") then UnicornPet.Multiplier else 1
 	)
 end
 
--- Only one pet follows at a time, so the others stay home while the lion is out.
+-- Only one pet follows at a time, so the others stay home while the unicorn is out.
 local function watchPlayer(player: Player)
-	Passes.onChange(player, "LionPet", function()
-		if Passes.isUsing(player, "LionPet") then
+	Passes.onChange(player, "UnicornPet", function()
+		if Passes.isUsing(player, "UnicornPet") then
 			DataService.useTier(player, "Pet", 0)
 		end
 	end)
@@ -50,9 +50,9 @@ function PetService.start()
 		if
 			pet
 			and player:GetAttribute("PetInUse") == tier
-			and Passes.isUsing(player, "LionPet")
+			and Passes.isUsing(player, "UnicornPet")
 		then
-			DataService.setPassOff(player, "LionPet", true)
+			DataService.setPassOff(player, "UnicornPet", true)
 		end
 	end)
 end

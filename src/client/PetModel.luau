@@ -10,6 +10,12 @@ local DARK = Color3.fromRGB(45, 32, 45)
 local BEAK = Color3.fromRGB(255, 165, 50)
 local GOLD = Color3.fromRGB(255, 215, 90)
 local CHEEK = Color3.fromRGB(250, 145, 165)
+local SHOULDER = Vector3.new(0.5, 1.05, 0.25) -- where big wings join on
+local FLAP_ANGLE = math.rad(24)
+local FLAPS_PER_SECOND = 1.6
+local ORB_TURN_SPEED = 1.8 -- radians per second
+local RIBBON_STRIPES = 6
+local RIBBON_HEIGHT = 1.1 -- as a part of the body's size
 local HEAD = Vector3.new(0, 1.75, -0.45) -- middle of the head
 
 export type Piece = {
@@ -18,6 +24,8 @@ export type Piece = {
 	color: Color3,
 	isBall: boolean,
 	isBody: boolean, -- changes color on rainbow pets
+	wingSide: number?, -- flaps; -1 or 1 for which side it is on
+	isOrb: boolean?, -- circles the pet
 }
 
 local PetModel = {}
@@ -45,7 +53,7 @@ function PetModel.getPieces(pet: Pets.Pet): { Piece }
 	ball(1.45, HEAD.X, HEAD.Y, HEAD.Z, pet.Color)
 	for _, side in { -1, 1 } do
 		for _, z in { -0.2, 0.5 } do
-			ball(0.42, side * 0.38, 0.21, z, pet.Color)
+			ball(0.42, side * 0.38, 0.21, z, pet.Hooves or pet.Color)
 		end
 
 		if pet.Patches then
@@ -77,6 +85,17 @@ function PetModel.getPieces(pet: Pets.Pet): { Piece }
 				then Vector3.new(0.16, 0.8, 0.5)
 				else Vector3.new(0.14, 1.1, 0.7)
 			add(size, CFrame.new(side * 0.78, 0.95, 0.25) * tilt, pet.Wings)
+		end
+		if pet.RainbowWings then
+			for feather = 0, 3 do
+				local lean = math.rad(side * -(25 + feather * 22))
+				local length = 1.5 - feather * 0.2
+				local root = CFrame.new(side * SHOULDER.X, SHOULDER.Y, SHOULDER.Z + feather * 0.07)
+				local place = root * CFrame.Angles(0, 0, lean) * CFrame.new(0, length / 2, 0)
+				local color = Color3.fromHSV((0.92 + feather * 0.2) % 1, 0.45, 1)
+				add(Vector3.new(0.42, length, 0.12), place, color)
+				pieces[#pieces].wingSide = side
+			end
 		end
 	end
 
@@ -128,15 +147,86 @@ function PetModel.getPieces(pet: Pets.Pet): { Piece }
 		ball(0.5, 0, 1.35, 1.2, if pet.Mane then Color3.fromHSV(0.55, 0.45, 1) else pet.Color)
 		ball(0.36, 0, 1.65, 1.3, if pet.Mane then GOLD else pet.Accent)
 	end
+	local orbs = pet.Orbs or 0
+	for orb = 1, orbs do
+		local turned = CFrame.Angles(0, orb / orbs * 2 * math.pi, 0)
+		local place = turned * CFrame.new(0, if orb % 2 == 0 then 0.9 else 1.5, -1.5)
+		add(Vector3.one * 0.3, place, Color3.fromHSV(orb / orbs, 0.5, 1), true)
+		pieces[#pieces].isOrb = true
+	end
+
+	local scale = pet.Scale or 1
+	for _, piece in pieces do
+		piece.size *= scale
+		piece.offset = piece.offset.Rotation + piece.offset.Position * scale
+	end
 	return pieces
 end
 
--- Returns the parts and where each goes, for moving them together.
-function PetModel.create(pet: Pets.Pet, parent: Instance): (Model, { BasePart }, { CFrame })
+-- Where a piece is at a time, compared with the pet, for the ones that move by themselves.
+function PetModel.getOffset(pet: Pets.Pet, piece: Piece, time: number): CFrame
+	local side = piece.wingSide
+	if side then
+		local joint = SHOULDER * (pet.Scale or 1)
+		local hinge = CFrame.new(side * joint.X, joint.Y, joint.Z)
+		local flap = math.sin(time * FLAPS_PER_SECOND * 2 * math.pi) * FLAP_ANGLE
+		return hinge * CFrame.Angles(0, 0, side * flap) * hinge:Inverse() * piece.offset
+	elseif piece.isOrb then
+		return CFrame.Angles(0, time * ORB_TURN_SPEED, 0) * piece.offset
+	end
+	return piece.offset
+end
+
+-- Stripes side by side, each left behind by a pair of points on the back of the body.
+local function addRibbon(body: BasePart)
+	local stripe = body.Size.Y * RIBBON_HEIGHT / RIBBON_STRIPES
+	local function addPoint(index: number): Attachment
+		local point = Instance.new("Attachment")
+		point.Position = Vector3.new(0, (RIBBON_STRIPES / 2 - index) * stripe, body.Size.Z / 2)
+		point.Parent = body
+		return point
+	end
+	local top = addPoint(0)
+	for index = 1, RIBBON_STRIPES do
+		local bottom = addPoint(index)
+		local trail = Instance.new("Trail")
+		trail.Attachment0 = top
+		trail.Attachment1 = bottom
+		trail.Color = ColorSequence.new(Color3.fromHSV((index - 1) / RIBBON_STRIPES, 0.5, 1))
+		trail.Transparency = NumberSequence.new(0.2, 1)
+		trail.LightEmission = 0
+		trail.Lifetime = 0.9
+		trail.MaxLength = 14
+		trail.Parent = body
+		top = bottom
+	end
+end
+
+-- Floats off the pet and hangs in the air, so it leaves a trail behind when it moves.
+local function addSparkles(body: BasePart)
+	local colors = {}
+	for step = 0, 5 do
+		colors[step + 1] = ColorSequenceKeypoint.new(step / 5, Color3.fromHSV(step / 6, 0.55, 1))
+	end
+	local sparkles = Instance.new("ParticleEmitter")
+	sparkles.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+	sparkles.Color = ColorSequence.new(colors)
+	sparkles.LightEmission = 0
+	sparkles.Size = NumberSequence.new(0.45, 0)
+	sparkles.Lifetime = NumberRange.new(0.8, 1.4)
+	sparkles.Rate = 9
+	sparkles.Speed = NumberRange.new(0.3, 1)
+	sparkles.SpreadAngle = Vector2.new(180, 180)
+	sparkles.Parent = body
+end
+
+-- Returns the parts and the piece each was made from, for moving them together.
+function PetModel.create(pet: Pets.Pet, parent: Instance): (Model, { BasePart }, { Piece })
 	local model = Instance.new("Model")
 	model.Name = pet.Name
-	local parts, offsets = {}, {}
-	for index, piece in PetModel.getPieces(pet) do
+	local parts = {}
+	local pieces = PetModel.getPieces(pet)
+	for index, piece in pieces do
 		local part = Instance.new("Part")
 		part.Shape = if piece.isBall then Enum.PartType.Ball else Enum.PartType.Block
 		part.Size = piece.size
@@ -151,10 +241,15 @@ function PetModel.create(pet: Pets.Pet, parent: Instance): (Model, { BasePart },
 		end
 		part.Parent = model
 		parts[index] = part
-		offsets[index] = piece.offset
+	end
+	if pet.Sparkles then
+		addSparkles(parts[1])
+	end
+	if pet.Ribbon then
+		addRibbon(parts[1])
 	end
 	model.Parent = parent
-	return model, parts, offsets
+	return model, parts, pieces
 end
 
 return PetModel

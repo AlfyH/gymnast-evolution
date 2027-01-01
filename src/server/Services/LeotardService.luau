@@ -5,7 +5,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local DataService = require(script.Parent.DataService)
-local LeotardStyle = require(script.Parent.Parent.LeotardStyle)
+local LeotardStyle = require(ReplicatedStorage.Shared.LeotardStyle)
 local Leotards = require(ReplicatedStorage.Shared.Config.Leotards)
 local Passes = require(ReplicatedStorage.Shared.Passes)
 local VipLeotard = require(ReplicatedStorage.Shared.Config.VipLeotard)

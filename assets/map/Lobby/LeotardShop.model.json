@@ -46,6 +46,50 @@
    }
   },
   {
+   "Name": "SideRoomFloor",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     50,
+     1,
+     12
+    ],
+    "Color": [
+     0.82,
+     0.74,
+     0.69
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -72,
+       0.25,
+       -29
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
    "Name": "BackWall",
    "ClassName": "Part",
    "Properties": {
@@ -87,47 +131,7 @@
       ]
      }
     }
-   },
-   "Children": [
-    {
-     "Name": "Title",
-     "ClassName": "SurfaceGui",
-     "Properties": {
-      "Face": "Right",
-      "SizingMode": "PixelsPerStud",
-      "PixelsPerStud": 30
-     },
-     "Children": [
-      {
-       "Name": "Text",
-       "ClassName": "TextLabel",
-       "Properties": {
-        "Size": {
-         "UDim2": [
-          [
-           1,
-           0
-          ],
-          [
-           0.25,
-           0
-          ]
-         ]
-        },
-        "BackgroundTransparency": 1,
-        "Text": "THE BEST OF THE BEST",
-        "TextColor3": [
-         1,
-         1,
-         1
-        ],
-        "Font": "GothamBold",
-        "TextSize": 100
-       }
-      }
-     ]
-    }
-   ]
+   }
   },
   {
    "Name": "Bronze",

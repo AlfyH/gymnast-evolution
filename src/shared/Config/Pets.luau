@@ -16,6 +16,13 @@ export type Pet = {
 	Mane: boolean?, -- rainbow colored, down the back of the head
 	LionMane: boolean?, -- rainbow colored, all around the face
 	Wings: Color3?,
+	RainbowWings: boolean?, -- bigger feathered ones that flap
+	Hooves: Color3?, -- paws are the same as the body if left out
+	Sparkles: boolean?, -- leaves colorful sparkles behind it
+	Ribbon: boolean?, -- a rainbow streams out behind it
+	Orbs: number?, -- little balls circling it
+	Flips: boolean?, -- does a flip whenever its owner does a trick
+	Scale: number?, -- how big it is, compared with the others
 	Spikes: Color3?, -- along the back
 	Rainbow: boolean?, -- body color cycles through the rainbow
 }
@@ -76,16 +83,16 @@ local Pets: { Pet } = {
 		Tail = "Short",
 	},
 	{
-		Name = "Sprinkles the Unicorn",
-		Icon = "🦄",
+		Name = "Sunny the Rainbow Lion",
+		Icon = "🦁",
 		Cost = 60000,
 		Multiplier = 8,
-		Color = Color3.fromRGB(255, 245, 255),
-		Accent = Color3.fromRGB(255, 200, 230),
-		Ears = "Pointy",
-		Horn = true,
-		Mane = true,
-		Tail = "Bushy",
+		Color = Color3.fromRGB(255, 196, 92),
+		Accent = Color3.fromRGB(255, 238, 205),
+		Ears = "Round",
+		Tail = "Long",
+		LionMane = true,
+		Wings = Color3.fromRGB(255, 150, 200),
 	},
 	{
 		Name = "Jellybean the Dragon",

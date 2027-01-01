@@ -15,6 +15,7 @@ local RobuxShop = require(Shared:WaitForChild("Config"):WaitForChild("RobuxShop"
 local Remotes = Shared:WaitForChild("Remotes")
 local usePass = Remotes:WaitForChild("UsePass") :: RemoteEvent
 local testPurchase = Remotes:WaitForChild("TestPurchase") :: RemoteEvent
+local ProductDisplay = require(script.Parent.Parent:WaitForChild("ProductDisplay"))
 local SideBar = require(script.Parent.Parent:WaitForChild("SideBar"))
 local StoreWindow = require(script.Parent.Parent:WaitForChild("StoreWindow"))
 local Theme = require(script.Parent.Parent:WaitForChild("Theme"))
@@ -24,6 +25,7 @@ local RETRY_SECONDS = 5
 local CIRCLE_TAG = "RobuxCircle"
 local HOLD_SECONDS = 1.2 -- standing still on a circle for this long, so that walking over it is safe
 local CIRCLE_REACH = 6 -- how far above a circle still counts as being on it
+local PRODUCT_HEIGHT = 7.9 -- where the feet of a real product go, just over the words
 local SIGN_HEIGHT = 7 -- how far above a circle the middle of its sign floats
 local FILL_COLOR = Color3.fromRGB(255, 240, 200)
 
@@ -173,7 +175,12 @@ local function addSign(player: Player, circle: BasePart, offer: Offer)
 		return label
 	end
 	local item = offer.item
-	addLine(0, 0.36, item.Icon, Theme.TEXT)
+	if ProductDisplay.has(item.Key) then
+		local feet = circle.Position + Vector3.yAxis * PRODUCT_HEIGHT
+		ProductDisplay.show(item.Key, feet, circle)
+	else
+		addLine(0, 0.36, item.Icon, Theme.TEXT)
+	end
 	addLine(0.36, 0.25, item.SignTitle, Theme.YELLOW)
 	addLine(0.61, 0.16, item.SignText, Theme.TEXT)
 	local price = addLine(0.78, 0.22, "", Theme.TEXT)

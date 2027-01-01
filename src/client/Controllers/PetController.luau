@@ -7,14 +7,14 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Pets = require(Shared:WaitForChild("Config"):WaitForChild("Pets"))
-local LionPet = require(Shared:WaitForChild("Config"):WaitForChild("LionPet"))
+local UnicornPet = require(Shared:WaitForChild("Config"):WaitForChild("UnicornPet"))
 local Passes = require(Shared:WaitForChild("Passes"))
 local choosePet = Shared:WaitForChild("Remotes"):WaitForChild("ChoosePet") :: RemoteEvent
 
 local PetModel = require(script.Parent.Parent:WaitForChild("PetModel"))
 local StoreWindow = require(script.Parent.Parent:WaitForChild("StoreWindow"))
 
-local PLACE = CFrame.new(3, 0, 2.5) -- beside and a little behind the owner
+local PLACE = Vector3.new(3, 0, 2.5) -- beside and a little behind the owner; further for big pets
 local FOLLOW_SPEED = 7 -- higher keeps up more closely
 local TURN_SPEED = 10
 local TELEPORT_DISTANCE = 40 -- further behind than this, it appears beside its owner
@@ -22,15 +22,17 @@ local MOVING_SPEED = 2 -- studs per second
 local HOPS_PER_SECOND = 3
 local HOP_HEIGHT = 0.6
 local EXCITED_HEIGHT = 1.4 -- while its owner does a trick
+local FLIP_HEIGHT = 3
+local FLIP_MIDDLE = 1.1 -- how high up the pet it turns around
 local GROUND_ABOVE = 3 -- where to start looking for the ground, above the owner's middle
 local GROUND_BELOW = 30
-local LION_TIER = -1 -- stands for the lion, which isn't in Config.Pets
+local UNICORN_TIER = -1 -- stands for the unicorn, which isn't in Config.Pets
 
 type Follower = {
 	tier: number,
 	model: Model,
 	parts: { BasePart },
-	offsets: { CFrame },
+	pieces: { PetModel.Piece },
 	position: Vector3?, -- on the ground; nil until it has been placed
 	yaw: number,
 }
@@ -62,12 +64,24 @@ local function getYaw(direction: Vector3): number
 	return math.atan2(-direction.X, -direction.Z)
 end
 
+-- How far through its trick a character is, from 0 to 1.
+local function getTrickProgress(character: Instance): number?
+	local start = character:GetAttribute("TrickStart") :: number?
+	local seconds = character:GetAttribute("TrickSeconds") :: number?
+	if not start or not seconds then
+		return nil
+	end
+	return math.clamp((Workspace:GetServerTimeNow() - start) / seconds, 0, 1)
+end
+
 local function update(player: Player, deltaTime: number, characters: { Instance })
-	local isLion = Passes.isUsing(player, "LionPet")
-	local tier = if isLion then LION_TIER else (player:GetAttribute("PetInUse") :: number?) or 0
+	local isUnicorn = Passes.isUsing(player, "UnicornPet")
+	local tier = if isUnicorn
+		then UNICORN_TIER
+		else (player:GetAttribute("PetInUse") :: number?) or 0
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
-	local pet = if isLion then LionPet else Pets[tier]
+	local pet = if isUnicorn then UnicornPet else Pets[tier]
 	if not pet or not character or not root or not root:IsA("BasePart") then
 		remove(player)
 		return
@@ -77,12 +91,12 @@ local function update(player: Player, deltaTime: number, characters: { Instance 
 	if not follower or follower.tier ~= tier then
 		local last = follower
 		remove(player)
-		local model, parts, offsets = PetModel.create(pet, folder)
+		local model, parts, pieces = PetModel.create(pet, folder)
 		follower = {
 			tier = tier,
 			model = model,
 			parts = parts,
-			offsets = offsets,
+			pieces = pieces,
 			position = last and last.position,
 			yaw = if last then last.yaw else 0,
 		}
@@ -93,7 +107,8 @@ local function update(player: Player, deltaTime: number, characters: { Instance 
 	local landing = character:GetAttribute("TrickTo") :: CFrame?
 	local owner = landing or root.CFrame
 	local ownerYaw = getYaw(owner.LookVector)
-	local target = (CFrame.new(owner.Position) * CFrame.Angles(0, ownerYaw, 0) * PLACE).Position
+	local place = PLACE * (pet.Scale or 1)
+	local target = (CFrame.new(owner.Position) * CFrame.Angles(0, ownerYaw, 0)) * place
 	local ground = findGround(target, characters)
 	local last = follower.position
 	if not ground then
@@ -115,9 +130,20 @@ local function update(player: Player, deltaTime: number, characters: { Instance 
 	local height = if landing then EXCITED_HEIGHT elseif isMoving then HOP_HEIGHT else 0
 	local hop = math.abs(math.sin(os.clock() * HOPS_PER_SECOND * math.pi)) * height
 	local base = CFrame.new(position + Vector3.yAxis * hop) * CFrame.Angles(0, follower.yaw, 0)
+	local progress = if pet.Flips then getTrickProgress(character) else nil
+	if progress then
+		local rise = Vector3.yAxis * math.sin(progress * math.pi) * FLIP_HEIGHT
+		local middle = CFrame.new(0, FLIP_MIDDLE * (pet.Scale or 1), 0)
+		local flip = progress * progress * (3 - 2 * progress) * 2 * math.pi
+		base = CFrame.new(position + rise)
+			* CFrame.Angles(0, follower.yaw, 0)
+			* middle
+			* CFrame.Angles(flip, 0, 0)
+			* middle:Inverse()
+	end
 	local places = {}
-	for index, offset in follower.offsets do
-		places[index] = base * offset
+	for index, piece in follower.pieces do
+		places[index] = base * PetModel.getOffset(pet, piece, os.clock())
 	end
 	Workspace:BulkMoveTo(follower.parts, places, Enum.BulkMoveMode.FireCFrameChanged)
 end

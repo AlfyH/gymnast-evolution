@@ -2,7 +2,9 @@
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local Leotards = require(ReplicatedStorage.Shared.Config.Leotards)
+local Leotards = require(
+	ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"):WaitForChild("Leotards")
+)
 
 local EFFECT_NAME = "LeotardEffect"
 local RAINBOW_TAG = "RainbowLeotard" -- animated by RainbowController
