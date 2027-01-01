@@ -1,4 +1,5 @@
--- The crowd: fans near a player jump and cheer when that player learns a new skill.
+-- The crowd: fans near a player jump and cheer when that player learns a new skill. They also jump,
+-- without the noise, for landings in the training sections (see SectionController).
 -- Fans are models tagged "CheerFan".
 local CollectionService = game:GetService("CollectionService")
 local Debris = game:GetService("Debris")
@@ -33,12 +34,13 @@ type Cheer = { home: CFrame, startTime: number, offset: number }
 local CrowdController = {}
 local cheering: { [Model]: Cheer } = {}
 
-local function startFans(position: Vector3)
+-- Sets off the fans within a distance of a landing.
+function CrowdController.jump(position: Vector3, distance: number)
 	for _, fan in CollectionService:GetTagged(FAN_TAG) do
 		if fan:IsA("Model") then
 			local current = cheering[fan]
 			local home = if current then current.home else fan:GetPivot()
-			if (home.Position - position).Magnitude <= CHEER_DISTANCE then
+			if (home.Position - position).Magnitude <= distance then
 				-- Each fan jumps in its own time, rather than all together.
 				local offset = if current then current.offset else math.random()
 				cheering[fan] = { home = home, startTime = os.clock(), offset = offset }
@@ -105,7 +107,7 @@ end
 
 function CrowdController.start()
 	skillLearnt.OnClientEvent:Connect(function(_, _, position: Vector3)
-		startFans(position)
+		CrowdController.jump(position, CHEER_DISTANCE)
 		celebrate(position)
 	end)
 	RunService.Heartbeat:Connect(updateFans)

@@ -12,6 +12,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Skills = require(Shared:WaitForChild("Skills"))
 local TrickFloor = require(Shared:WaitForChild("TrickFloor"))
 local Tricks = require(Shared:WaitForChild("Config"):WaitForChild("Tricks"))
+local ActionHint = require(script.Parent.Parent:WaitForChild("ActionHint"))
 local Theme = require(script.Parent.Parent:WaitForChild("Theme"))
 local SideBar = require(script.Parent.Parent:WaitForChild("SideBar"))
 local SkillWheel = require(script.Parent.Parent:WaitForChild("SkillWheel"))
@@ -81,6 +82,8 @@ function FreestyleController.start()
 	gui.Parent = player:WaitForChild("PlayerGui")
 	local title = Theme.createBanner(gui, "Title", 10, 24)
 
+	-- Only for computers, as touch screens have the button.
+	local keyHint = ActionHint.create(gui, "", "Hold E for skills!")
 	local touchButton = createTouchButton(gui)
 	local hold: Hold? = nil
 	local lastTrickId: string? = nil
@@ -116,18 +119,18 @@ function FreestyleController.start()
 		return learnt
 	end
 
-	-- Shows the skills coming next, or how to play for beginners.
+	-- Shows the skills coming next, or how to play for beginners. On a computer, the key hint does that
+	-- once they have a skill to do.
 	local function updateTitle()
+		local needsHelp = ActionHint.isTouchOnly() or #getLearnt() == 0
 		title.Visible = player:GetAttribute("NextTricks") ~= nil
-			or (isOnMat and Skills.isBeginner(player))
+			or (isOnMat and needsHelp and Skills.isBeginner(player))
 		if player:GetAttribute("NextTricks") then
 			title.Text = player:GetAttribute("NextTricks") :: string
 		elseif #getLearnt() == 0 then
 			title.Text = "🔒 🤸 ⭐⭐⭐"
-		elseif UserInputService.TouchEnabled and not UserInputService.MouseEnabled then
-			title.Text = "👆 ➡️ 🤸"
 		else
-			title.Text = "👆 E ➡️ 🤸"
+			title.Text = "👆 ➡️ 🤸"
 		end
 	end
 
@@ -193,7 +196,18 @@ function FreestyleController.start()
 	player.AttributeChanged:Connect(updateTitle)
 	updateTitle()
 
+	-- Shows everywhere outside the track once they have a skill to do. Hidden while E would do something
+	-- else, and during a skill, so that it doesn't cover anything.
+	local function updateKeyHint()
+		keyHint.Visible = not ActionHint.isTouchOnly()
+			and not hold
+			and not isDoingTrick()
+			and next(prompts) == nil
+			and #getLearnt() > 0
+	end
+
 	RunService.Heartbeat:Connect(function()
+		updateKeyHint()
 		-- Keep showing during a trick, as the body may rise well above the mat.
 		if isDoingTrick() then
 			return

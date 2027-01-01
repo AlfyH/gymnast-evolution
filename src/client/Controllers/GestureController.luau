@@ -11,11 +11,11 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Combos = require(Shared:WaitForChild("Combos"))
 local Gestures = require(Shared:WaitForChild("Gestures"))
-local Skills = require(Shared:WaitForChild("Skills"))
 local Tricks = require(Shared:WaitForChild("Config"):WaitForChild("Tricks"))
 local trickGesture = Shared:WaitForChild("Remotes"):WaitForChild("TrickGesture") :: RemoteEvent
 
 local Client = script.Parent.Parent
+local ActionHint = require(script.Parent.Parent:WaitForChild("ActionHint"))
 local Theme = require(Client:WaitForChild("Theme"))
 local TrickAnimations = require(Client:WaitForChild("TrickAnimations"))
 
@@ -138,7 +138,7 @@ local function createCard(row: Frame, index: number, gesture: Gestures.Gesture):
 	return card
 end
 
--- A big hand that slides across the arrow the way to swipe, over and over, for beginners.
+-- A big hand that slides across the arrow the way to swipe, over and over.
 local function addHand(card: TextLabel, gesture: Gestures.Gesture)
 	local slide = DIRECTIONS[gesture] * HAND_SLIDE / 2
 	local hand = Instance.new("TextLabel")
@@ -158,12 +158,11 @@ local function addHand(card: TextLabel, gesture: Gestures.Gesture)
 	TweenService:Create(hand, fade, { TextTransparency = 1 }):Play()
 end
 
--- The words under the arrows, for beginners who can read.
+-- The words under the arrows, for those who can read.
 local function createHint(row: Frame): TextLabel
 	local hint = Theme.createBanner(row, "Hint", 0, 18)
 	hint.AnchorPoint = Vector2.new(1, 0) -- grows away from the gymnast
 	hint.Position = UDim2.new(1, 0, 1, 24)
-	hint.Visible = false
 	return hint
 end
 
@@ -177,21 +176,19 @@ local function createCombo(row: Frame): TextLabel
 end
 
 local function getHintText(): string
-	if UserInputService.TouchEnabled and not UserInputService.MouseEnabled then
+	if ActionHint.isTouchOnly() then
 		return "Swipe!"
 	end
 	return "Swipe or press the arrow keys!"
 end
 
 -- Makes the next arrow stand out.
-local function highlightNext(current: Round, withHand: boolean)
+local function highlightNext(current: Round)
 	local card = current.cards[current.done + 1]
 	if card then
 		card.BackgroundColor3 = Theme.PINK
 		Theme.pop(card, 0.7)
-		if withHand then
-			addHand(card, current.gestures[current.done + 1])
-		end
+		addHand(card, current.gestures[current.done + 1])
 	end
 end
 
@@ -202,7 +199,7 @@ local function shake(card: TextLabel)
 	TweenService:Create(card, info, { Rotation = 0 }):Play()
 end
 
-local function onGesture(player: Player, gesture: Gestures.Gesture)
+local function onGesture(gesture: Gestures.Gesture)
 	local current = round
 	if not current or current.done >= #current.gestures then
 		return
@@ -231,7 +228,7 @@ local function onGesture(player: Player, gesture: Gestures.Gesture)
 			end
 		end)
 	else
-		highlightNext(current, Skills.isBeginner(player))
+		highlightNext(current)
 	end
 end
 
@@ -245,7 +242,7 @@ local function placeRow(row: Frame, count: number)
 end
 
 -- The swipes for the trick a character has just started, or nil if it doesn't need any.
-local function createRound(player: Player, character: Model, row: Frame): Round?
+local function createRound(character: Model, row: Frame): Round?
 	local startTime = character:GetAttribute("TrickStart") :: number?
 	local seconds = character:GetAttribute("TrickSeconds") :: number?
 	if not startTime or not seconds or not character:GetAttribute("TrickFalls") then
@@ -268,7 +265,7 @@ local function createRound(player: Player, character: Model, row: Frame): Round?
 			done = 0,
 			cards = cards,
 		}
-		highlightNext(new, Skills.isBeginner(player))
+		highlightNext(new)
 		return new
 	end
 	return nil
@@ -288,12 +285,11 @@ function GestureController.start()
 					card:Destroy()
 				end
 			end
-			round = createRound(player, character, row)
+			round = createRound(character, row)
 			local landed = (player:GetAttribute("Combo") :: number?) or 0
 			combo.Text = `🔥 x{landed}`
 			combo.Visible = landed >= Combos.SHORTEST
 			hint.Text = getHintText()
-			hint.Visible = Skills.isBeginner(player)
 			gui.Enabled = round ~= nil
 		end)
 	end
@@ -340,7 +336,7 @@ function GestureController.start()
 		local swipe = getSwipe(Vector2.new(input.Position.X, input.Position.Y) - from)
 		if swipe then
 			held = nil
-			onGesture(player, swipe)
+			onGesture(swipe)
 		end
 	end)
 	UserInputService.InputEnded:Connect(function(input)
@@ -351,7 +347,7 @@ function GestureController.start()
 	UserInputService.InputBegan:Connect(function(input)
 		local gesture = KEYS[input.KeyCode]
 		if gesture and not UserInputService:GetFocusedTextBox() then
-			onGesture(player, gesture)
+			onGesture(gesture)
 		end
 	end)
 end

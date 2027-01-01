@@ -11,6 +11,7 @@ local TrickFloor = require(Shared:WaitForChild("TrickFloor"))
 local Tricks = require(Shared:WaitForChild("Config"):WaitForChild("Tricks"))
 local performTrick = Shared:WaitForChild("Remotes"):WaitForChild("PerformTrick") :: RemoteEvent
 
+local ActionHint = require(script.Parent.Parent:WaitForChild("ActionHint"))
 local BodyPose = require(script.Parent.Parent:WaitForChild("BodyPose"))
 local Theme = require(script.Parent.Parent:WaitForChild("Theme"))
 local TrickAnimations = require(script.Parent.Parent:WaitForChild("TrickAnimations"))
@@ -272,21 +273,19 @@ function TrickController.start()
 	end)
 
 	local title = createTitle(player:WaitForChild("PlayerGui"))
+	local actionHint = ActionHint.create(title.Parent :: Instance, "Tap anywhere!", "Press E!")
 	local currentSection: number? = nil
 
-	-- Beginners are told what to do. After that, only progress towards a new skill is shown.
+	-- Progress towards the section's skill, until it has been learnt.
 	local function refresh()
 		title.Visible = false
-		local isBeginner = Skills.isBeginner(player)
-		local touchOnly = UserInputService.TouchEnabled and not UserInputService.MouseEnabled
-		local action = if not isBeginner then "" elseif touchOnly then "👆  " else "👆 E  "
 		for _, trick in Tricks do
 			if trick.Section ~= currentSection then
 				continue
 			end
 			if not Skills.isLearnt(player, trick.Id) then
 				local reps = Skills.getReps(player, trick.Id)
-				title.Text = `{action}{trick.Icon}  {stars(reps, Skills.REPS_TO_LEARN)}`
+				title.Text = `{trick.Icon}  {stars(reps, Skills.REPS_TO_LEARN)}`
 				title.Visible = true
 			end
 		end
@@ -302,6 +301,10 @@ function TrickController.start()
 		local root = character and character:FindFirstChild("HumanoidRootPart")
 		local floor = if root and root:IsA("BasePart") then TrickFloor.find(root.Position) else nil
 		local section = floor and TrickFloor.getSection(floor)
+		-- Out of the way during a trick, so that it doesn't cover anything.
+		actionHint.Visible = section ~= nil
+			and character ~= nil
+			and character:GetAttribute("TrickStart") == nil
 		if section ~= currentSection then
 			currentSection = section
 			refresh()
