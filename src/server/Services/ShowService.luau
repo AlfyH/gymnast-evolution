@@ -1,10 +1,8 @@
 -- Lobby: show time. Every few minutes, everyone on the freestyle mat has a minute to earn points.
--- Doing different things earns the most, as repeats are worth less each time. Then the top three
--- stand on the podium, and everyone who joined in wins something.
+-- Doing different things earns the most, as repeats are worth less each time. Then copies of
+-- the top three cheer on the podium, and everyone who joined in wins something.
 -- Clients follow it from attributes on Workspace: "ShowNextAt" while waiting for the
 -- next one, "ShowStartsAt" just before it, and "ShowEndsAt" during it.
--- Podium steps are parts tagged "Podium" with a "Place" attribute.
-local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
@@ -13,6 +11,7 @@ local DataService = require(script.Parent.DataService)
 local getBestPayout = require(script.Parent.Parent.getBestPayout)
 local Passes = require(ReplicatedStorage.Shared.Passes)
 local Landings = require(script.Parent.Parent.Landings)
+local PodiumWinners = require(script.Parent.Parent.PodiumWinners)
 local Shared = ReplicatedStorage.Shared
 local TrickFloor = require(Shared.TrickFloor)
 
@@ -92,36 +91,21 @@ local function getRanking(): { Player }
 	return ranking
 end
 
-local function standOnPodium(player: Player, place: number)
-	local character = player.Character
-	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-	local root = humanoid and humanoid.RootPart
-	if not character or not humanoid or not root or humanoid.Health <= 0 then
-		return
-	end
-	-- Leave anyone who is busy, or has gone to the track.
-	if root.Anchored or not TrickFloor.isFreeChoice(root.Position) then
-		return
-	end
-	for _, step in CollectionService:GetTagged("Podium") do
-		if step:IsA("BasePart") and step:GetAttribute("Place") == place then
-			local spot = step.Position + Vector3.yAxis * (step.Size.Y / 2 + 3)
-			humanoid.Sit = false
-			root.AssemblyLinearVelocity = Vector3.zero
-			character:PivotTo(CFrame.lookAlong(spot, Vector3.zAxis)) -- facing the mat
-		end
-	end
-end
-
 local function giveResults()
-	for place, player in getRanking() do
+	local ranking = getRanking()
+	local winners = {}
+	for place = 1, math.min(#ranking, #PRIZE_PAYOUTS) do
+		winners[place] = { player = ranking[place], points = scores[ranking[place]].points }
+	end
+	if #winners > 0 then -- otherwise the last ones stay up
+		PodiumWinners.show(winners)
+	end
+
+	for place, player in ranking do
 		local payouts = PRIZE_PAYOUTS[place] or JOINING_PAYOUTS
 		local least = payouts * Passes.getBoost(player, "DoubleWins")
 		local prize = math.max(math.round(getBestPayout(player) * payouts), least)
 		DataService.addWins(player, prize)
-		if place <= #PRIZE_PAYOUTS then
-			standOnPodium(player, place)
-		end
 		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
 		if root and root:IsA("BasePart") then
 			Shared.Remotes.Celebrate:FireClient(player, root.Position, prize)

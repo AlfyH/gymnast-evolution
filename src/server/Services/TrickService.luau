@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local DataService = require(script.Parent.DataService)
+local getStandingY = require(script.Parent.Parent.getStandingY)
 local getStrengthMultiplier = require(script.Parent.Parent.getStrengthMultiplier)
 local Landings = require(script.Parent.Parent.Landings)
 local OpenGround = require(script.Parent.Parent.OpenGround)
@@ -102,12 +103,6 @@ end
 local function rewardFreeTrick(player: Player, trick: Tricks.Trick, position: Vector3)
 	rewardStrength(player, trick)
 	Landings.fire(player, trick.Id, position)
-end
-
--- How high the middle of the body is when standing on ground at a height.
-local function getStandingY(ground: number, humanoid: Humanoid, root: BasePart): number
-	local legs = if humanoid.RigType == Enum.HumanoidRigType.R15 then humanoid.HipHeight else 2
-	return ground + legs + root.Size.Y / 2
 end
 
 -- Does tricks one after another without stopping, on a gym floor or on open ground. Calls onLanded
