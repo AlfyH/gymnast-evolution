@@ -28,7 +28,7 @@ local SPOTLIGHT_COLORS = {
 	Color3.fromRGB(130, 235, 160),
 }
 local SPOTLIGHT_HEIGHT = 24 -- below the obstacle course
-local OPEN_MIDDLE = -36 -- middle of the mat's open part, from the middle of the whole mat
+local OPEN_MIDDLE = -42 -- middle of the mat's open part, from the middle of the whole mat
 local SPOTLIGHT_BRIGHTNESS = 3
 local SWEEP_SECONDS = 5
 local BADGE_ORDER = 40 -- below wins and strength, above the stars

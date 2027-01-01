@@ -1,4 +1,4 @@
--- Lobby: passively grants strength while a player is on the pull-up bar.
+-- Lobby: passively grants strength while a player is on the pull-up bar, for a few minutes at a time.
 -- Any part tagged "PullUpBar" works as a bar; its long side must be its X axis.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
@@ -138,6 +138,10 @@ local function startTraining(player: Player, bar: BasePart)
 			local amount = BarService.getStrengthForRep(player, count)
 				* getStrengthMultiplier(player)
 			DataService.addStrength(player, amount)
+			if count * TrainingConfig.SecondsPerRep >= TrainingConfig.MaxSeconds then
+				stopTraining(player)
+				return
+			end
 		end
 	end)
 end

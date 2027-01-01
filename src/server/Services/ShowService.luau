@@ -9,6 +9,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local DataService = require(script.Parent.DataService)
+local FameService = require(script.Parent.FameService)
 local getBestPayout = require(script.Parent.Parent.getBestPayout)
 local Passes = require(ReplicatedStorage.Shared.Passes)
 local Landings = require(script.Parent.Parent.Landings)
@@ -121,6 +122,7 @@ local function giveResults()
 	end
 
 	for place, player in ranking do
+		FameService.addShowScore(player, scores[player].points)
 		local payouts = PRIZE_PAYOUTS[place] or JOINING_PAYOUTS
 		local least = payouts * Passes.getBoost(player, "DoubleWins")
 		local prize = math.max(math.round(getBestPayout(player) * payouts), least)

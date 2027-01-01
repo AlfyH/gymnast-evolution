@@ -1,10 +1,10 @@
 -- Lobby: swinging on the bars and rings, and riding the zip lines. Jumping while swinging
--- flies to the next one, or down to the mat from the last. RideController animates it.
+-- flies to the next one, or down to the mat from the last, and waiting too long means falling off. RideController animates it.
 -- Each is a part tagged "Ride", facing the way it swings, with these attributes:
 --   RideName, Kind  "Bar", "Rings" or "Zip"
 --   Length          of the ropes
 --   Next            the RideName to fly to, if any
---   Landing         where to get off; without one, they stay on until the next one is free
+--   Landing         where to get off; without one, they can only go on to the next one
 --   EndPoint        for a zip line, where the hands finish
 -- A part tagged "RidePrompt" with the same RideName is where to stand to get on.
 local CollectionService = game:GetService("CollectionService")
@@ -23,7 +23,8 @@ local PROMPT_DISTANCE = 6
 local FLY_SECONDS = 0.8
 local ZIP_SPEED = 20 -- studs per second
 local MIN_SWING_SECONDS = 0.5 -- before letting go again
-local MAX_SWING_SECONDS = 30 -- then they drop off, so that nobody can block the way
+local MAX_SWING_SECONDS = 2 -- then they lose their grip and fall
+local LATE_SECONDS = 0.2 -- for a jump just in time to get here from their device
 local STRENGTH_PER_MOVE = 2
 local PROMPT_TEXT = { Bar = "🤸 Swing", Rings = "⭕ Swing", Zip = "💨 Zip" }
 local ATTRIBUTES =
@@ -108,9 +109,9 @@ local function hang(player: Player, session: Session, ride: BasePart, from: CFra
 	session.ride = ride
 	session.canLetGo = true
 	session.root.CFrame = RideMotion.getHang(ride.CFrame, length, 0, getScale(session.root))
-	setMotion(session, "Hang", from, ride.CFrame, nil, length)
+	setMotion(session, "Hang", from, ride.CFrame, MAX_SWING_SECONDS, length)
 	local since = session.since
-	task.delay(MAX_SWING_SECONDS, function()
+	task.delay(MAX_SWING_SECONDS + LATE_SECONDS, function()
 		if sessions[player] == session and session.canLetGo and session.since == since then
 			stop(player)
 		end

@@ -1,5 +1,5 @@
 -- Animates everyone on the uneven bars, swinging rings and zip line, and swings the ropes. The local
--- player jumps to let go. See RideService and RideMotion.
+-- player jumps to let go, with a bar that runs down to when they fall off. See RideService and RideMotion.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -11,6 +11,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local RideMotion = require(Shared:WaitForChild("RideMotion"))
 local moveRide = Shared:WaitForChild("Remotes"):WaitForChild("MoveRide") :: RemoteEvent
 local BodyPose = require(script.Parent.Parent:WaitForChild("BodyPose"))
+local Theme = require(script.Parent.Parent:WaitForChild("Theme"))
 
 local ROPE_TAG = "RideSwing"
 local JUMP_SECONDS = 0.3 -- between jumps, as holding the button asks over and over
@@ -108,11 +109,77 @@ local function swingRopes(homes: { [BasePart]: CFrame })
 	end
 end
 
+-- "Jump!" over a bar of the time left, at the bottom of the screen.
+local function createTimer(): (Frame, Frame)
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "RideGui"
+	gui.ResetOnSpawn = false
+
+	local timer = Instance.new("Frame")
+	timer.Name = "Timer"
+	timer.AnchorPoint = Vector2.new(0.5, 1)
+	timer.Position = UDim2.new(0.5, 0, 1, -22)
+	timer.Size = UDim2.fromOffset(220, 58)
+	timer.BackgroundTransparency = 1
+	timer.Visible = false
+
+	local words = Instance.new("TextLabel")
+	words.Size = UDim2.new(1, 0, 0, 34)
+	words.BackgroundTransparency = 1
+	words.Font = Theme.FONT
+	words.TextSize = 30
+	words.TextColor3 = Theme.TEXT
+	words.Text = "⬆️ Jump!"
+	words.Parent = timer
+	local outline = Instance.new("UIStroke")
+	outline.Color = Color3.fromRGB(110, 35, 80) -- dark, to read well over anything
+	outline.Thickness = 2.5
+	outline.Parent = words
+
+	local track = Instance.new("Frame")
+	track.Position = UDim2.new(0, 0, 1, -16)
+	track.Size = UDim2.new(1, 0, 0, 14)
+	track.BackgroundColor3 = Theme.PANEL
+	Theme.addCorner(track)
+	track.Parent = timer
+	local bar = Instance.new("Frame")
+	bar.Size = UDim2.fromScale(1, 1)
+	bar.BackgroundColor3 = Theme.YELLOW
+	bar.BorderSizePixel = 0
+	Theme.addCorner(bar)
+	bar.Parent = track
+
+	timer.Parent = gui
+	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+	return timer, bar
+end
+
+local function updateTimer(timer: Frame, bar: Frame)
+	local character = Players.LocalPlayer.Character
+	local start = character and character:GetAttribute("RideStart") :: number?
+	local seconds = character and character:GetAttribute("RideSeconds") :: number?
+	if
+		not character
+		or not start
+		or not seconds
+		or character:GetAttribute("RideKind") ~= "Hang"
+	then
+		timer.Visible = false
+		return
+	end
+	local left = math.clamp(1 - (Workspace:GetServerTimeNow() - start) / seconds, 0, 1)
+	timer.Visible = true
+	bar.Size = UDim2.fromScale(left, 1)
+	bar.BackgroundColor3 = if left < 0.4 then Theme.PINK else Theme.YELLOW
+end
+
 function RideController.start()
+	local timer, bar = createTimer()
 	local homes: { [BasePart]: CFrame } = {}
 	RunService.PreAnimation:Connect(function()
 		forEachCharacter(moveBody)
 		swingRopes(homes)
+		updateTimer(timer, bar)
 	end)
 	-- After Roblox's own animations have run for this frame, so that these win.
 	RunService.PreSimulation:Connect(function()

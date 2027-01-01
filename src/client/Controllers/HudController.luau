@@ -62,7 +62,7 @@ function HudController.start()
 	RunService.Heartbeat:Connect(function()
 		local character = player.Character
 		hint.Visible = character ~= nil
-			and (character:GetAttribute("PullUpStart") ~= nil or character:GetAttribute("RideKind") == "Hang")
+			and character:GetAttribute("PullUpStart") ~= nil
 			and Skills.isBeginner(player)
 	end)
 

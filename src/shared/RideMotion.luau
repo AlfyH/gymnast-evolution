@@ -2,7 +2,7 @@
 -- everyone's game has put it. Reads the attributes RideService sets on the character:
 --   RideKind     "Hang" from something, "Fly" through the air to somewhere, or "Zip" along a line
 --   RideStart    server time it began
---   RideSeconds  how long it takes, except for hanging
+--   RideSeconds  how long it takes, or for hanging, how long until they fall off
 --   RideFrom     where the body starts
 --   RideTo       where it ends; for hanging, what it swings around, facing forwards
 --   RideLength   for hanging, how long the ropes are

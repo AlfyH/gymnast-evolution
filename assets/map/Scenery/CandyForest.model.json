@@ -550,7 +550,7 @@
         "position": [
          -8.9,
          0.715,
-         187.642
+         212.642
         ],
         "orientation": [
          [
@@ -599,7 +599,7 @@
         "position": [
          -8.9,
          2.553,
-         187.642
+         212.642
         ],
         "orientation": [
          [
@@ -654,7 +654,7 @@
         "position": [
          3.4,
          0.665,
-         187.5
+         212.5
         ],
         "orientation": [
          [
@@ -703,7 +703,7 @@
         "position": [
          3.4,
          2.375,
-         187.5
+         212.5
         ],
         "orientation": [
          [
@@ -758,7 +758,7 @@
         "position": [
          19.8,
          0.737,
-         187.707
+         212.707
         ],
         "orientation": [
          [
@@ -807,7 +807,7 @@
         "position": [
          19.8,
          2.633,
-         187.707
+         212.707
         ],
         "orientation": [
          [
@@ -862,7 +862,7 @@
         "position": [
          32.1,
          0.792,
-         187.863
+         212.863
         ],
         "orientation": [
          [
@@ -911,7 +911,7 @@
         "position": [
          32.1,
          2.828,
-         187.863
+         212.863
         ],
         "orientation": [
          [
@@ -1467,7 +1467,7 @@
         "position": [
          -20.495,
          1.2,
-         194.857
+         219.857
         ],
         "orientation": [
          [
@@ -1515,7 +1515,7 @@
         "position": [
          -20.495,
          3.2,
-         194.857
+         219.857
         ],
         "orientation": [
          [
@@ -1564,7 +1564,7 @@
         "position": [
          -20.495,
          5.2,
-         194.857
+         219.857
         ],
         "orientation": [
          [
@@ -1613,7 +1613,7 @@
         "position": [
          -20.495,
          7.2,
-         194.857
+         219.857
         ],
         "orientation": [
          [
@@ -1662,7 +1662,7 @@
         "position": [
          -20.495,
          9.2,
-         194.857
+         219.857
         ],
         "orientation": [
          [
@@ -1711,7 +1711,7 @@
         "position": [
          -20.495,
          10.8,
-         194.857
+         219.857
         ],
         "orientation": [
          [
@@ -1766,7 +1766,7 @@
         "position": [
          17.557,
          4.718,
-         194.61
+         219.61
         ],
         "orientation": [
          [
@@ -1815,7 +1815,7 @@
         "position": [
          17.557,
          11.847,
-         194.61
+         219.61
         ],
         "orientation": [
          [
@@ -1864,7 +1864,7 @@
         "position": [
          17.557,
          11.847,
-         194.61
+         219.61
         ],
         "orientation": [
          [
@@ -1913,7 +1913,7 @@
         "position": [
          17.557,
          11.847,
-         194.61
+         219.61
         ],
         "orientation": [
          [
@@ -1968,7 +1968,7 @@
         "position": [
          38.871,
          0.795,
-         175.7
+         200.7
         ],
         "orientation": [
          [
@@ -2017,7 +2017,7 @@
         "position": [
          38.644,
          2.839,
-         175.7
+         200.7
         ],
         "orientation": [
          [
@@ -2460,422 +2460,6 @@
    ]
   },
   {
-   "Name": "GumdropBush",
-   "ClassName": "Model",
-   "Children": [
-    {
-     "Name": "Bush",
-     "ClassName": "Part",
-     "Properties": {
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CastShadow": false,
-      "Size": [
-       4.122,
-       4.122,
-       4.122
-      ],
-      "Color": [
-       0.7255,
-       0.5686,
-       0.9216
-      ],
-      "Material": "SmoothPlastic",
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         38.661,
-         0.721,
-         106.0
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      },
-      "Shape": "Ball"
-     }
-    },
-    {
-     "Name": "BushTop",
-     "ClassName": "Part",
-     "Properties": {
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CastShadow": false,
-      "Size": [
-       1.03,
-       1.03,
-       1.03
-      ],
-      "Color": [
-       0.9412,
-       0.5098,
-       0.7059
-      ],
-      "Material": "SmoothPlastic",
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         38.455,
-         2.576,
-         106.0
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      },
-      "Shape": "Ball"
-     }
-    }
-   ]
-  },
-  {
-   "Name": "GumdropBush",
-   "ClassName": "Model",
-   "Children": [
-    {
-     "Name": "Bush",
-     "ClassName": "Part",
-     "Properties": {
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CastShadow": false,
-      "Size": [
-       4.586,
-       4.586,
-       4.586
-      ],
-      "Color": [
-       0.9412,
-       0.5098,
-       0.7059
-      ],
-      "Material": "SmoothPlastic",
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         38.893,
-         0.802,
-         93.7
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      },
-      "Shape": "Ball"
-     }
-    },
-    {
-     "Name": "BushTop",
-     "ClassName": "Part",
-     "Properties": {
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CastShadow": false,
-      "Size": [
-       1.146,
-       1.146,
-       1.146
-      ],
-      "Color": [
-       0.7255,
-       0.5686,
-       0.9216
-      ],
-      "Material": "SmoothPlastic",
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         38.664,
-         2.866,
-         93.7
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      },
-      "Shape": "Ball"
-     }
-    }
-   ]
-  },
-  {
-   "Name": "GumdropBush",
-   "ClassName": "Model",
-   "Children": [
-    {
-     "Name": "Bush",
-     "ClassName": "Part",
-     "Properties": {
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CastShadow": false,
-      "Size": [
-       5.241,
-       5.241,
-       5.241
-      ],
-      "Color": [
-       0.9412,
-       0.8039,
-       0.4314
-      ],
-      "Material": "SmoothPlastic",
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         39.221,
-         0.917,
-         81.4
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      },
-      "Shape": "Ball"
-     }
-    },
-    {
-     "Name": "BushTop",
-     "ClassName": "Part",
-     "Properties": {
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CastShadow": false,
-      "Size": [
-       1.31,
-       1.31,
-       1.31
-      ],
-      "Color": [
-       0.7255,
-       0.5686,
-       0.9216
-      ],
-      "Material": "SmoothPlastic",
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         38.959,
-         3.276,
-         81.4
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      },
-      "Shape": "Ball"
-     }
-    }
-   ]
-  },
-  {
-   "Name": "GumdropBush",
-   "ClassName": "Model",
-   "Children": [
-    {
-     "Name": "Bush",
-     "ClassName": "Part",
-     "Properties": {
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CastShadow": false,
-      "Size": [
-       4.369,
-       4.369,
-       4.369
-      ],
-      "Color": [
-       0.9412,
-       0.5098,
-       0.7059
-      ],
-      "Material": "SmoothPlastic",
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         38.784,
-         0.764,
-         65.0
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      },
-      "Shape": "Ball"
-     }
-    },
-    {
-     "Name": "BushTop",
-     "ClassName": "Part",
-     "Properties": {
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CastShadow": false,
-      "Size": [
-       1.092,
-       1.092,
-       1.092
-      ],
-      "Color": [
-       0.9412,
-       0.8039,
-       0.4314
-      ],
-      "Material": "SmoothPlastic",
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         38.566,
-         2.73,
-         65.0
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      },
-      "Shape": "Ball"
-     }
-    }
-   ]
-  },
-  {
    "Name": "GumdropPine",
    "ClassName": "Model",
    "Children": [
@@ -2904,7 +2488,7 @@
         "position": [
          46.896,
          1.2,
-         176.157
+         201.157
         ],
         "orientation": [
          [
@@ -2952,7 +2536,7 @@
         "position": [
          46.896,
          3.2,
-         176.157
+         201.157
         ],
         "orientation": [
          [
@@ -3001,7 +2585,7 @@
         "position": [
          46.896,
          5.2,
-         176.157
+         201.157
         ],
         "orientation": [
          [
@@ -3050,7 +2634,7 @@
         "position": [
          46.896,
          7.2,
-         176.157
+         201.157
         ],
         "orientation": [
          [
@@ -3099,7 +2683,7 @@
         "position": [
          46.896,
          9.2,
-         176.157
+         201.157
         ],
         "orientation": [
          [
@@ -3148,7 +2732,7 @@
         "position": [
          46.896,
          10.8,
-         176.157
+         201.157
         ],
         "orientation": [
          [
@@ -3448,659 +3032,6 @@
          45.567,
          10.8,
          136.788
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      },
-      "Shape": "Ball"
-     }
-    }
-   ]
-  },
-  {
-   "Name": "CottonCandyTree",
-   "ClassName": "Model",
-   "Children": [
-    {
-     "Name": "Trunk",
-     "ClassName": "Part",
-     "Properties": {
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CastShadow": false,
-      "Size": [
-       1.3,
-       6.546,
-       1.3
-      ],
-      "Color": [
-       0.549,
-       0.3451,
-       0.2431
-      ],
-      "Material": "SmoothPlastic",
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         45.638,
-         3.273,
-         100.237
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      }
-     }
-    },
-    {
-     "Name": "Fluff",
-     "ClassName": "Part",
-     "Properties": {
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CastShadow": false,
-      "Size": [
-       5.232,
-       5.232,
-       5.232
-      ],
-      "Color": [
-       0.9412,
-       0.8039,
-       0.4314
-      ],
-      "Material": "SmoothPlastic",
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         45.638,
-         8.392,
-         100.237
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      },
-      "Shape": "Ball"
-     }
-    },
-    {
-     "Name": "Fluff",
-     "ClassName": "Part",
-     "Properties": {
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CastShadow": false,
-      "Size": [
-       3.447,
-       3.447,
-       3.447
-      ],
-      "Color": [
-       0.9412,
-       0.8039,
-       0.4314
-      ],
-      "Material": "SmoothPlastic",
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         44.346,
-         7.315,
-         100.237
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      },
-      "Shape": "Ball"
-     }
-    },
-    {
-     "Name": "Fluff",
-     "ClassName": "Part",
-     "Properties": {
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CastShadow": false,
-      "Size": [
-       3.447,
-       3.447,
-       3.447
-      ],
-      "Color": [
-       0.9412,
-       0.8039,
-       0.4314
-      ],
-      "Material": "SmoothPlastic",
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         46.291,
-         8.392,
-         99.121
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      },
-      "Shape": "Ball"
-     }
-    },
-    {
-     "Name": "Fluff",
-     "ClassName": "Part",
-     "Properties": {
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CastShadow": false,
-      "Size": [
-       3.447,
-       3.447,
-       3.447
-      ],
-      "Color": [
-       0.9412,
-       0.8039,
-       0.4314
-      ],
-      "Material": "SmoothPlastic",
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         46.272,
-         7.315,
-         101.363
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      },
-      "Shape": "Ball"
-     }
-    }
-   ]
-  },
-  {
-   "Name": "GumdropPine",
-   "ClassName": "Model",
-   "Children": [
-    {
-     "Name": "Trunk",
-     "ClassName": "Part",
-     "Properties": {
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CastShadow": false,
-      "Size": [
-       1.2,
-       2.4,
-       1.2
-      ],
-      "Color": [
-       0.549,
-       0.3451,
-       0.2431
-      ],
-      "Material": "SmoothPlastic",
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         46.887,
-         1.2,
-         61.914
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      }
-     }
-    },
-    {
-     "Name": "Tier",
-     "ClassName": "Part",
-     "Properties": {
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CastShadow": false,
-      "Size": [
-       2,
-       7.61,
-       7.61
-      ],
-      "Color": [
-       0.9608,
-       0.6275,
-       0.4314
-      ],
-      "Material": "SmoothPlastic",
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         46.887,
-         3.2,
-         61.914
-        ],
-        "orientation": [
-         [
-          0,
-          -1,
-          0
-         ],
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      },
-      "Shape": "Cylinder"
-     }
-    },
-    {
-     "Name": "Tier",
-     "ClassName": "Part",
-     "Properties": {
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CastShadow": false,
-      "Size": [
-       2,
-       5.936,
-       5.936
-      ],
-      "Color": [
-       0.8941,
-       0.8314,
-       0.8627
-      ],
-      "Material": "SmoothPlastic",
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         46.887,
-         5.2,
-         61.914
-        ],
-        "orientation": [
-         [
-          0,
-          -1,
-          0
-         ],
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      },
-      "Shape": "Cylinder"
-     }
-    },
-    {
-     "Name": "Tier",
-     "ClassName": "Part",
-     "Properties": {
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CastShadow": false,
-      "Size": [
-       2,
-       4.261,
-       4.261
-      ],
-      "Color": [
-       0.9608,
-       0.6275,
-       0.4314
-      ],
-      "Material": "SmoothPlastic",
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         46.887,
-         7.2,
-         61.914
-        ],
-        "orientation": [
-         [
-          0,
-          -1,
-          0
-         ],
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      },
-      "Shape": "Cylinder"
-     }
-    },
-    {
-     "Name": "Tier",
-     "ClassName": "Part",
-     "Properties": {
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CastShadow": false,
-      "Size": [
-       2,
-       2.587,
-       2.587
-      ],
-      "Color": [
-       0.8941,
-       0.8314,
-       0.8627
-      ],
-      "Material": "SmoothPlastic",
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         46.887,
-         9.2,
-         61.914
-        ],
-        "orientation": [
-         [
-          0,
-          -1,
-          0
-         ],
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      },
-      "Shape": "Cylinder"
-     }
-    },
-    {
-     "Name": "Cherry",
-     "ClassName": "Part",
-     "Properties": {
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CastShadow": false,
-      "Size": [
-       1.7,
-       1.7,
-       1.7
-      ],
-      "Color": [
-       0.8824,
-       0.2745,
-       0.3529
-      ],
-      "Material": "SmoothPlastic",
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         46.887,
-         10.8,
-         61.914
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      },
-      "Shape": "Ball"
-     }
-    }
-   ]
-  },
-  {
-   "Name": "GumdropBush",
-   "ClassName": "Model",
-   "Children": [
-    {
-     "Name": "Bush",
-     "ClassName": "Part",
-     "Properties": {
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CastShadow": false,
-      "Size": [
-       4.612,
-       4.612,
-       4.612
-      ],
-      "Color": [
-       0.5294,
-       0.7059,
-       0.9412
-      ],
-      "Material": "SmoothPlastic",
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         44.906,
-         0.807,
-         55.4
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      },
-      "Shape": "Ball"
-     }
-    },
-    {
-     "Name": "BushTop",
-     "ClassName": "Part",
-     "Properties": {
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CastShadow": false,
-      "Size": [
-       1.153,
-       1.153,
-       1.153
-      ],
-      "Color": [
-       0.5294,
-       0.7059,
-       0.9412
-      ],
-      "Material": "SmoothPlastic",
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         44.675,
-         2.882,
-         55.4
         ],
         "orientation": [
          [
@@ -6038,110 +4969,6 @@
          -60.007,
          10.8,
          -40.867
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      },
-      "Shape": "Ball"
-     }
-    }
-   ]
-  },
-  {
-   "Name": "GumdropBush",
-   "ClassName": "Model",
-   "Children": [
-    {
-     "Name": "Bush",
-     "ClassName": "Part",
-     "Properties": {
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CastShadow": false,
-      "Size": [
-       4.952,
-       4.952,
-       4.952
-      ],
-      "Color": [
-       0.5294,
-       0.7059,
-       0.9412
-      ],
-      "Material": "SmoothPlastic",
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         -36.3,
-         0.867,
-         -30.424
-        ],
-        "orientation": [
-         [
-          1,
-          0,
-          0
-         ],
-         [
-          0,
-          1,
-          0
-         ],
-         [
-          0,
-          0,
-          1
-         ]
-        ]
-       }
-      },
-      "Shape": "Ball"
-     }
-    },
-    {
-     "Name": "BushTop",
-     "ClassName": "Part",
-     "Properties": {
-      "Anchored": true,
-      "CanCollide": false,
-      "CanTouch": false,
-      "CanQuery": false,
-      "CastShadow": false,
-      "Size": [
-       1.238,
-       1.238,
-       1.238
-      ],
-      "Color": [
-       0.5294,
-       0.7059,
-       0.9412
-      ],
-      "Material": "SmoothPlastic",
-      "CFrame": {
-       "CFrame": {
-        "position": [
-         -36.3,
-         3.095,
-         -30.424
         ],
         "orientation": [
          [
@@ -8495,6 +7322,422 @@
          -101.993,
          6.51,
          144.609
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball"
+     }
+    }
+   ]
+  },
+  {
+   "Name": "GumdropBush",
+   "ClassName": "Model",
+   "Children": [
+    {
+     "Name": "Bush",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       4.524,
+       4.524,
+       4.524
+      ],
+      "Color": [
+       0.9412,
+       0.8039,
+       0.4314
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         42.0,
+         0.792,
+         186.0
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball"
+     }
+    },
+    {
+     "Name": "BushTop",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       1.131,
+       1.131,
+       1.131
+      ],
+      "Color": [
+       0.9412,
+       0.8039,
+       0.4314
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         42.0,
+         2.827,
+         186.0
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball"
+     }
+    }
+   ]
+  },
+  {
+   "Name": "GumdropBush",
+   "ClassName": "Model",
+   "Children": [
+    {
+     "Name": "Bush",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       4.434,
+       4.434,
+       4.434
+      ],
+      "Color": [
+       0.9608,
+       0.6275,
+       0.4314
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         43.0,
+         0.776,
+         203.0
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball"
+     }
+    },
+    {
+     "Name": "BushTop",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       1.108,
+       1.108,
+       1.108
+      ],
+      "Color": [
+       0.7255,
+       0.5686,
+       0.9216
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         43.0,
+         2.771,
+         203.0
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball"
+     }
+    }
+   ]
+  },
+  {
+   "Name": "GumdropBush",
+   "ClassName": "Model",
+   "Children": [
+    {
+     "Name": "Bush",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       3.848,
+       3.848,
+       3.848
+      ],
+      "Color": [
+       0.9412,
+       0.8039,
+       0.4314
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -39.0,
+         0.673,
+         194.0
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball"
+     }
+    },
+    {
+     "Name": "BushTop",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       0.962,
+       0.962,
+       0.962
+      ],
+      "Color": [
+       0.7255,
+       0.5686,
+       0.9216
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -39.0,
+         2.405,
+         194.0
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball"
+     }
+    }
+   ]
+  },
+  {
+   "Name": "GumdropBush",
+   "ClassName": "Model",
+   "Children": [
+    {
+     "Name": "Bush",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       4.524,
+       4.524,
+       4.524
+      ],
+      "Color": [
+       0.9412,
+       0.8039,
+       0.4314
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -40.0,
+         0.792,
+         206.0
+        ],
+        "orientation": [
+         [
+          1,
+          0,
+          0
+         ],
+         [
+          0,
+          1,
+          0
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      },
+      "Shape": "Ball"
+     }
+    },
+    {
+     "Name": "BushTop",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "CanCollide": false,
+      "CanTouch": false,
+      "CanQuery": false,
+      "CastShadow": false,
+      "Size": [
+       1.131,
+       1.131,
+       1.131
+      ],
+      "Color": [
+       0.9412,
+       0.8039,
+       0.4314
+      ],
+      "Material": "SmoothPlastic",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -40.0,
+         2.827,
+         206.0
         ],
         "orientation": [
          [

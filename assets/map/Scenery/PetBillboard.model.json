@@ -1,0 +1,1361 @@
+{
+ "ClassName": "Model",
+ "Children": [
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     2.4,
+     1,
+     1
+    ],
+    "Color": [
+     1.0,
+     0.9412,
+     0.8941
+    ],
+    "Material": "SmoothPlastic",
+    "CanCollide": true,
+    "CanTouch": false,
+    "CanQuery": true,
+    "CastShadow": false,
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       34.269,
+       1.2,
+       -32.868
+      ],
+      "orientation": [
+       [
+        0,
+        -1,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Cylinder"
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     2.4,
+     1,
+     1
+    ],
+    "Color": [
+     0.9412,
+     0.3451,
+     0.6196
+    ],
+    "Material": "SmoothPlastic",
+    "CanCollide": true,
+    "CanTouch": false,
+    "CanQuery": true,
+    "CastShadow": false,
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       34.269,
+       3.6,
+       -32.868
+      ],
+      "orientation": [
+       [
+        0,
+        -1,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Cylinder"
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     2.4,
+     1,
+     1
+    ],
+    "Color": [
+     1.0,
+     0.9412,
+     0.8941
+    ],
+    "Material": "SmoothPlastic",
+    "CanCollide": true,
+    "CanTouch": false,
+    "CanQuery": true,
+    "CastShadow": false,
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       34.269,
+       6.0,
+       -32.868
+      ],
+      "orientation": [
+       [
+        0,
+        -1,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Cylinder"
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     2.4,
+     1,
+     1
+    ],
+    "Color": [
+     0.9412,
+     0.3451,
+     0.6196
+    ],
+    "Material": "SmoothPlastic",
+    "CanCollide": true,
+    "CanTouch": false,
+    "CanQuery": true,
+    "CastShadow": false,
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       34.269,
+       8.4,
+       -32.868
+      ],
+      "orientation": [
+       [
+        0,
+        -1,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Cylinder"
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     2.4,
+     1,
+     1
+    ],
+    "Color": [
+     1.0,
+     0.9412,
+     0.8941
+    ],
+    "Material": "SmoothPlastic",
+    "CanCollide": true,
+    "CanTouch": false,
+    "CanQuery": true,
+    "CastShadow": false,
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       34.269,
+       10.8,
+       -32.868
+      ],
+      "orientation": [
+       [
+        0,
+        -1,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Cylinder"
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     2.4,
+     1,
+     1
+    ],
+    "Color": [
+     0.9412,
+     0.3451,
+     0.6196
+    ],
+    "Material": "SmoothPlastic",
+    "CanCollide": true,
+    "CanTouch": false,
+    "CanQuery": true,
+    "CastShadow": false,
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       34.269,
+       13.2,
+       -32.868
+      ],
+      "orientation": [
+       [
+        0,
+        -1,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Cylinder"
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     2.4,
+     1,
+     1
+    ],
+    "Color": [
+     1.0,
+     0.9412,
+     0.8941
+    ],
+    "Material": "SmoothPlastic",
+    "CanCollide": true,
+    "CanTouch": false,
+    "CanQuery": true,
+    "CastShadow": false,
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       34.269,
+       15.6,
+       -32.868
+      ],
+      "orientation": [
+       [
+        0,
+        -1,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Cylinder"
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     2.4,
+     1,
+     1
+    ],
+    "Color": [
+     0.9412,
+     0.3451,
+     0.6196
+    ],
+    "Material": "SmoothPlastic",
+    "CanCollide": true,
+    "CanTouch": false,
+    "CanQuery": true,
+    "CastShadow": false,
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       34.269,
+       18.0,
+       -32.868
+      ],
+      "orientation": [
+       [
+        0,
+        -1,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Cylinder"
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     2.4,
+     1,
+     1
+    ],
+    "Color": [
+     1.0,
+     0.9412,
+     0.8941
+    ],
+    "Material": "SmoothPlastic",
+    "CanCollide": true,
+    "CanTouch": false,
+    "CanQuery": true,
+    "CastShadow": false,
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       34.269,
+       20.4,
+       -32.868
+      ],
+      "orientation": [
+       [
+        0,
+        -1,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Cylinder"
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     2.4,
+     1,
+     1
+    ],
+    "Color": [
+     1.0,
+     0.9412,
+     0.8941
+    ],
+    "Material": "SmoothPlastic",
+    "CanCollide": true,
+    "CanTouch": false,
+    "CanQuery": true,
+    "CastShadow": false,
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       44.238,
+       1.2,
+       -28.219
+      ],
+      "orientation": [
+       [
+        0,
+        -1,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Cylinder"
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     2.4,
+     1,
+     1
+    ],
+    "Color": [
+     0.9412,
+     0.3451,
+     0.6196
+    ],
+    "Material": "SmoothPlastic",
+    "CanCollide": true,
+    "CanTouch": false,
+    "CanQuery": true,
+    "CastShadow": false,
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       44.238,
+       3.6,
+       -28.219
+      ],
+      "orientation": [
+       [
+        0,
+        -1,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Cylinder"
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     2.4,
+     1,
+     1
+    ],
+    "Color": [
+     1.0,
+     0.9412,
+     0.8941
+    ],
+    "Material": "SmoothPlastic",
+    "CanCollide": true,
+    "CanTouch": false,
+    "CanQuery": true,
+    "CastShadow": false,
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       44.238,
+       6.0,
+       -28.219
+      ],
+      "orientation": [
+       [
+        0,
+        -1,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Cylinder"
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     2.4,
+     1,
+     1
+    ],
+    "Color": [
+     0.9412,
+     0.3451,
+     0.6196
+    ],
+    "Material": "SmoothPlastic",
+    "CanCollide": true,
+    "CanTouch": false,
+    "CanQuery": true,
+    "CastShadow": false,
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       44.238,
+       8.4,
+       -28.219
+      ],
+      "orientation": [
+       [
+        0,
+        -1,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Cylinder"
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     2.4,
+     1,
+     1
+    ],
+    "Color": [
+     1.0,
+     0.9412,
+     0.8941
+    ],
+    "Material": "SmoothPlastic",
+    "CanCollide": true,
+    "CanTouch": false,
+    "CanQuery": true,
+    "CastShadow": false,
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       44.238,
+       10.8,
+       -28.219
+      ],
+      "orientation": [
+       [
+        0,
+        -1,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Cylinder"
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     2.4,
+     1,
+     1
+    ],
+    "Color": [
+     0.9412,
+     0.3451,
+     0.6196
+    ],
+    "Material": "SmoothPlastic",
+    "CanCollide": true,
+    "CanTouch": false,
+    "CanQuery": true,
+    "CastShadow": false,
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       44.238,
+       13.2,
+       -28.219
+      ],
+      "orientation": [
+       [
+        0,
+        -1,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Cylinder"
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     2.4,
+     1,
+     1
+    ],
+    "Color": [
+     1.0,
+     0.9412,
+     0.8941
+    ],
+    "Material": "SmoothPlastic",
+    "CanCollide": true,
+    "CanTouch": false,
+    "CanQuery": true,
+    "CastShadow": false,
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       44.238,
+       15.6,
+       -28.219
+      ],
+      "orientation": [
+       [
+        0,
+        -1,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Cylinder"
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     2.4,
+     1,
+     1
+    ],
+    "Color": [
+     0.9412,
+     0.3451,
+     0.6196
+    ],
+    "Material": "SmoothPlastic",
+    "CanCollide": true,
+    "CanTouch": false,
+    "CanQuery": true,
+    "CastShadow": false,
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       44.238,
+       18.0,
+       -28.219
+      ],
+      "orientation": [
+       [
+        0,
+        -1,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Cylinder"
+   }
+  },
+  {
+   "Name": "Post",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     2.4,
+     1,
+     1
+    ],
+    "Color": [
+     1.0,
+     0.9412,
+     0.8941
+    ],
+    "Material": "SmoothPlastic",
+    "CanCollide": true,
+    "CanTouch": false,
+    "CanQuery": true,
+    "CastShadow": false,
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       44.238,
+       20.4,
+       -28.219
+      ],
+      "orientation": [
+       [
+        0,
+        -1,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Shape": "Cylinder"
+   }
+  },
+  {
+   "Name": "Frame",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     17.4,
+     8.4,
+     0.5
+    ],
+    "Color": [
+     1.0,
+     0.9412,
+     0.8941
+    ],
+    "Material": "SmoothPlastic",
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false,
+    "CastShadow": false,
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       39.042,
+       22.5,
+       -30.091
+      ],
+      "orientation": [
+       [
+        0.90631,
+        0,
+        -0.42262
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0.42262,
+        0,
+        0.90631
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Board",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     16.4,
+     7.4,
+     0.6
+    ],
+    "Color": [
+     0.4706,
+     0.3333,
+     0.7451
+    ],
+    "Material": "SmoothPlastic",
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false,
+    "CastShadow": false,
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       39.0,
+       22.5,
+       -30.0
+      ],
+      "orientation": [
+       [
+        0.90631,
+        0,
+        -0.42262
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0.42262,
+        0,
+        0.90631
+       ]
+      ]
+     }
+    }
+   },
+   "Children": [
+    {
+     "Name": "Sign",
+     "ClassName": "SurfaceGui",
+     "Properties": {
+      "Face": "Back",
+      "SizingMode": "PixelsPerStud",
+      "PixelsPerStud": 30
+     },
+     "Children": [
+      {
+       "Name": "Pets",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.04,
+           0
+          ],
+          [
+           0.04,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.92,
+           0
+          ],
+          [
+           0.3,
+           0
+          ]
+         ]
+        },
+        "BackgroundTransparency": 1,
+        "Text": "🐶 🐱 🦁 🦄",
+        "TextColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "Font": "FredokaOne",
+        "TextScaled": true,
+        "TextStrokeTransparency": 0.4
+       }
+      },
+      {
+       "Name": "Title",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.04,
+           0
+          ],
+          [
+           0.35,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.92,
+           0
+          ],
+          [
+           0.33,
+           0
+          ]
+         ]
+        },
+        "BackgroundTransparency": 1,
+        "Text": "PET TRAINING",
+        "TextColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "Font": "FredokaOne",
+        "TextScaled": true,
+        "TextStrokeTransparency": 0.4
+       }
+      },
+      {
+       "Name": "ComingSoon",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Position": {
+         "UDim2": [
+          [
+           0.04,
+           0
+          ],
+          [
+           0.69,
+           0
+          ]
+         ]
+        },
+        "Size": {
+         "UDim2": [
+          [
+           0.92,
+           0
+          ],
+          [
+           0.25,
+           0
+          ]
+         ]
+        },
+        "BackgroundTransparency": 1,
+        "Text": "🔒 COMING SOON!",
+        "TextColor3": [
+         1.0,
+         0.8431,
+         0.3529
+        ],
+        "Font": "FredokaOne",
+        "TextScaled": true,
+        "TextStrokeTransparency": 0.4
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "Paw",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1,
+     3.6,
+     3.6
+    ],
+    "Color": [
+     0.9412,
+     0.3451,
+     0.6196
+    ],
+    "Material": "SmoothPlastic",
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false,
+    "CastShadow": false,
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       39.0,
+       28.1,
+       -30.0
+      ],
+      "orientation": [
+       [
+        -0.42262,
+        0,
+        -0.90631
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0.90631,
+        0,
+        -0.42262
+       ]
+      ]
+     }
+    },
+    "Shape": "Cylinder"
+   }
+  },
+  {
+   "Name": "Toe",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1,
+     1.5,
+     1.5
+    ],
+    "Color": [
+     0.9412,
+     0.3451,
+     0.6196
+    ],
+    "Material": "SmoothPlastic",
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false,
+    "CastShadow": false,
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       36.915,
+       29.7,
+       -30.972
+      ],
+      "orientation": [
+       [
+        -0.42262,
+        0,
+        -0.90631
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0.90631,
+        0,
+        -0.42262
+       ]
+      ]
+     }
+    },
+    "Shape": "Cylinder"
+   }
+  },
+  {
+   "Name": "Toe",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1,
+     1.5,
+     1.5
+    ],
+    "Color": [
+     0.9412,
+     0.3451,
+     0.6196
+    ],
+    "Material": "SmoothPlastic",
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false,
+    "CastShadow": false,
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       38.23,
+       30.9,
+       -30.359
+      ],
+      "orientation": [
+       [
+        -0.42262,
+        0,
+        -0.90631
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0.90631,
+        0,
+        -0.42262
+       ]
+      ]
+     }
+    },
+    "Shape": "Cylinder"
+   }
+  },
+  {
+   "Name": "Toe",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1,
+     1.5,
+     1.5
+    ],
+    "Color": [
+     0.9412,
+     0.3451,
+     0.6196
+    ],
+    "Material": "SmoothPlastic",
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false,
+    "CastShadow": false,
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       39.77,
+       30.9,
+       -29.641
+      ],
+      "orientation": [
+       [
+        -0.42262,
+        0,
+        -0.90631
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0.90631,
+        0,
+        -0.42262
+       ]
+      ]
+     }
+    },
+    "Shape": "Cylinder"
+   }
+  },
+  {
+   "Name": "Toe",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1,
+     1.5,
+     1.5
+    ],
+    "Color": [
+     0.9412,
+     0.3451,
+     0.6196
+    ],
+    "Material": "SmoothPlastic",
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false,
+    "CastShadow": false,
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       41.085,
+       29.7,
+       -29.028
+      ],
+      "orientation": [
+       [
+        -0.42262,
+        0,
+        -0.90631
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0.90631,
+        0,
+        -0.42262
+       ]
+      ]
+     }
+    },
+    "Shape": "Cylinder"
+   }
+  }
+ ]
+}

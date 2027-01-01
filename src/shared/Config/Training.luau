@@ -2,6 +2,7 @@
 return {
 	StrengthPerRep = 1, -- before any upgrades (see Bars and Leotards)
 	SecondsPerRep = 2,
+	MaxSeconds = 180, -- on the pull-up bar before letting go, so that it can't be left running
 	PowerRepEvery = 10, -- pull-ups in a row for a power pull-up, on the bars that have them
 
 	-- Pose, in studs for a default-height avatar (scaled for taller/shorter ones).

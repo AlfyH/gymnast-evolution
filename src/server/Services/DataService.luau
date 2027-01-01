@@ -125,6 +125,11 @@ function DataService.isAdmin(player: Player): boolean
 		or table.find(TESTER_USER_IDS, player.UserId) ~= nil
 end
 
+-- Whether progress may not be real: in Studio, or while everyone can use the admin pads.
+function DataService.isTesting(): boolean
+	return ADMIN_PADS_FOR_EVERYONE or RunService:IsStudio()
+end
+
 local function hasUnlimited(player: Player): boolean
 	return not RunService:IsStudio() and table.find(TESTER_USER_IDS, player.UserId) ~= nil
 end
@@ -228,6 +233,17 @@ end
 function DataService.getStrength(player: Player): number
 	local profile = profiles[player]
 	return if profile then profile.data.Strength + profile.bonus else 0
+end
+
+-- Strength to show on the Wall of Fame, or nil until it has loaded. The testing amount only counts while
+-- testing, so testers' accounts can't take over the real wall.
+function DataService.getFameStrength(player: Player): number?
+	local profile = profiles[player]
+	if not profile or not (profile.canSave or DataService.isTesting()) then
+		return nil
+	end
+	local bonus = if DataService.isTesting() then profile.bonus else 0
+	return math.floor(profile.data.Strength + bonus)
 end
 
 function DataService.addStrength(player: Player, amount: number)
