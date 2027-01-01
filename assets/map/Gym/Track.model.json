@@ -1,392 +1,1713 @@
 {
-  "ClassName": "Model",
-  "Children": [
-    {
-      "Name": "Section1Floor",
-      "ClassName": "Part",
-      "Properties": {
-        "Anchored": true,
-        "Size": [
-          60,
-          1,
-          30
-        ],
-        "Position": [
-          66.0,
-          0.25,
-          0
-        ],
-        "Color": [
-          0.3,
-          0.75,
-          0.4
-        ],
-        "Material": "Fabric",
-        "Tags": [
-          "TrickFloor"
-        ],
-        "Attributes": {
-          "Section": {
-            "Float64": 1
-          }
-        }
-      }
+ "ClassName": "Model",
+ "Children": [
+  {
+   "Name": "Section1Floor",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     60,
+     1,
+     30
+    ],
+    "Color": [
+     0.4706,
+     0.8824,
+     0.6863
+    ],
+    "Material": "SmoothPlastic",
+    "Tags": [
+     "TrickFloor"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 1
+     }
     },
-    {
-      "Name": "Section1Gate",
-      "ClassName": "Part",
-      "Properties": {
-        "Anchored": true,
-        "Size": [
-          1,
-          16,
-          30
-        ],
-        "Position": [
-          36.5,
-          8,
-          0
-        ],
-        "Color": [
-          0.3,
-          0.75,
-          0.4
-        ],
-        "Material": "SmoothPlastic",
-        "Transparency": 0.3,
-        "Tags": [
-          "TrackGate"
-        ],
-        "Attributes": {
-          "Section": {
-            "Float64": 1
-          }
-        }
-      }
-    },
-    {
-      "Name": "Section2Floor",
-      "ClassName": "Part",
-      "Properties": {
-        "Anchored": true,
-        "Size": [
-          60,
-          1,
-          30
-        ],
-        "Position": [
-          126.0,
-          0.25,
-          0
-        ],
-        "Color": [
-          0.2,
-          0.7,
-          0.8
-        ],
-        "Material": "Fabric",
-        "Tags": [
-          "TrickFloor"
-        ],
-        "Attributes": {
-          "Section": {
-            "Float64": 2
-          }
-        }
-      }
-    },
-    {
-      "Name": "Section2Gate",
-      "ClassName": "Part",
-      "Properties": {
-        "Anchored": true,
-        "Size": [
-          1,
-          16,
-          30
-        ],
-        "Position": [
-          96.5,
-          8,
-          0
-        ],
-        "Color": [
-          0.2,
-          0.7,
-          0.8
-        ],
-        "Material": "SmoothPlastic",
-        "Transparency": 0.3,
-        "Tags": [
-          "TrackGate"
-        ],
-        "Attributes": {
-          "Section": {
-            "Float64": 2
-          }
-        }
-      }
-    },
-    {
-      "Name": "Section3Floor",
-      "ClassName": "Part",
-      "Properties": {
-        "Anchored": true,
-        "Size": [
-          60,
-          1,
-          30
-        ],
-        "Position": [
-          186.0,
-          0.25,
-          0
-        ],
-        "Color": [
-          0.95,
-          0.65,
-          0.2
-        ],
-        "Material": "Fabric",
-        "Tags": [
-          "TrickFloor"
-        ],
-        "Attributes": {
-          "Section": {
-            "Float64": 3
-          }
-        }
-      }
-    },
-    {
-      "Name": "Section3Gate",
-      "ClassName": "Part",
-      "Properties": {
-        "Anchored": true,
-        "Size": [
-          1,
-          16,
-          30
-        ],
-        "Position": [
-          156.5,
-          8,
-          0
-        ],
-        "Color": [
-          0.95,
-          0.65,
-          0.2
-        ],
-        "Material": "SmoothPlastic",
-        "Transparency": 0.3,
-        "Tags": [
-          "TrackGate"
-        ],
-        "Attributes": {
-          "Section": {
-            "Float64": 3
-          }
-        }
-      }
-    },
-    {
-      "Name": "Section4Floor",
-      "ClassName": "Part",
-      "Properties": {
-        "Anchored": true,
-        "Size": [
-          60,
-          1,
-          30
-        ],
-        "Position": [
-          246.0,
-          0.25,
-          0
-        ],
-        "Color": [
-          0.85,
-          0.3,
-          0.35
-        ],
-        "Material": "Fabric",
-        "Tags": [
-          "TrickFloor"
-        ],
-        "Attributes": {
-          "Section": {
-            "Float64": 4
-          }
-        }
-      }
-    },
-    {
-      "Name": "Section4Gate",
-      "ClassName": "Part",
-      "Properties": {
-        "Anchored": true,
-        "Size": [
-          1,
-          16,
-          30
-        ],
-        "Position": [
-          216.5,
-          8,
-          0
-        ],
-        "Color": [
-          0.85,
-          0.3,
-          0.35
-        ],
-        "Material": "SmoothPlastic",
-        "Transparency": 0.3,
-        "Tags": [
-          "TrackGate"
-        ],
-        "Attributes": {
-          "Section": {
-            "Float64": 4
-          }
-        }
-      }
-    },
-    {
-      "Name": "Section5Floor",
-      "ClassName": "Part",
-      "Properties": {
-        "Anchored": true,
-        "Size": [
-          60,
-          1,
-          30
-        ],
-        "Position": [
-          306.0,
-          0.25,
-          0
-        ],
-        "Color": [
-          0.6,
-          0.3,
-          0.85
-        ],
-        "Material": "Fabric",
-        "Tags": [
-          "TrickFloor"
-        ],
-        "Attributes": {
-          "Section": {
-            "Float64": 5
-          }
-        }
-      }
-    },
-    {
-      "Name": "Section5Gate",
-      "ClassName": "Part",
-      "Properties": {
-        "Anchored": true,
-        "Size": [
-          1,
-          16,
-          30
-        ],
-        "Position": [
-          276.5,
-          8,
-          0
-        ],
-        "Color": [
-          0.6,
-          0.3,
-          0.85
-        ],
-        "Material": "SmoothPlastic",
-        "Transparency": 0.3,
-        "Tags": [
-          "TrackGate"
-        ],
-        "Attributes": {
-          "Section": {
-            "Float64": 5
-          }
-        }
-      }
-    },
-    {
-      "Name": "LeftWall",
-      "ClassName": "Part",
-      "Properties": {
-        "Anchored": true,
-        "Size": [
-          300,
-          16,
-          1
-        ],
-        "Position": [
-          186.0,
-          8,
-          -15.5
-        ],
-        "Color": [
-          0.8,
-          0.9,
-          1
-        ],
-        "Material": "SmoothPlastic",
-        "Transparency": 0.8
-      }
-    },
-    {
-      "Name": "RightWall",
-      "ClassName": "Part",
-      "Properties": {
-        "Anchored": true,
-        "Size": [
-          300,
-          16,
-          1
-        ],
-        "Position": [
-          186.0,
-          8,
-          15.5
-        ],
-        "Color": [
-          0.8,
-          0.9,
-          1
-        ],
-        "Material": "SmoothPlastic",
-        "Transparency": 0.8
-      }
-    },
-    {
-      "Name": "EndWall",
-      "ClassName": "Part",
-      "Properties": {
-        "Anchored": true,
-        "Size": [
-          1,
-          16,
-          32
-        ],
-        "Position": [
-          336.5,
-          8,
-          0
-        ],
-        "Color": [
-          0.8,
-          0.9,
-          1
-        ],
-        "Material": "SmoothPlastic",
-        "Transparency": 0.8
-      }
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       66,
+       0.25,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
     }
-  ]
+   }
+  },
+  {
+   "Name": "Section1Gate",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1,
+     16,
+     30
+    ],
+    "Color": [
+     0.4706,
+     0.8824,
+     0.6863
+    ],
+    "Material": "SmoothPlastic",
+    "Transparency": 0.3,
+    "Tags": [
+     "TrackGate"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 1
+     }
+    },
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       36.5,
+       8,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Section1WinPad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     10,
+     0.3,
+     10
+    ],
+    "Color": [
+     1.0,
+     0.8,
+     0.149
+    ],
+    "Material": "Neon",
+    "Tags": [
+     "WinPad"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 1
+     }
+    },
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       88,
+       0.9,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Section2Floor",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     60,
+     1,
+     30
+    ],
+    "Color": [
+     0.4314,
+     0.7451,
+     1.0
+    ],
+    "Material": "SmoothPlastic",
+    "Tags": [
+     "TrickFloor"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 2
+     }
+    },
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       126,
+       0.25,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Section2Gate",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1,
+     16,
+     30
+    ],
+    "Color": [
+     0.4314,
+     0.7451,
+     1.0
+    ],
+    "Material": "SmoothPlastic",
+    "Transparency": 0.3,
+    "Tags": [
+     "TrackGate"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 2
+     }
+    },
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       96.5,
+       8,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Section2WinPad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     10,
+     0.3,
+     10
+    ],
+    "Color": [
+     1.0,
+     0.8,
+     0.149
+    ],
+    "Material": "Neon",
+    "Tags": [
+     "WinPad"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 2
+     }
+    },
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       148,
+       0.9,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Section3Floor",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     60,
+     1,
+     30
+    ],
+    "Color": [
+     1.0,
+     0.7255,
+     0.3137
+    ],
+    "Material": "SmoothPlastic",
+    "Tags": [
+     "TrickFloor"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 3
+     }
+    },
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       186,
+       0.25,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Section3Gate",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1,
+     16,
+     30
+    ],
+    "Color": [
+     1.0,
+     0.7255,
+     0.3137
+    ],
+    "Material": "SmoothPlastic",
+    "Transparency": 0.3,
+    "Tags": [
+     "TrackGate"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 3
+     }
+    },
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       156.5,
+       8,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Section3WinPad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     10,
+     0.3,
+     10
+    ],
+    "Color": [
+     1.0,
+     0.8,
+     0.149
+    ],
+    "Material": "Neon",
+    "Tags": [
+     "WinPad"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 3
+     }
+    },
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       208,
+       0.9,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Section4Floor",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     60,
+     1,
+     30
+    ],
+    "Color": [
+     1.0,
+     0.4118,
+     0.549
+    ],
+    "Material": "SmoothPlastic",
+    "Tags": [
+     "TrickFloor"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 4
+     }
+    },
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       246,
+       0.25,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Section4Gate",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1,
+     16,
+     30
+    ],
+    "Color": [
+     1.0,
+     0.4118,
+     0.549
+    ],
+    "Material": "SmoothPlastic",
+    "Transparency": 0.3,
+    "Tags": [
+     "TrackGate"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 4
+     }
+    },
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       216.5,
+       8,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Section4WinPad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     10,
+     0.3,
+     10
+    ],
+    "Color": [
+     1.0,
+     0.8,
+     0.149
+    ],
+    "Material": "Neon",
+    "Tags": [
+     "WinPad"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 4
+     }
+    },
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       268,
+       0.9,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Section5Floor",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     60,
+     1,
+     30
+    ],
+    "Color": [
+     0.7255,
+     0.4706,
+     1.0
+    ],
+    "Material": "SmoothPlastic",
+    "Tags": [
+     "TrickFloor"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 5
+     }
+    },
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       306,
+       0.25,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Section5Gate",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1,
+     16,
+     30
+    ],
+    "Color": [
+     0.7255,
+     0.4706,
+     1.0
+    ],
+    "Material": "SmoothPlastic",
+    "Transparency": 0.3,
+    "Tags": [
+     "TrackGate"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 5
+     }
+    },
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       276.5,
+       8,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Section5WinPad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     10,
+     0.3,
+     10
+    ],
+    "Color": [
+     1.0,
+     0.8,
+     0.149
+    ],
+    "Material": "Neon",
+    "Tags": [
+     "WinPad"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 5
+     }
+    },
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       328,
+       0.9,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Section6Floor",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     60,
+     1,
+     30
+    ],
+    "Color": [
+     1.0,
+     0.8824,
+     0.3529
+    ],
+    "Material": "SmoothPlastic",
+    "Tags": [
+     "TrickFloor"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 6
+     }
+    },
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       366,
+       0.25,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Section6Gate",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1,
+     16,
+     30
+    ],
+    "Color": [
+     1.0,
+     0.8824,
+     0.3529
+    ],
+    "Material": "SmoothPlastic",
+    "Transparency": 0.3,
+    "Tags": [
+     "TrackGate"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 6
+     }
+    },
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       336.5,
+       8,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Section6WinPad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     10,
+     0.3,
+     10
+    ],
+    "Color": [
+     1.0,
+     0.8,
+     0.149
+    ],
+    "Material": "Neon",
+    "Tags": [
+     "WinPad"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 6
+     }
+    },
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       388,
+       0.9,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Section7Floor",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     60,
+     1,
+     30
+    ],
+    "Color": [
+     1.0,
+     0.549,
+     0.8039
+    ],
+    "Material": "SmoothPlastic",
+    "Tags": [
+     "TrickFloor"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 7
+     }
+    },
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       426,
+       0.25,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Section7Gate",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1,
+     16,
+     30
+    ],
+    "Color": [
+     1.0,
+     0.549,
+     0.8039
+    ],
+    "Material": "SmoothPlastic",
+    "Transparency": 0.3,
+    "Tags": [
+     "TrackGate"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 7
+     }
+    },
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       396.5,
+       8,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Section7WinPad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     10,
+     0.3,
+     10
+    ],
+    "Color": [
+     1.0,
+     0.8,
+     0.149
+    ],
+    "Material": "Neon",
+    "Tags": [
+     "WinPad"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 7
+     }
+    },
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       448,
+       0.9,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Section8Floor",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     60,
+     1,
+     30
+    ],
+    "Color": [
+     0.3529,
+     0.8824,
+     0.9216
+    ],
+    "Material": "SmoothPlastic",
+    "Tags": [
+     "TrickFloor"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 8
+     }
+    },
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       486,
+       0.25,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Section8Gate",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1,
+     16,
+     30
+    ],
+    "Color": [
+     0.3529,
+     0.8824,
+     0.9216
+    ],
+    "Material": "SmoothPlastic",
+    "Transparency": 0.3,
+    "Tags": [
+     "TrackGate"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 8
+     }
+    },
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       456.5,
+       8,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Section8WinPad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     10,
+     0.3,
+     10
+    ],
+    "Color": [
+     1.0,
+     0.8,
+     0.149
+    ],
+    "Material": "Neon",
+    "Tags": [
+     "WinPad"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 8
+     }
+    },
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       508,
+       0.9,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Section9Floor",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     60,
+     1,
+     30
+    ],
+    "Color": [
+     0.9216,
+     0.2353,
+     0.3137
+    ],
+    "Material": "SmoothPlastic",
+    "Tags": [
+     "TrickFloor"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 9
+     }
+    },
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       546,
+       0.25,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Section9Gate",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1,
+     16,
+     30
+    ],
+    "Color": [
+     0.9216,
+     0.2353,
+     0.3137
+    ],
+    "Material": "SmoothPlastic",
+    "Transparency": 0.3,
+    "Tags": [
+     "TrackGate"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 9
+     }
+    },
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       516.5,
+       8,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Section9WinPad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     10,
+     0.3,
+     10
+    ],
+    "Color": [
+     1.0,
+     0.8,
+     0.149
+    ],
+    "Material": "Neon",
+    "Tags": [
+     "WinPad"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 9
+     }
+    },
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       568,
+       0.9,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Section10Floor",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     60,
+     1,
+     30
+    ],
+    "Color": [
+     1.0,
+     0.4706,
+     1.0
+    ],
+    "Material": "SmoothPlastic",
+    "Tags": [
+     "TrickFloor"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 10
+     }
+    },
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       606,
+       0.25,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Section10Gate",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1,
+     16,
+     30
+    ],
+    "Color": [
+     1.0,
+     0.4706,
+     1.0
+    ],
+    "Material": "SmoothPlastic",
+    "Transparency": 0.3,
+    "Tags": [
+     "TrackGate"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 10
+     }
+    },
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       576.5,
+       8,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Section10WinPad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     10,
+     0.3,
+     10
+    ],
+    "Color": [
+     1.0,
+     0.8,
+     0.149
+    ],
+    "Material": "Neon",
+    "Tags": [
+     "WinPad"
+    ],
+    "Attributes": {
+     "Section": {
+      "Float64": 10
+     }
+    },
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       628,
+       0.9,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "LeftWall",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     600,
+     16,
+     1
+    ],
+    "Color": [
+     0.8,
+     0.902,
+     1.0
+    ],
+    "Material": "Glass",
+    "CastShadow": false,
+    "Transparency": 0.9,
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       336,
+       8,
+       -15.5
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "RightWall",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     600,
+     16,
+     1
+    ],
+    "Color": [
+     0.8,
+     0.902,
+     1.0
+    ],
+    "Material": "Glass",
+    "CastShadow": false,
+    "Transparency": 0.9,
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       336,
+       8,
+       15.5
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "EndWall",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1,
+     16,
+     32
+    ],
+    "Color": [
+     0.8,
+     0.902,
+     1.0
+    ],
+    "Material": "Glass",
+    "CastShadow": false,
+    "Transparency": 0.9,
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       636.5,
+       8,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  }
+ ]
 }

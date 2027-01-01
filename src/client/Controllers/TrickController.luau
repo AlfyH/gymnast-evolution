@@ -1,4 +1,4 @@
--- Shows buttons for the tricks allowed on the current gym floor, and animates everyone's tricks.
+-- Does the current section's trick on E, click or tap, and animates everyone's tricks.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -6,55 +6,137 @@ local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
-local Skills = require(Shared:WaitForChild("Skills"))
 local TrickFloor = require(Shared:WaitForChild("TrickFloor"))
 local Sections = require(Shared:WaitForChild("Config"):WaitForChild("Sections"))
 local Tricks = require(Shared:WaitForChild("Config"):WaitForChild("Tricks"))
+local formatNumber = require(Shared:WaitForChild("formatNumber"))
 local performTrick = Shared:WaitForChild("Remotes"):WaitForChild("PerformTrick") :: RemoteEvent
 
-local NUMBER_KEYS = {
-	Enum.KeyCode.One,
-	Enum.KeyCode.Two,
-	Enum.KeyCode.Three,
-	Enum.KeyCode.Four,
-	Enum.KeyCode.Five,
-	Enum.KeyCode.Six,
-	Enum.KeyCode.Seven,
-	Enum.KeyCode.Eight,
-	Enum.KeyCode.Nine,
-}
+local BodyPose = require(script.Parent.Parent:WaitForChild("BodyPose"))
+local TrickAnimations = require(script.Parent.Parent:WaitForChild("TrickAnimations"))
+
+local BLEND_TIME = 0.08 -- as a fraction of the trick
+
+local CAMERA_HEIGHT = Vector3.new(0, 1.5, 0) -- how far above the body Roblox's camera looks
 
 local TrickController = {}
+local steadying = false
+local posing: { [Model]: boolean } = {} -- characters in the middle of a trick
 
 local tricksById: { [string]: Tricks.Trick } = {}
 for _, trick in Tricks do
 	tricksById[trick.Id] = trick
 end
 
-local function animate(character: Model)
+local function getTrick(character: Model): (Tricks.Trick?, number)
 	local startTime = character:GetAttribute("TrickStart")
+	local trick = tricksById[character:GetAttribute("TrickId") or ""]
+	if not startTime or not trick then
+		return nil, 0
+	end
+	local time = (Workspace:GetServerTimeNow() - startTime) / trick.Seconds
+	return trick, math.clamp(time, 0, 1)
+end
+
+-- Moves and turns the whole body.
+local function moveBody(character: Model)
+	local trick, time = getTrick(character)
 	local from = character:GetAttribute("TrickFrom")
 	local to = character:GetAttribute("TrickTo")
-	local trick = tricksById[character:GetAttribute("TrickId") or ""]
 	local root = character:FindFirstChild("HumanoidRootPart")
-	if not (startTime and from and to and trick and root and root:IsA("BasePart")) then
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	if not (trick and from and to and humanoid and root and root:IsA("BasePart")) then
 		return
 	end
 
-	local progress = math.clamp((Workspace:GetServerTimeNow() - startTime) / trick.Seconds, 0, 1)
-	local height = 4 * trick.Height * progress * (1 - progress)
-	local turn = trick.Turn * progress * 2 * math.pi
-	root.CFrame = (from:Lerp(to, progress) + Vector3.yAxis * height)
+	local pose, flight = TrickAnimations.sample(trick.Id, time)
+	local height = 4 * trick.Height * flight * (1 - flight)
+	if (flight == 0 or flight == 1) and humanoid.RigType == Enum.HumanoidRigType.R15 then
+		-- On the floor: lower the body as the knees bend, so the feet stay down.
+		local thigh, shin = math.rad(pose.Legs), math.rad(pose.Legs - pose.Knees)
+		height = -humanoid.HipHeight * (1 - (math.cos(thigh) + math.cos(shin)) / 2)
+	end
+	local turn = trick.Turn * flight * 2 * math.pi
+	root.CFrame = (from:Lerp(to, flight) + Vector3.yAxis * height)
 		* CFrame.Angles(turn.X, turn.Y, turn.Z)
 end
 
-local function addCorner(parent: Instance)
-	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, 10)
-	corner.Parent = parent
+-- The camera follows a point above the body, which would swing around during flips. This
+-- shifts that point so that it stays directly overhead.
+local function steadyCamera(character: Model)
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	local root = character:FindFirstChild("HumanoidRootPart")
+	if not humanoid or not root or not root:IsA("BasePart") then
+		return
+	end
+	if getTrick(character) then
+		humanoid.CameraOffset = root.CFrame:VectorToObjectSpace(CAMERA_HEIGHT) - CAMERA_HEIGHT
+		steadying = true
+	elseif steadying then
+		humanoid.CameraOffset = Vector3.zero
+		steadying = false
+	end
 end
 
-local function createGui(parent: Instance): (TextLabel, Frame)
+-- Bends the arms, legs and back.
+local function poseBody(character: Model)
+	local trick, time = getTrick(character)
+	if not trick then
+		if posing[character] then
+			posing[character] = nil
+			BodyPose.clear(character)
+		end
+		return
+	end
+	posing[character] = true
+
+	local pose = TrickAnimations.sample(trick.Id, time) :: any
+	pose.Ankles = math.clamp(pose.Knees - pose.Legs, -30, 30) -- keeps the feet flat in a crouch
+	-- Blends in from, and back out to, the normal standing or walking animation.
+	local weight = math.min(time / BLEND_TIME, (1 - time) / BLEND_TIME, 1)
+	BodyPose.apply(character, pose, weight)
+end
+
+-- Stops Roblox treating the local player's flips as tripping or falling.
+local function preventFalling(character: Model)
+	local humanoid = character:WaitForChild("Humanoid") :: Humanoid
+	local root = character:WaitForChild("HumanoidRootPart") :: BasePart
+
+	-- Never trip over, in or out of a trick.
+	humanoid:SetStateEnabled(Enum.HumanoidStateType.FallingDown, false)
+	humanoid:SetStateEnabled(Enum.HumanoidStateType.Ragdoll, false)
+
+	local landing: CFrame? = nil
+	local function update()
+		local doingTrick = character:GetAttribute("TrickStart") ~= nil
+		humanoid:SetStateEnabled(Enum.HumanoidStateType.Freefall, not doingTrick)
+		humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping, not doingTrick)
+		if doingTrick then
+			landing = character:GetAttribute("TrickTo") :: CFrame?
+			humanoid:ChangeState(Enum.HumanoidStateType.Running)
+		elseif landing then
+			-- Finish upright and still.
+			root.CFrame = landing
+			landing = nil
+			root.AssemblyLinearVelocity = Vector3.zero
+			root.AssemblyAngularVelocity = Vector3.zero
+		end
+	end
+	character:GetAttributeChangedSignal("TrickStart"):Connect(update)
+	if character:GetAttribute("TrickStart") ~= nil then
+		update()
+	end
+end
+
+local function forEachCharacter(callback: (Model) -> ())
+	for _, player in Players:GetPlayers() do
+		if player.Character then
+			callback(player.Character)
+		end
+	end
+end
+
+local function createTitle(parent: Instance): TextLabel
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "TrickGui"
 	gui.ResetOnSpawn = false
@@ -63,123 +145,107 @@ local function createGui(parent: Instance): (TextLabel, Frame)
 	title.Name = "Title"
 	title.AnchorPoint = Vector2.new(0.5, 0)
 	title.Position = UDim2.new(0.5, 0, 0, 60)
-	title.Size = UDim2.fromOffset(340, 32)
+	title.Size = UDim2.fromOffset(0, 32)
+	title.AutomaticSize = Enum.AutomaticSize.X
 	title.BackgroundColor3 = Color3.fromRGB(30, 30, 45)
 	title.BackgroundTransparency = 0.25
 	title.TextColor3 = Color3.new(1, 1, 1)
 	title.Font = Enum.Font.GothamBold
 	title.TextSize = 16
 	title.Visible = false
-	addCorner(title)
+
+	local padding = Instance.new("UIPadding")
+	padding.PaddingLeft = UDim.new(0, 16)
+	padding.PaddingRight = UDim.new(0, 16)
+	padding.Parent = title
+
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 10)
+	corner.Parent = title
+
 	title.Parent = gui
-
-	local bar = Instance.new("Frame")
-	bar.Name = "TrickBar"
-	bar.AnchorPoint = Vector2.new(0.5, 1)
-	bar.Position = UDim2.new(0.5, 0, 1, -20)
-	bar.Size = UDim2.new(0.8, 0, 0, 250)
-	bar.BackgroundTransparency = 1
-
-	local layout = Instance.new("UIGridLayout")
-	layout.CellSize = UDim2.fromOffset(150, 56)
-	layout.CellPadding = UDim2.fromOffset(8, 8)
-	layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
-	layout.VerticalAlignment = Enum.VerticalAlignment.Bottom
-	layout.SortOrder = Enum.SortOrder.LayoutOrder
-	layout.Parent = bar
-
-	bar.Parent = gui
 	gui.Parent = parent
-	return title, bar
-end
-
-local function createButton(parent: Instance, index: number, text: string): TextButton
-	local button = Instance.new("TextButton")
-	button.LayoutOrder = index
-	button.BackgroundColor3 = Color3.fromRGB(40, 110, 220)
-	button.TextColor3 = Color3.new(1, 1, 1)
-	button.Font = Enum.Font.GothamBold
-	button.TextSize = 14
-	button.Text = text
-	addCorner(button)
-	button.Parent = parent
-	return button
+	return title
 end
 
 function TrickController.start()
 	local player = Players.LocalPlayer
 
+	player.CharacterAdded:Connect(preventFalling)
+	if player.Character then
+		task.spawn(preventFalling, player.Character)
+	end
+
 	RunService.PreAnimation:Connect(function()
-		for _, otherPlayer in Players:GetPlayers() do
-			if otherPlayer.Character then
-				animate(otherPlayer.Character)
-			end
+		forEachCharacter(moveBody)
+		if player.Character then
+			steadyCamera(player.Character)
+		end
+	end)
+	-- After Roblox's own animations have run for this frame, so that these win.
+	RunService.PreSimulation:Connect(function()
+		forEachCharacter(poseBody)
+	end)
+	Players.PlayerRemoving:Connect(function(leaving)
+		if leaving.Character then
+			posing[leaving.Character] = nil
+			BodyPose.clear(leaving.Character)
 		end
 	end)
 
-	local leaderstats = player:WaitForChild("leaderstats")
-	local strength = leaderstats:WaitForChild("Strength") :: IntValue
-	local title, bar = createGui(player:WaitForChild("PlayerGui"))
+	local title = createTitle(player:WaitForChild("PlayerGui"))
+	local currentSection: number? = nil
 
-	local currentFloor: BasePart? = nil
-	local available: { Tricks.Trick } = {} -- tricks shown on the buttons, in order
-
-	-- Shows the current section's tricks, if the player is strong enough for it.
 	local function refresh()
-		for _, child in bar:GetChildren() do
-			if child:IsA("TextButton") then
-				child:Destroy()
-			end
-		end
-		available = {}
-
-		local sectionNumber = currentFloor and TrickFloor.getSection(currentFloor)
-		local section = sectionNumber and Sections.List[sectionNumber]
+		local section = currentSection and Sections.List[currentSection]
 		title.Visible = section ~= nil
 		if not section then
 			return
 		end
-		if strength.Value < section.StrengthRequired then
-			title.Text = `{section.Name}: needs {section.StrengthRequired} strength`
+
+		if player:GetAttribute("WinReady") == currentSection then
+			title.Text = `Win ready! Step on the win pad for +{formatNumber(section.Wins)}`
 			return
 		end
-		title.Text = `{section.Name} section`
-
+		local touchOnly = UserInputService.TouchEnabled and not UserInputService.MouseEnabled
+		local action = if touchOnly then "Tap the screen" else "Press E or click"
 		for _, trick in Tricks do
-			if trick.Section ~= sectionNumber then
-				continue
+			if trick.Section == currentSection then
+				title.Text = `{action}: {trick.Name}`
 			end
-			table.insert(available, trick)
-			local index = #available
-			local detail = `+{trick.Coins} {if trick.Coins == 1 then "coin" else "coins"}`
-			if not Skills.isMastered(player, trick) then
-				detail ..= ` ({Skills.getProgress(player, trick)}/{trick.RepsToMaster})`
-			end
-			local button = createButton(bar, index, `{index}. {trick.Name}\n{detail}`)
-			button.Activated:Connect(function()
-				performTrick:FireServer(trick.Id)
-			end)
 		end
 	end
-
-	player.AttributeChanged:Connect(refresh)
-	strength.Changed:Connect(refresh)
+	player:GetAttributeChangedSignal("WinReady"):Connect(refresh)
 
 	RunService.Heartbeat:Connect(function()
 		local character = player.Character
 		local root = character and character:FindFirstChild("HumanoidRootPart")
 		local floor = if root and root:IsA("BasePart") then TrickFloor.find(root.Position) else nil
-		if floor ~= currentFloor then
-			currentFloor = floor
+		local section = floor and TrickFloor.getSection(floor)
+		if section ~= currentSection then
+			currentSection = section
 			refresh()
 		end
 	end)
 
+	-- The server works out which trick to do from where the player is standing.
+	local function requestTrick()
+		if currentSection then
+			performTrick:FireServer()
+		end
+	end
 	UserInputService.InputBegan:Connect(function(input, gameProcessed)
-		local index = table.find(NUMBER_KEYS, input.KeyCode)
-		local trick = index and available[index]
-		if trick and not gameProcessed then
-			performTrick:FireServer(trick.Id)
+		local pressed = input.KeyCode == Enum.KeyCode.E
+			or input.KeyCode == Enum.KeyCode.ButtonX
+			or input.UserInputType == Enum.UserInputType.MouseButton1
+		if pressed and not gameProcessed then
+			requestTrick()
+		end
+	end)
+	-- Taps only, so dragging to move or look around doesn't set off a trick.
+	UserInputService.TouchTapInWorld:Connect(function(_, processedByUI)
+		if not processedByUI then
+			requestTrick()
 		end
 	end)
 end

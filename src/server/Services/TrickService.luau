@@ -1,10 +1,12 @@
--- Gym: validates and rewards floor gymnastics tricks.
+-- Gym: validates floor gymnastics tricks. Finishing one gives strength, and lets the player
+-- claim a win from the section's win pad.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local DataService = require(script.Parent.DataService)
+local LeotardService = require(script.Parent.LeotardService)
+local WinService = require(script.Parent.WinService)
 local Shared = ReplicatedStorage.Shared
-local Skills = require(Shared.Skills)
 local TrickFloor = require(Shared.TrickFloor)
 local Sections = require(Shared.Config.Sections)
 local Tricks = require(Shared.Config.Tricks)
@@ -12,47 +14,53 @@ local Tricks = require(Shared.Config.Tricks)
 local TrickService = {}
 local performing: { [Player]: boolean } = {}
 
-local function findTrick(id: unknown): Tricks.Trick?
+local function findTrick(sectionNumber: number): Tricks.Trick?
 	for _, trick in Tricks do
-		if trick.Id == id then
+		if trick.Section == sectionNumber then
 			return trick
 		end
 	end
 	return nil
 end
 
--- Each section allows only its own tricks, and only if the player is strong enough.
-local function canPerform(player: Player, trick: Tricks.Trick, sectionNumber: number?): boolean
-	local section = sectionNumber and Sections.List[sectionNumber]
-	if not section then
-		return false
-	end
-	return trick.Section == sectionNumber
-		and DataService.getStrength(player) >= section.StrengthRequired
+-- How high the middle of the body is when standing on a floor.
+local function getStandingY(floor: BasePart, humanoid: Humanoid, root: BasePart): number
+	local legs = if humanoid.RigType == Enum.HumanoidRigType.R15 then humanoid.HipHeight else 2
+	return floor.Position.Y + floor.Size.Y / 2 + legs + root.Size.Y / 2
 end
 
-local function performTrick(player: Player, id: unknown)
-	local trick = findTrick(id)
+-- Does the trick for whichever section the player is standing in.
+local function performTrick(player: Player)
 	local character = player.Character
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	local root = humanoid and humanoid.RootPart
-	if not trick or not character or not humanoid or not root then
+	if not character or not humanoid or not root then
 		return
 	end
 
 	-- An anchored body is already busy with something else, such as a pull-up bar.
-	local floor = TrickFloor.find(root.Position)
-	if performing[player] or root.Anchored or humanoid.Health <= 0 or not floor then
+	if performing[player] or root.Anchored or humanoid.Health <= 0 then
 		return
 	end
-	if not canPerform(player, trick, TrickFloor.getSection(floor)) then
+
+	local floor = TrickFloor.find(root.Position)
+	local sectionNumber = floor and TrickFloor.getSection(floor)
+	local section = sectionNumber and Sections.List[sectionNumber]
+	local trick = sectionNumber and findTrick(sectionNumber)
+	if not floor or not section or not trick then
+		return
+	end
+	if DataService.getStrength(player) < section.StrengthRequired then
 		return
 	end
 	performing[player] = true
 
 	local _, yaw = root.CFrame:ToEulerAnglesYXZ()
 	local from = CFrame.new(root.Position) * CFrame.Angles(0, yaw, 0)
-	local to = from.Rotation + TrickFloor.clamp(floor, from:PointToWorldSpace(trick.Travel))
+	local landing = TrickFloor.clamp(floor, from:PointToWorldSpace(trick.Travel))
+	-- Always finish standing on the floor, even if the trick began mid-jump.
+	local to = from.Rotation
+		+ Vector3.new(landing.X, getStandingY(floor, humanoid, root), landing.Z)
 
 	-- Clients read these to animate the trick (see TrickController).
 	character:SetAttribute("TrickFrom", from)
@@ -70,8 +78,9 @@ local function performTrick(player: Player, id: unknown)
 		root.Anchored = false
 
 		if player.Character == character and humanoid.Health > 0 then
-			DataService.addCoins(player, trick.Coins)
-			Skills.addRep(player, trick)
+			local amount = section.StrengthPerTrick * LeotardService.getMultiplier(player)
+			DataService.addStrength(player, amount)
+			WinService.trickFinished(player, trick.Section)
 		end
 	end)
 end

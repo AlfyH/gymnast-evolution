@@ -1,0 +1,2473 @@
+{
+ "ClassName": "Model",
+ "Children": [
+  {
+   "Name": "Floor",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     56,
+     1,
+     46
+    ],
+    "Color": [
+     1.0,
+     0.9333,
+     0.8824
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -61,
+       0.25,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "BackWall",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     1,
+     20,
+     46
+    ],
+    "Color": [
+     0.7451,
+     0.451,
+     0.2353
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -89.5,
+       10,
+       0
+      ],
+      "orientation": [
+       [
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   },
+   "Children": [
+    {
+     "Name": "Title",
+     "ClassName": "SurfaceGui",
+     "Properties": {
+      "Face": "Right",
+      "SizingMode": "PixelsPerStud",
+      "PixelsPerStud": 30
+     },
+     "Children": [
+      {
+       "Name": "Text",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           0.25,
+           0
+          ]
+         ]
+        },
+        "BackgroundTransparency": 1,
+        "Text": "THE BEST OF THE BEST",
+        "TextColor3": [
+         1,
+         1,
+         1
+        ],
+        "Font": "GothamBold",
+        "TextSize": 100
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "Bronze",
+   "ClassName": "Model",
+   "Children": [
+    {
+     "Name": "Stand",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       4,
+       1.5,
+       4
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9882
+      ],
+      "Material": "SmoothPlastic",
+      "Tags": [
+       "LeotardStand"
+      ],
+      "Attributes": {
+       "Tier": {
+        "Float64": 1
+       }
+      },
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -40,
+         1.5,
+         18
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Hips",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1,
+       0.8,
+       1.6
+      ],
+      "Color": [
+       0.5882,
+       0.3333,
+       0.1569
+      ],
+      "Material": "Fabric",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -40,
+         2.65,
+         18
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Torso",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       2,
+       2,
+       1
+      ],
+      "Color": [
+       0.7451,
+       0.451,
+       0.2353
+      ],
+      "Material": "Fabric",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -40,
+         4.05,
+         18
+        ],
+        "orientation": [
+         [
+          0.0,
+          0.0,
+          -1.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          1.0,
+          0.0,
+          0.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "LeftSleeve",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.9,
+       1.6,
+       0.7
+      ],
+      "Color": [
+       0.5882,
+       0.3333,
+       0.1569
+      ],
+      "Material": "Fabric",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -40,
+         4.25,
+         19.35
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "RightSleeve",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.9,
+       1.6,
+       0.7
+      ],
+      "Color": [
+       0.5882,
+       0.3333,
+       0.1569
+      ],
+      "Material": "Fabric",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -40,
+         4.25,
+         16.65
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "Name": "Silver",
+   "ClassName": "Model",
+   "Children": [
+    {
+     "Name": "Stand",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       4,
+       1.5,
+       4
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9882
+      ],
+      "Material": "SmoothPlastic",
+      "Tags": [
+       "LeotardStand"
+      ],
+      "Attributes": {
+       "Tier": {
+        "Float64": 2
+       }
+      },
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -40,
+         1.5,
+         -18
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Hips",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1,
+       0.8,
+       1.6
+      ],
+      "Color": [
+       0.4706,
+       0.5098,
+       0.5882
+      ],
+      "Material": "Metal",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -40,
+         2.65,
+         -18
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Torso",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       2,
+       2,
+       1
+      ],
+      "Color": [
+       0.7451,
+       0.7843,
+       0.8431
+      ],
+      "Material": "Metal",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -40,
+         4.05,
+         -18
+        ],
+        "orientation": [
+         [
+          0.0,
+          0.0,
+          -1.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          1.0,
+          0.0,
+          0.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "LeftSleeve",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.9,
+       1.6,
+       0.7
+      ],
+      "Color": [
+       0.4706,
+       0.5098,
+       0.5882
+      ],
+      "Material": "Metal",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -40,
+         4.25,
+         -16.65
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "RightSleeve",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.9,
+       1.6,
+       0.7
+      ],
+      "Color": [
+       0.4706,
+       0.5098,
+       0.5882
+      ],
+      "Material": "Metal",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -40,
+         4.25,
+         -19.35
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "Name": "Gold",
+   "ClassName": "Model",
+   "Children": [
+    {
+     "Name": "Stand",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       4,
+       1.9,
+       4
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9882
+      ],
+      "Material": "SmoothPlastic",
+      "Tags": [
+       "LeotardStand"
+      ],
+      "Attributes": {
+       "Tier": {
+        "Float64": 3
+       }
+      },
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -50,
+         1.7,
+         15
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Hips",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1,
+       0.8,
+       1.6
+      ],
+      "Color": [
+       1.0,
+       0.9412,
+       0.6667
+      ],
+      "Material": "Foil",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -50,
+         3.05,
+         15
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Torso",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       2,
+       2,
+       1
+      ],
+      "Color": [
+       1.0,
+       0.7843,
+       0.1569
+      ],
+      "Material": "Foil",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -50,
+         4.45,
+         15
+        ],
+        "orientation": [
+         [
+          0.0,
+          0.0,
+          -1.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          1.0,
+          0.0,
+          0.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "LeftSleeve",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.9,
+       1.6,
+       0.7
+      ],
+      "Color": [
+       1.0,
+       0.9412,
+       0.6667
+      ],
+      "Material": "Foil",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -50,
+         4.65,
+         16.35
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "RightSleeve",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.9,
+       1.6,
+       0.7
+      ],
+      "Color": [
+       1.0,
+       0.9412,
+       0.6667
+      ],
+      "Material": "Foil",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -50,
+         4.65,
+         13.65
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "Name": "Diamond",
+   "ClassName": "Model",
+   "Children": [
+    {
+     "Name": "Stand",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       4,
+       1.9,
+       4
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9882
+      ],
+      "Material": "SmoothPlastic",
+      "Tags": [
+       "LeotardStand"
+      ],
+      "Attributes": {
+       "Tier": {
+        "Float64": 4
+       }
+      },
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -50,
+         1.7,
+         -15
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Hips",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1,
+       0.8,
+       1.6
+      ],
+      "Color": [
+       0.8824,
+       0.9804,
+       1.0
+      ],
+      "Material": "Foil",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -50,
+         3.05,
+         -15
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Torso",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       2,
+       2,
+       1
+      ],
+      "Color": [
+       0.2745,
+       0.8235,
+       1.0
+      ],
+      "Material": "Foil",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -50,
+         4.45,
+         -15
+        ],
+        "orientation": [
+         [
+          0.0,
+          0.0,
+          -1.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          1.0,
+          0.0,
+          0.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "LeftSleeve",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.9,
+       1.6,
+       0.7
+      ],
+      "Color": [
+       0.8824,
+       0.9804,
+       1.0
+      ],
+      "Material": "Foil",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -50,
+         4.65,
+         -13.65
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "RightSleeve",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.9,
+       1.6,
+       0.7
+      ],
+      "Color": [
+       0.8824,
+       0.9804,
+       1.0
+      ],
+      "Material": "Foil",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -50,
+         4.65,
+         -16.35
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "Name": "Galaxy",
+   "ClassName": "Model",
+   "Children": [
+    {
+     "Name": "Stand",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       4,
+       2.3,
+       4
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9882
+      ],
+      "Material": "SmoothPlastic",
+      "Tags": [
+       "LeotardStand"
+      ],
+      "Attributes": {
+       "Tier": {
+        "Float64": 5
+       }
+      },
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -60,
+         1.9,
+         12
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Hips",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1,
+       0.8,
+       1.6
+      ],
+      "Color": [
+       0.8431,
+       0.3529,
+       1.0
+      ],
+      "Material": "Neon",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -60,
+         3.45,
+         12
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Torso",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       2,
+       2,
+       1
+      ],
+      "Color": [
+       0.3137,
+       0.1373,
+       0.6275
+      ],
+      "Material": "Neon",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -60,
+         4.85,
+         12
+        ],
+        "orientation": [
+         [
+          0.0,
+          0.0,
+          -1.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          1.0,
+          0.0,
+          0.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "LeftSleeve",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.9,
+       1.6,
+       0.7
+      ],
+      "Color": [
+       0.8431,
+       0.3529,
+       1.0
+      ],
+      "Material": "Neon",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -60,
+         5.05,
+         13.35
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "RightSleeve",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.9,
+       1.6,
+       0.7
+      ],
+      "Color": [
+       0.8431,
+       0.3529,
+       1.0
+      ],
+      "Material": "Neon",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -60,
+         5.05,
+         10.65
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "Name": "Inferno",
+   "ClassName": "Model",
+   "Children": [
+    {
+     "Name": "Stand",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       4,
+       2.3,
+       4
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9882
+      ],
+      "Material": "SmoothPlastic",
+      "Tags": [
+       "LeotardStand"
+      ],
+      "Attributes": {
+       "Tier": {
+        "Float64": 6
+       }
+      },
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -60,
+         1.9,
+         -12
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Hips",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1,
+       0.8,
+       1.6
+      ],
+      "Color": [
+       1.0,
+       0.7451,
+       0.1569
+      ],
+      "Material": "Neon",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -60,
+         3.45,
+         -12
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Torso",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       2,
+       2,
+       1
+      ],
+      "Color": [
+       1.0,
+       0.2745,
+       0.0784
+      ],
+      "Material": "Neon",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -60,
+         4.85,
+         -12
+        ],
+        "orientation": [
+         [
+          0.0,
+          0.0,
+          -1.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          1.0,
+          0.0,
+          0.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "LeftSleeve",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.9,
+       1.6,
+       0.7
+      ],
+      "Color": [
+       1.0,
+       0.7451,
+       0.1569
+      ],
+      "Material": "Neon",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -60,
+         5.05,
+         -10.65
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "RightSleeve",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.9,
+       1.6,
+       0.7
+      ],
+      "Color": [
+       1.0,
+       0.7451,
+       0.1569
+      ],
+      "Material": "Neon",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -60,
+         5.05,
+         -13.35
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "Name": "Aurora",
+   "ClassName": "Model",
+   "Children": [
+    {
+     "Name": "Stand",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       4,
+       2.7,
+       4
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9882
+      ],
+      "Material": "SmoothPlastic",
+      "Tags": [
+       "LeotardStand"
+      ],
+      "Attributes": {
+       "Tier": {
+        "Float64": 7
+       }
+      },
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -70,
+         2.1,
+         9
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Hips",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1,
+       0.8,
+       1.6
+      ],
+      "Color": [
+       0.3529,
+       0.4706,
+       1.0
+      ],
+      "Material": "Neon",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -70,
+         3.85,
+         9
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Torso",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       2,
+       2,
+       1
+      ],
+      "Color": [
+       0.1569,
+       1.0,
+       0.6667
+      ],
+      "Material": "Neon",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -70,
+         5.25,
+         9
+        ],
+        "orientation": [
+         [
+          0.0,
+          0.0,
+          -1.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          1.0,
+          0.0,
+          0.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "LeftSleeve",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.9,
+       1.6,
+       0.7
+      ],
+      "Color": [
+       0.3529,
+       0.4706,
+       1.0
+      ],
+      "Material": "Neon",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -70,
+         5.45,
+         10.35
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "RightSleeve",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.9,
+       1.6,
+       0.7
+      ],
+      "Color": [
+       0.3529,
+       0.4706,
+       1.0
+      ],
+      "Material": "Neon",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -70,
+         5.45,
+         7.65
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "Name": "Thunder",
+   "ClassName": "Model",
+   "Children": [
+    {
+     "Name": "Stand",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       4,
+       2.7,
+       4
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9882
+      ],
+      "Material": "SmoothPlastic",
+      "Tags": [
+       "LeotardStand"
+      ],
+      "Attributes": {
+       "Tier": {
+        "Float64": 8
+       }
+      },
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -70,
+         2.1,
+         -9
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Hips",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1,
+       0.8,
+       1.6
+      ],
+      "Color": [
+       0.2353,
+       0.3529,
+       1.0
+      ],
+      "Material": "Neon",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -70,
+         3.85,
+         -9
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Torso",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       2,
+       2,
+       1
+      ],
+      "Color": [
+       1.0,
+       0.9216,
+       0.2353
+      ],
+      "Material": "Neon",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -70,
+         5.25,
+         -9
+        ],
+        "orientation": [
+         [
+          0.0,
+          0.0,
+          -1.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          1.0,
+          0.0,
+          0.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "LeftSleeve",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.9,
+       1.6,
+       0.7
+      ],
+      "Color": [
+       0.2353,
+       0.3529,
+       1.0
+      ],
+      "Material": "Neon",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -70,
+         5.45,
+         -7.65
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "RightSleeve",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.9,
+       1.6,
+       0.7
+      ],
+      "Color": [
+       0.2353,
+       0.3529,
+       1.0
+      ],
+      "Material": "Neon",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -70,
+         5.45,
+         -10.35
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "Name": "Solar",
+   "ClassName": "Model",
+   "Children": [
+    {
+     "Name": "Stand",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       4,
+       3.1,
+       4
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9882
+      ],
+      "Material": "SmoothPlastic",
+      "Tags": [
+       "LeotardStand"
+      ],
+      "Attributes": {
+       "Tier": {
+        "Float64": 9
+       }
+      },
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -80,
+         2.3,
+         6
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Hips",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1,
+       0.8,
+       1.6
+      ],
+      "Color": [
+       1.0,
+       1.0,
+       0.8235
+      ],
+      "Material": "Neon",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -80,
+         4.25,
+         6
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Torso",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       2,
+       2,
+       1
+      ],
+      "Color": [
+       1.0,
+       0.549,
+       0.0
+      ],
+      "Material": "Neon",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -80,
+         5.65,
+         6
+        ],
+        "orientation": [
+         [
+          0.0,
+          0.0,
+          -1.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          1.0,
+          0.0,
+          0.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "LeftSleeve",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.9,
+       1.6,
+       0.7
+      ],
+      "Color": [
+       1.0,
+       1.0,
+       0.8235
+      ],
+      "Material": "Neon",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -80,
+         5.85,
+         7.35
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "RightSleeve",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.9,
+       1.6,
+       0.7
+      ],
+      "Color": [
+       1.0,
+       1.0,
+       0.8235
+      ],
+      "Material": "Neon",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -80,
+         5.85,
+         4.65
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "Name": "Celestial",
+   "ClassName": "Model",
+   "Children": [
+    {
+     "Name": "Stand",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       4,
+       3.1,
+       4
+      ],
+      "Color": [
+       1.0,
+       0.9804,
+       0.9882
+      ],
+      "Material": "SmoothPlastic",
+      "Tags": [
+       "LeotardStand"
+      ],
+      "Attributes": {
+       "Tier": {
+        "Float64": 10
+       }
+      },
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -80,
+         2.3,
+         -6
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Hips",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       1,
+       0.8,
+       1.6
+      ],
+      "Color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "Material": "Neon",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -80,
+         4.25,
+         -6
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "Torso",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       2,
+       2,
+       1
+      ],
+      "Color": [
+       1.0,
+       0.4706,
+       0.8627
+      ],
+      "Material": "Neon",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -80,
+         5.65,
+         -6
+        ],
+        "orientation": [
+         [
+          0.0,
+          0.0,
+          -1.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          1.0,
+          0.0,
+          0.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "LeftSleeve",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.9,
+       1.6,
+       0.7
+      ],
+      "Color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "Material": "Neon",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -80,
+         5.85,
+         -4.65
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "Name": "RightSleeve",
+     "ClassName": "Part",
+     "Properties": {
+      "Anchored": true,
+      "Size": [
+       0.9,
+       1.6,
+       0.7
+      ],
+      "Color": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "Material": "Neon",
+      "CFrame": {
+       "CFrame": {
+        "position": [
+         -80,
+         5.85,
+         -7.35
+        ],
+        "orientation": [
+         [
+          1.0,
+          0.0,
+          0.0
+         ],
+         [
+          0.0,
+          1.0,
+          0.0
+         ],
+         [
+          0.0,
+          0.0,
+          1.0
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

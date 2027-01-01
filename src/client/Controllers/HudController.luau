@@ -1,6 +1,9 @@
--- On-screen display: strength and coin totals, and a hint while training.
+-- On-screen display: strength and win totals, and a hint while training.
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+
+local formatNumber = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("formatNumber"))
 
 local HudController = {}
 
@@ -42,6 +45,16 @@ function HudController.start()
 	hintLabel.Text = "Jump to get off the bar"
 	hintLabel.Visible = false
 
+	-- Set by the server if this player's progress could not be loaded.
+	local warningLabel = createLabel(gui, "SaveWarning", UDim2.new(0.5, 0, 0, 100), 32)
+	warningLabel.Text = "Progress isn't saving. Try rejoining."
+	warningLabel.TextColor3 = Color3.fromRGB(255, 130, 130)
+	local function updateWarning()
+		warningLabel.Visible = player:GetAttribute("NotSaving") == true
+	end
+	player:GetAttributeChangedSignal("NotSaving"):Connect(updateWarning)
+	updateWarning()
+
 	RunService.Heartbeat:Connect(function()
 		local character = player.Character
 		hintLabel.Visible = character ~= nil and character:GetAttribute("PullUpStart") ~= nil
@@ -49,12 +62,13 @@ function HudController.start()
 
 	local leaderstats = player:WaitForChild("leaderstats")
 	local strength = leaderstats:WaitForChild("Strength") :: IntValue
-	local coins = leaderstats:WaitForChild("Coins") :: IntValue
+	local wins = leaderstats:WaitForChild("Wins") :: IntValue
 	local function update()
-		statsLabel.Text = `Strength: {strength.Value}   Coins: {coins.Value}`
+		statsLabel.Text =
+			`Strength: {formatNumber(strength.Value)}   Wins: {formatNumber(wins.Value)}`
 	end
 	strength.Changed:Connect(update)
-	coins.Changed:Connect(update)
+	wins.Changed:Connect(update)
 	update()
 end
 

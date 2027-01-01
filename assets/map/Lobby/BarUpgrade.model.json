@@ -1,0 +1,46 @@
+{
+ "ClassName": "Part",
+ "Properties": {
+  "Anchored": true,
+  "Size": [
+   3,
+   3,
+   3
+  ],
+  "Color": [
+   1.0,
+   0.4706,
+   0.7451
+  ],
+  "Material": "SmoothPlastic",
+  "Tags": [
+   "BarUpgrade"
+  ],
+  "CFrame": {
+   "CFrame": {
+    "position": [
+     13,
+     1.5,
+     -20
+    ],
+    "orientation": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  }
+ }
+}

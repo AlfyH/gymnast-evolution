@@ -1,0 +1,694 @@
+{
+ "ClassName": "Model",
+ "Properties": {
+  "Tags": [
+   "AdminArea"
+  ]
+ },
+ "Children": [
+  {
+   "Name": "Floor",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     50,
+     0.6,
+     11
+    ],
+    "Color": [
+     0.2353,
+     0.2157,
+     0.3137
+    ],
+    "Material": "SmoothPlastic",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -4,
+       0.3,
+       -40
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "Name": "Trim",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     50,
+     1.2,
+     0.6
+    ],
+    "Color": [
+     1.0,
+     0.3529,
+     0.6275
+    ],
+    "Material": "Neon",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -4,
+       0.6,
+       -45.7
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    }
+   },
+   "Children": [
+    {
+     "Name": "Sign",
+     "ClassName": "BillboardGui",
+     "Properties": {
+      "Size": {
+       "UDim2": [
+        [
+         12,
+         0
+        ],
+        [
+         3,
+         0
+        ]
+       ]
+      },
+      "StudsOffsetWorldSpace": [
+       0,
+       11,
+       0
+      ],
+      "MaxDistance": 100
+     },
+     "Children": [
+      {
+       "Name": "Text",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BackgroundTransparency": 1,
+        "Text": "ADMIN",
+        "TextColor3": [
+         1.0,
+         0.47058823529411764,
+         0.7450980392156863
+        ],
+        "TextStrokeTransparency": 0,
+        "Font": "GothamBold",
+        "TextScaled": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "ClearStatsPad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     7,
+     0.3,
+     7
+    ],
+    "Color": [
+     1.0,
+     0.2745,
+     0.3137
+    ],
+    "Material": "Neon",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -24,
+       0.75,
+       -40
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Tags": [
+     "AdminPad"
+    ],
+    "Attributes": {
+     "Action": {
+      "String": "ClearStats"
+     }
+    }
+   },
+   "Children": [
+    {
+     "Name": "Sign",
+     "ClassName": "BillboardGui",
+     "Properties": {
+      "Size": {
+       "UDim2": [
+        [
+         8,
+         0
+        ],
+        [
+         2.4,
+         0
+        ]
+       ]
+      },
+      "StudsOffsetWorldSpace": [
+       0,
+       6.5,
+       0
+      ],
+      "MaxDistance": 100
+     },
+     "Children": [
+      {
+       "Name": "Text",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BackgroundTransparency": 1,
+        "Text": "Clear strength\nand wins",
+        "TextColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "TextStrokeTransparency": 0,
+        "Font": "GothamBold",
+        "TextScaled": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "DoubleSpeedPad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     7,
+     0.3,
+     7
+    ],
+    "Color": [
+     0.3529,
+     0.902,
+     0.5882
+    ],
+    "Material": "Neon",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -14,
+       0.75,
+       -40
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Tags": [
+     "AdminPad"
+    ],
+    "Attributes": {
+     "Action": {
+      "String": "DoubleSpeed"
+     }
+    }
+   },
+   "Children": [
+    {
+     "Name": "Sign",
+     "ClassName": "BillboardGui",
+     "Properties": {
+      "Size": {
+       "UDim2": [
+        [
+         8,
+         0
+        ],
+        [
+         2.4,
+         0
+        ]
+       ]
+      },
+      "StudsOffsetWorldSpace": [
+       0,
+       6.5,
+       0
+      ],
+      "MaxDistance": 100
+     },
+     "Children": [
+      {
+       "Name": "Text",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BackgroundTransparency": 1,
+        "Text": "Speed x2",
+        "TextColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "TextStrokeTransparency": 0,
+        "Font": "GothamBold",
+        "TextScaled": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "HalveSpeedPad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     7,
+     0.3,
+     7
+    ],
+    "Color": [
+     0.4314,
+     0.7451,
+     1.0
+    ],
+    "Material": "Neon",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       -4,
+       0.75,
+       -40
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Tags": [
+     "AdminPad"
+    ],
+    "Attributes": {
+     "Action": {
+      "String": "HalveSpeed"
+     }
+    }
+   },
+   "Children": [
+    {
+     "Name": "Sign",
+     "ClassName": "BillboardGui",
+     "Properties": {
+      "Size": {
+       "UDim2": [
+        [
+         8,
+         0
+        ],
+        [
+         2.4,
+         0
+        ]
+       ]
+      },
+      "StudsOffsetWorldSpace": [
+       0,
+       6.5,
+       0
+      ],
+      "MaxDistance": 100
+     },
+     "Children": [
+      {
+       "Name": "Text",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BackgroundTransparency": 1,
+        "Text": "Speed ÷2",
+        "TextColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "TextStrokeTransparency": 0,
+        "Font": "GothamBold",
+        "TextScaled": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "AddWinsPad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     7,
+     0.3,
+     7
+    ],
+    "Color": [
+     1.0,
+     0.7843,
+     0.1569
+    ],
+    "Material": "Neon",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       6,
+       0.75,
+       -40
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Tags": [
+     "AdminPad"
+    ],
+    "Attributes": {
+     "Action": {
+      "String": "AddWins"
+     }
+    }
+   },
+   "Children": [
+    {
+     "Name": "Sign",
+     "ClassName": "BillboardGui",
+     "Properties": {
+      "Size": {
+       "UDim2": [
+        [
+         8,
+         0
+        ],
+        [
+         2.4,
+         0
+        ]
+       ]
+      },
+      "StudsOffsetWorldSpace": [
+       0,
+       6.5,
+       0
+      ],
+      "MaxDistance": 100
+     },
+     "Children": [
+      {
+       "Name": "Text",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BackgroundTransparency": 1,
+        "Text": "+100 wins",
+        "TextColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "TextStrokeTransparency": 0,
+        "Font": "GothamBold",
+        "TextScaled": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "AddStrengthPad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "Size": [
+     7,
+     0.3,
+     7
+    ],
+    "Color": [
+     0.7843,
+     0.4314,
+     1.0
+    ],
+    "Material": "Neon",
+    "CFrame": {
+     "CFrame": {
+      "position": [
+       16,
+       0.75,
+       -40
+      ],
+      "orientation": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        1,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     }
+    },
+    "Tags": [
+     "AdminPad"
+    ],
+    "Attributes": {
+     "Action": {
+      "String": "AddStrength"
+     }
+    }
+   },
+   "Children": [
+    {
+     "Name": "Sign",
+     "ClassName": "BillboardGui",
+     "Properties": {
+      "Size": {
+       "UDim2": [
+        [
+         8,
+         0
+        ],
+        [
+         2.4,
+         0
+        ]
+       ]
+      },
+      "StudsOffsetWorldSpace": [
+       0,
+       6.5,
+       0
+      ],
+      "MaxDistance": 100
+     },
+     "Children": [
+      {
+       "Name": "Text",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "BackgroundTransparency": 1,
+        "Text": "+100 strength",
+        "TextColor3": [
+         1.0,
+         1.0,
+         1.0
+        ],
+        "TextStrokeTransparency": 0,
+        "Font": "GothamBold",
+        "TextScaled": true
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

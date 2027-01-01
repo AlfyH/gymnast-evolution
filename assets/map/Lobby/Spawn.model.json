@@ -1,0 +1,48 @@
+{
+ "ClassName": "SpawnLocation",
+ "Properties": {
+  "Anchored": true,
+  "Size": [
+   10,
+   0.5,
+   10
+  ],
+  "Color": [
+   1.0,
+   0.9804,
+   0.9882
+  ],
+  "Material": "SmoothPlastic",
+  "Neutral": true,
+  "Duration": 0,
+  "Tags": [
+   "LobbySpawn"
+  ],
+  "CFrame": {
+   "CFrame": {
+    "position": [
+     -22,
+     0.25,
+     0
+    ],
+    "orientation": [
+     [
+      0.0,
+      0.0,
+      1.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    ]
+   }
+  }
+ }
+}

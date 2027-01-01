@@ -5,7 +5,9 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
+local BarService = require(script.Parent.BarService)
 local DataService = require(script.Parent.DataService)
+local LeotardService = require(script.Parent.LeotardService)
 local Shared = ReplicatedStorage.Shared
 local TrainingConfig = require(Shared.Config.Training)
 
@@ -84,6 +86,7 @@ local function stopTraining(player: Player)
 		instance:Destroy()
 	end
 	session.character:SetAttribute("PullUpStart", nil)
+	session.character:SetAttribute("PullUpFrom", nil)
 	session.character:SetAttribute("PullUpCFrame", nil)
 	session.root.Anchored = false
 end
@@ -101,6 +104,7 @@ local function startTraining(player: Player, bar: BasePart)
 
 	local scale = root.Size.Y / 2
 	local hangCFrame = getHangCFrame(bar, root, scale)
+	local fromCFrame = hangCFrame.Rotation + root.Position
 	humanoid.Sit = false
 	root.Anchored = true
 	root.CFrame = hangCFrame
@@ -112,6 +116,7 @@ local function startTraining(player: Player, bar: BasePart)
 	gripBar(session, humanoid, bar, "Right", grip + handOffset)
 
 	-- Clients read these to animate the pull-up (see TrainingController).
+	character:SetAttribute("PullUpFrom", fromCFrame)
 	character:SetAttribute("PullUpCFrame", hangCFrame)
 	character:SetAttribute("PullUpStart", Workspace:GetServerTimeNow())
 
@@ -125,7 +130,9 @@ local function startTraining(player: Player, bar: BasePart)
 			if sessions[player] ~= session then
 				return
 			end
-			DataService.addStrength(player, TrainingConfig.StrengthPerRep)
+			local amount = BarService.getStrengthPerRep(player)
+				* LeotardService.getMultiplier(player)
+			DataService.addStrength(player, amount)
 		end
 	end)
 end

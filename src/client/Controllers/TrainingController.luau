@@ -10,37 +10,90 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local TrainingConfig = require(Shared:WaitForChild("Config"):WaitForChild("Training"))
 local stopTraining = Shared:WaitForChild("Remotes"):WaitForChild("StopTraining") :: RemoteEvent
 
+local BodyPose = require(script.Parent.Parent:WaitForChild("BodyPose"))
+local PullUpAnimation = require(script.Parent.Parent:WaitForChild("PullUpAnimation"))
+
+local MOUNT_SECONDS = 0.35 -- the hop from the floor up to the bar
+
 local TrainingController = {}
+local posing: { [Model]: boolean } = {} -- characters on a bar
 
 local function isTraining(player: Player): boolean
 	local character = player.Character
 	return character ~= nil and character:GetAttribute("PullUpStart") ~= nil
 end
 
-local function animate(character: Model)
-	local startTime = character:GetAttribute("PullUpStart")
-	local hangCFrame = character:GetAttribute("PullUpCFrame")
+local function getRep(character: Model): (number?, number)
+	local startTime = character:GetAttribute("PullUpStart") :: number?
+	if not startTime then
+		return nil, 0
+	end
+	local elapsed = math.max(Workspace:GetServerTimeNow() - startTime, 0)
+	return elapsed / TrainingConfig.SecondsPerRep, elapsed
+end
+
+-- Moves the whole body: a hop up to the bar, then pull-ups.
+local function moveBody(character: Model)
+	local rep, elapsed = getRep(character)
+	local from = character:GetAttribute("PullUpFrom")
+	local hang = character:GetAttribute("PullUpCFrame")
 	local root = character:FindFirstChild("HumanoidRootPart")
-	if not startTime or not hangCFrame or not root or not root:IsA("BasePart") then
+	if not rep or not from or not hang or not root or not root:IsA("BasePart") then
 		return
 	end
 
-	-- Goes smoothly 0 -> 1 -> 0 once per rep.
-	local reps = (Workspace:GetServerTimeNow() - startTime) / TrainingConfig.SecondsPerRep
-	local height = (1 - math.cos(reps * 2 * math.pi)) / 2
-	local scale = root.Size.Y / 2
-	root.CFrame = hangCFrame + Vector3.yAxis * height * TrainingConfig.PullHeight * scale
+	local frame = PullUpAnimation.sample(rep)
+	local rise = frame.Height * TrainingConfig.PullHeight * root.Size.Y / 2
+	local target = (hang + Vector3.yAxis * rise) * CFrame.Angles(math.rad(frame.Lean), 0, 0)
+
+	local mount = math.clamp(elapsed / MOUNT_SECONDS, 0, 1)
+	root.CFrame = from:Lerp(target, 1 - (1 - mount) ^ 2)
+end
+
+local function poseBody(character: Model)
+	local rep, elapsed = getRep(character)
+	if not rep then
+		if posing[character] then
+			posing[character] = nil
+			BodyPose.clear(character)
+		end
+		return
+	end
+	posing[character] = true
+
+	local frame = PullUpAnimation.sample(rep)
+	BodyPose.apply(character, {
+		Legs = frame.Legs,
+		Split = frame.Split,
+		Knees = frame.Knees,
+		Ankles = frame.Ankles,
+		Neck = frame.Neck,
+	}, math.min(elapsed / MOUNT_SECONDS, 1))
+end
+
+local function forEachCharacter(callback: (Model) -> ())
+	for _, player in Players:GetPlayers() do
+		if player.Character then
+			callback(player.Character)
+		end
+	end
 end
 
 function TrainingController.start()
 	RunService.PreAnimation:Connect(function()
-		for _, player in Players:GetPlayers() do
-			if player.Character then
-				animate(player.Character)
-			end
-		end
+		forEachCharacter(moveBody)
 		-- Hide the "Train" prompt while already training.
 		ProximityPromptService.Enabled = not isTraining(Players.LocalPlayer)
+	end)
+
+	RunService.PreSimulation:Connect(function()
+		forEachCharacter(poseBody)
+	end)
+	Players.PlayerRemoving:Connect(function(leaving)
+		if leaving.Character then
+			posing[leaving.Character] = nil
+			BodyPose.clear(leaving.Character)
+		end
 	end)
 
 	UserInputService.JumpRequest:Connect(function()
