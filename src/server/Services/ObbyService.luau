@@ -4,8 +4,6 @@
 --   ObbyStage   platforms to reach in order, by their "Index" attribute; 0 is the start
 --   ObbyFinish  the last of those
 --   ObbyFloor   what players fall onto
---   ObbyExit    signs on the platforms that take players back to the way in
---   ObbyHome    where that is
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -102,27 +100,7 @@ local function checkPlayer(player: Player)
 	end
 end
 
-local function addExitPrompt(sign: Instance)
-	local prompt = Instance.new("ProximityPrompt")
-	prompt.ObjectText = ""
-	prompt.ActionText = "🏠"
-	prompt.MaxActivationDistance = 4.5
-	prompt.HoldDuration = 0.5 -- so that it isn't pressed by accident
-	prompt.RequiresLineOfSight = false
-	prompt.Triggered:Connect(function(player)
-		local home = CollectionService:GetTagged("ObbyHome")[1]
-		if home and home:IsA("BasePart") then
-			player:SetAttribute("ObbyStage", nil)
-			moveTo(player, home)
-		end
-	end)
-	prompt.Parent = sign
-end
-
 function ObbyService.start()
-	for _, sign in CollectionService:GetTagged("ObbyExit") do
-		addExitPrompt(sign)
-	end
 	Players.PlayerRemoving:Connect(function(player)
 		movedAt[player] = nil
 	end)

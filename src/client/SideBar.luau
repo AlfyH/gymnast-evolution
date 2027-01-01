@@ -37,8 +37,12 @@ buttons.LayoutOrder = 100 -- below the badges
 buttons.Parent = bar
 gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
--- Lower orders are nearer the top. Returns a function that changes the badge's text.
-function SideBar.addBadge(icon: string, color: Color3, order: number): (string, boolean) -> ()
+-- Lower orders are nearer the top. Returns a function that changes the badge's text, and the badge.
+function SideBar.addBadge(
+	icon: string,
+	color: Color3,
+	order: number
+): ((string, boolean) -> (), Frame)
 	local badge = Instance.new("Frame")
 	badge.Name = "Badge"
 	badge.LayoutOrder = order
@@ -71,12 +75,13 @@ function SideBar.addBadge(icon: string, color: Color3, order: number): (string, 
 	amount.Parent = badge
 	badge.Parent = bar
 
-	return function(text: string, grew: boolean)
+	local function setText(text: string, grew: boolean)
 		amount.Text = text
 		if grew then
 			Theme.pop(picture, 1.35)
 		end
 	end
+	return setText, badge
 end
 
 -- Lower orders are further left.

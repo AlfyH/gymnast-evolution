@@ -47,7 +47,6 @@ function AuraController.start()
 	StoreWindow.create({
 		player = Players.LocalPlayer,
 		title = "Beth's Auras",
-		keeper = "Beth",
 		tag = "AuraStore",
 		items = items,
 		ownedAttribute = "Aura",

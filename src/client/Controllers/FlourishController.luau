@@ -149,7 +149,6 @@ local function createStore(player: Player)
 	StoreWindow.create({
 		player = player,
 		title = "Freddie's Flourishes",
-		keeper = "Freddie",
 		tag = "FlourishStore",
 		items = items,
 		ownedAttribute = "Flourish",

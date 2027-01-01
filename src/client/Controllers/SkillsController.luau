@@ -12,7 +12,6 @@ local skillLearnt = Shared:WaitForChild("Remotes"):WaitForChild("SkillLearnt") :
 
 local SideBar = require(script.Parent.Parent:WaitForChild("SideBar"))
 local Theme = require(script.Parent.Parent:WaitForChild("Theme"))
-local Speech = require(script.Parent.Parent:WaitForChild("Speech"))
 local TrickFigure = require(script.Parent.Parent:WaitForChild("TrickFigure"))
 local stars = require(script.Parent.Parent:WaitForChild("stars"))
 
@@ -160,7 +159,6 @@ function SkillsController.start()
 		for _, trick in Tricks do
 			if learner == player and trick.Id == trickId then
 				showLearntMessage(gui, trick)
-				Speech.say(`Hooray! You learnt the {trick.Name:lower()}!`)
 			end
 		end
 	end)

@@ -8,7 +8,6 @@ local Workspace = game:GetService("Workspace")
 
 local formatWait = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("formatWait"))
 local LandingEffects = require(script.Parent.Parent:WaitForChild("LandingEffects"))
-local Speech = require(script.Parent.Parent:WaitForChild("Speech"))
 local Theme = require(script.Parent.Parent:WaitForChild("Theme"))
 local popUp = require(script.Parent.Parent:WaitForChild("popUp"))
 
@@ -78,11 +77,7 @@ local function celebrateStage(player: Player)
 	local stage = player:GetAttribute("ObbyStage") :: number?
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
-	if not stage or not root or not root:IsA("BasePart") then
-		return
-	end
-	if stage == 0 then
-		Speech.say("Get to the top! If you fall, you can try again!")
+	if not stage or stage == 0 or not root or not root:IsA("BasePart") then
 		return
 	end
 	LandingEffects.confetti(root.Position, Theme.GREEN, 15)

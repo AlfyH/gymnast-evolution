@@ -1,5 +1,5 @@
--- Lobby: sells running trails for wins at Summer's store. Players' best one sets how fast they
--- run, and the one they picked shows behind them.
+-- Sets how fast players run. Trails are no longer sold, but players who bought some keep them: the
+-- best one sets their speed, and the one they picked shows behind them.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -51,7 +51,7 @@ local function watchPlayer(player: Player)
 		character:WaitForChild("HumanoidRootPart", 10)
 		update(player)
 	end)
-	-- These fire when progress loads, and when a trail is bought or picked.
+	-- These fire when progress loads, and when it is reset.
 	for _, name in { "Trail", "TrailInUse" } do
 		player:GetAttributeChangedSignal(name):Connect(function()
 			update(player)
@@ -67,20 +67,6 @@ function TrailService.start()
 	end
 	Players.PlayerRemoving:Connect(function(player)
 		factors[player] = nil
-	end)
-
-	-- Choosing one that isn't owned yet buys it first. Choosing 0 shows none.
-	Shared.Remotes.BuyTrail.OnServerEvent:Connect(function(player: Player, tier: unknown)
-		if typeof(tier) ~= "number" then
-			return
-		end
-		local trail = Trails[tier]
-		if trail and tier > DataService.getTier(player, "Trail") then
-			DataService.buyTier(player, "Trail", tier, trail.Cost)
-		end
-		if trail or tier == 0 then
-			DataService.useTier(player, "Trail", tier)
-		end
 	end)
 end
 

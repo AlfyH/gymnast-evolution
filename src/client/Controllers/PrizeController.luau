@@ -6,7 +6,6 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = Shared:WaitForChild("Remotes")
 local formatNumber = require(Shared:WaitForChild("formatNumber"))
 local LandingEffects = require(script.Parent.Parent:WaitForChild("LandingEffects"))
-local Speech = require(script.Parent.Parent:WaitForChild("Speech"))
 local Theme = require(script.Parent.Parent:WaitForChild("Theme"))
 local popUp = require(script.Parent.Parent:WaitForChild("popUp"))
 
@@ -25,7 +24,6 @@ function PrizeController.start()
 		LandingEffects.firework(position + Vector3.yAxis * 5, Theme.YELLOW)
 		LandingEffects.firework(position + Vector3.yAxis * 7, Theme.PINK)
 		popUp(position + Vector3.yAxis * 4, `🏆 +{formatNumber(prize)}`, Theme.YELLOW, 2.5)
-		Speech.say("Amazing! You won some trophies!")
 	end)
 end
 

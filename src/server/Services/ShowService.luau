@@ -1,7 +1,8 @@
 -- Lobby: show time. Every few minutes, everyone on the freestyle mat has a minute to earn points.
 -- Doing different things earns the most, as repeats are worth less each time. Then the top three
 -- stand on the podium, and everyone who joined in wins something.
--- Clients follow it from attributes on Workspace: "ShowStartsAt" before it, "ShowEndsAt" during it.
+-- Clients follow it from attributes on Workspace: "ShowNextAt" while waiting for the
+-- next one, "ShowStartsAt" just before it, and "ShowEndsAt" during it.
 -- Podium steps are parts tagged "Podium" with a "Place" attribute.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
@@ -33,7 +34,6 @@ local startEarly = false
 
 local function addPoints(player: Player, score: Score, points: number)
 	score.points += points
-	score.reachedAt = os.clock()
 	player:SetAttribute("ShowPoints", score.points)
 end
 
@@ -49,6 +49,7 @@ local function onLanded(player: Player, name: string, position: Vector3)
 	end
 	local times = (score.times[name] or 0) + 1
 	score.times[name] = times
+	score.reachedAt = os.clock() -- cheers don't change this, so they can't decide a tie
 	addPoints(player, score, POINTS[times] or LEAST_POINTS)
 end
 
@@ -122,6 +123,7 @@ end
 
 local function runShow()
 	startEarly = false
+	Workspace:SetAttribute("ShowNextAt", nil)
 	Workspace:SetAttribute("ShowStartsAt", Workspace:GetServerTimeNow() + WARNING_SECONDS)
 	task.wait(WARNING_SECONDS)
 
@@ -147,6 +149,10 @@ function ShowService.start()
 	end)
 	while true do
 		local nextAt = os.clock() + SECONDS_BETWEEN
+		Workspace:SetAttribute(
+			"ShowNextAt",
+			Workspace:GetServerTimeNow() + SECONDS_BETWEEN + WARNING_SECONDS
+		)
 		while os.clock() < nextAt and not startEarly do
 			task.wait(0.5)
 		end

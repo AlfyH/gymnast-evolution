@@ -1,10 +1,8 @@
 -- Plays soft background music, one track after another, with a button that turns it on and off.
--- It gets quieter while something is being read aloud.
 local RunService = game:GetService("RunService")
 local SoundService = game:GetService("SoundService")
 
 local SideBar = require(script.Parent.Parent:WaitForChild("SideBar"))
-local Speech = require(script.Parent.Parent:WaitForChild("Speech"))
 local Theme = require(script.Parent.Parent:WaitForChild("Theme"))
 
 -- Instrumental tracks from APM, which Roblox licenses for any game to use.
@@ -16,7 +14,6 @@ local TRACKS = {
 	9040050371, -- Twinkle Twinkle
 }
 local VOLUME = 0.15
-local SPEAKING_VOLUME = 0.04
 local FADE_PER_SECOND = 0.2
 local LOAD_SECONDS = 10 -- skip a track that takes longer than this
 local GAP_SECONDS = 1.5 -- between tracks
@@ -68,10 +65,7 @@ function MusicController.start()
 	end)
 
 	RunService.Heartbeat:Connect(function(deltaTime)
-		local target = if not enabled
-			then 0
-			elseif Speech.isSpeaking() then SPEAKING_VOLUME
-			else VOLUME
+		local target = if enabled then VOLUME else 0
 		local step = FADE_PER_SECOND * deltaTime
 		sound.Volume += math.clamp(target - sound.Volume, -step, step)
 	end)

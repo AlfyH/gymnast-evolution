@@ -1,5 +1,5 @@
--- Show time in the lobby: a countdown and points at the top of the screen, evening light, and
--- colored spotlights sweeping over the mat. See ShowService.
+-- Show time in the lobby: a timer at the side of the screen until the next one, then a countdown
+-- and points at the top, evening light, and colored spotlights sweeping over the mat. See ShowService.
 local CollectionService = game:GetService("CollectionService")
 local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
@@ -11,8 +11,8 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local formatWait = require(Shared:WaitForChild("formatWait"))
 local TrickFloor = require(Shared:WaitForChild("TrickFloor"))
+local SideBar = require(script.Parent.Parent:WaitForChild("SideBar"))
 local Theme = require(script.Parent.Parent:WaitForChild("Theme"))
-local Speech = require(script.Parent.Parent:WaitForChild("Speech"))
 
 local LIGHTS_TWEEN = TweenInfo.new(2, Enum.EasingStyle.Sine)
 local EVENING = {
@@ -31,6 +31,7 @@ local SPOTLIGHT_HEIGHT = 24 -- below the obstacle course
 local OPEN_MIDDLE = -36 -- middle of the mat's open part, from the middle of the whole mat
 local SPOTLIGHT_BRIGHTNESS = 3
 local SWEEP_SECONDS = 5
+local BADGE_ORDER = 40 -- below wins and strength, above the stars
 
 local ShowController = {}
 
@@ -80,6 +81,8 @@ function ShowController.start()
 	gui.Parent = player:WaitForChild("PlayerGui")
 	local banner = Theme.createBanner(gui, "Show", 96, 24)
 	banner.Visible = false
+	local setTimer, badge = SideBar.addBadge("🎪", Theme.PINK, BADGE_ORDER)
+	badge.Visible = false
 
 	local day = {}
 	for property in EVENING do
@@ -97,16 +100,6 @@ function ShowController.start()
 		end
 	end
 
-	Workspace:GetAttributeChangedSignal("ShowStartsAt"):Connect(function()
-		if Workspace:GetAttribute("ShowStartsAt") and banner.Visible then
-			Speech.say("Show time is starting! Come to the mat!")
-		end
-	end)
-	Workspace:GetAttributeChangedSignal("ShowEndsAt"):Connect(function()
-		if Workspace:GetAttribute("ShowEndsAt") and banner.Visible then
-			Speech.say("Show time! Do lots of different skills!")
-		end
-	end)
 	player:GetAttributeChangedSignal("ShowPoints"):Connect(function()
 		Theme.pop(banner, 1.2)
 	end)
@@ -122,6 +115,11 @@ function ShowController.start()
 			and root:IsA("BasePart")
 			and TrickFloor.isFreeChoice(root.Position)
 
+		local nextAt = Workspace:GetAttribute("ShowNextAt") :: number?
+		badge.Visible = isInLobby and nextAt ~= nil
+		if nextAt then
+			setTimer(formatWait(nextAt - now), false)
+		end
 		banner.Visible = isInLobby and (startsAt ~= nil or endsAt ~= nil)
 		if startsAt then
 			banner.Text = `🎪 ⏳ {formatWait(startsAt - now)}`

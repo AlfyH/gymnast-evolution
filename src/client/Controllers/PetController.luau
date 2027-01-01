@@ -134,7 +134,6 @@ local function createStore(player: Player)
 	StoreWindow.create({
 		player = player,
 		title = "Cassie's Pets",
-		keeper = "Cassie",
 		tag = "PetStore",
 		items = items,
 		ownedAttribute = "Pet",

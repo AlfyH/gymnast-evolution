@@ -1,11 +1,10 @@
--- On-screen display: strength and win totals, a hint for beginners while training, a warning if progress can't be
--- saved, and a button that turns reading aloud on and off.
+-- On-screen display: strength and win totals, a hint for beginners while training, and a
+-- warning if progress can't be saved.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local SideBar = require(script.Parent.Parent:WaitForChild("SideBar"))
-local Speech = require(script.Parent.Parent:WaitForChild("Speech"))
 local Theme = require(script.Parent.Parent:WaitForChild("Theme"))
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Skills = require(Shared:WaitForChild("Skills"))
@@ -29,15 +28,6 @@ local function shorten(value: number): string
 	return formatNumber(value)
 end
 
-local function addSpeechButton()
-	local button = SideBar.addButton("🔊", Theme.BLUE, 2)
-	button.Activated:Connect(function()
-		Speech.setEnabled(not Speech.isEnabled())
-		button.Text = if Speech.isEnabled() then "🔊" else "🔇"
-		button.BackgroundColor3 = if Speech.isEnabled() then Theme.BLUE else Theme.GREY
-	end)
-end
-
 local function showTotal(total: IntValue, icon: string, color: Color3, order: number)
 	local setText = SideBar.addBadge(icon, color, order)
 	local last = total.Value
@@ -50,8 +40,6 @@ end
 
 function HudController.start()
 	local player = Players.LocalPlayer
-	addSpeechButton()
-
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "Hud"
 	gui.ResetOnSpawn = false

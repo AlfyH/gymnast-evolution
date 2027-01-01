@@ -1,5 +1,5 @@
 -- Stars to catch around the freestyle mat and the obby park: hides the ones already found, and counts them at the
--- top of the screen while on or above either.
+-- side of the screen while on or above either.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -11,7 +11,7 @@ local Remotes = Shared:WaitForChild("Remotes")
 local formatWait = require(Shared:WaitForChild("formatWait"))
 local collectStar = Remotes:WaitForChild("CollectStar") :: RemoteEvent
 local LandingEffects = require(script.Parent.Parent:WaitForChild("LandingEffects"))
-local Speech = require(script.Parent.Parent:WaitForChild("Speech"))
+local SideBar = require(script.Parent.Parent:WaitForChild("SideBar"))
 local Theme = require(script.Parent.Parent:WaitForChild("Theme"))
 local popUp = require(script.Parent.Parent:WaitForChild("popUp"))
 
@@ -19,6 +19,7 @@ local TAG = "Star"
 local REACH = 4 -- studs from the middle of the body
 local RETRY_SECONDS = 1 -- before asking for the same star again
 local MARGIN = 3 -- around the edges
+local BADGE_ORDER = 50 -- below wins and strength
 local BOB_HEIGHT = 0.4
 local BOB_SECONDS = 2
 
@@ -50,54 +51,38 @@ end
 
 function StarController.start()
 	local player = Players.LocalPlayer
-	local gui = Instance.new("ScreenGui")
-	gui.Name = "StarGui"
-	gui.ResetOnSpawn = false
-	gui.Enabled = false
-	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-	gui.Parent = player:WaitForChild("PlayerGui")
-	local counter = Theme.createBanner(gui, "Counter", 96, 22) -- below the skill and save messages
+	local setCounter, badge = SideBar.addBadge("⭐", Theme.YELLOW, BADGE_ORDER)
+	badge.Visible = false
 
 	local askedAt: { [number]: number } = {}
-	local explained = false
 
 	local function isFound(index: number): boolean
 		local found = player:GetAttribute("StarsFound") :: string?
 		return not found or found:sub(index, index) ~= "0"
 	end
 
-	local function updateCounter()
+	local function updateCounter(grew: boolean)
 		local readyAt = player:GetAttribute("StarsReadyAt") :: number?
 		if readyAt then
-			counter.Text = `⭐ ⏳ {formatWait(readyAt - Workspace:GetServerTimeNow())}`
+			setCounter(`⏳ {formatWait(readyAt - Workspace:GetServerTimeNow())}`, grew)
 		else
 			local found = (player:GetAttribute("StarsFound") :: string?) or ""
 			local _, count = found:gsub("1", "")
-			counter.Text = `⭐ {count}/{#found}`
+			setCounter(`{count}/{#found}`, grew)
 		end
 	end
 
 	player:GetAttributeChangedSignal("StarsFound"):Connect(function()
-		updateCounter()
-		Theme.pop(counter, 1.3)
+		updateCounter(true)
 	end)
 
 	RunService.Heartbeat:Connect(function()
 		local character = player.Character
 		local root = character and character:FindFirstChild("HumanoidRootPart")
 		local position = if root and root:IsA("BasePart") then root.Position else nil
-		local isNear = position ~= nil and isNearStars(position)
-		-- The other games need the space while they are going.
-		gui.Enabled = isNear
-			and not player:GetAttribute("CoachTricks")
-			and not Workspace:GetAttribute("ShowStartsAt")
-			and not Workspace:GetAttribute("ShowEndsAt")
-		if gui.Enabled then
-			updateCounter()
-			if not explained then
-				explained = true
-				Speech.say("Catch all the stars!")
-			end
+		badge.Visible = position ~= nil and isNearStars(position)
+		if badge.Visible then
+			updateCounter(false)
 		end
 
 		local bob = math.sin(os.clock() / BOB_SECONDS * 2 * math.pi) * BOB_HEIGHT

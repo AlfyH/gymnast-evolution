@@ -15,7 +15,6 @@ local performTrick = Shared:WaitForChild("Remotes"):WaitForChild("PerformTrick")
 
 local BodyPose = require(script.Parent.Parent:WaitForChild("BodyPose"))
 local Theme = require(script.Parent.Parent:WaitForChild("Theme"))
-local Speech = require(script.Parent.Parent:WaitForChild("Speech"))
 local TrickAnimations = require(script.Parent.Parent:WaitForChild("TrickAnimations"))
 local stars = require(script.Parent.Parent:WaitForChild("stars"))
 
@@ -275,13 +274,6 @@ function TrickController.start()
 
 	local title = createTitle(player:WaitForChild("PlayerGui"))
 	local currentSection: number? = nil
-	local said: { [string]: boolean } = {}
-	local function sayOnce(text: string)
-		if not said[text] then
-			said[text] = true
-			Speech.say(text)
-		end
-	end
 
 	-- Beginners are told what to do. After that, only progress towards a new skill is shown.
 	local function refresh()
@@ -297,14 +289,10 @@ function TrickController.start()
 				local reps = Skills.getReps(player, trick.Id)
 				title.Text = `{action}{trick.Icon}  {stars(reps, Skills.REPS_TO_LEARN)}`
 				title.Visible = true
-				if isBeginner then
-					sayOnce(`This is the {trick.Name:lower()}. Do it ten times to learn it!`)
-				end
 			elseif isBeginner then
 				local payout = formatNumber(getPayout(player, trick.Section))
 				title.Text = `{action}{trick.Icon}   🏆 +{payout}  ⬇️`
 				title.Visible = true
-				sayOnce("Well done! Follow the arrow to get your wins!")
 			end
 		end
 	end

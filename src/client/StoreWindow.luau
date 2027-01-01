@@ -8,7 +8,6 @@ local RunService = game:GetService("RunService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local formatNumber = require(Shared:WaitForChild("formatNumber"))
 local rainbow = require(Shared:WaitForChild("rainbow"))
-local Speech = require(script.Parent:WaitForChild("Speech"))
 local Theme = require(script.Parent:WaitForChild("Theme"))
 
 local CLOSE_DISTANCE = 18 -- walking further than this from the counter closes the window
@@ -26,7 +25,6 @@ export type Item = {
 export type Store = {
 	player: Player,
 	title: string,
-	keeper: string, -- the shopkeeper's name
 	tag: string,
 	items: { Item },
 	ownedAttribute: string, -- player attribute holding the last item bought
@@ -145,17 +143,13 @@ local function createRow(list: Instance, tier: number, item: Item): (TextButton,
 	gradient.Parent = swatch
 	swatch.Parent = row
 
-	-- Tapping the picture reads the name aloud.
-	local picture = Instance.new("TextButton")
+	local picture = Instance.new("TextLabel")
 	picture.Position = swatch.Position
 	picture.Size = swatch.Size
 	picture.BackgroundTransparency = 1
 	picture.TextSize = 32
 	picture.Text = item.icon
 	picture.ZIndex = 2
-	picture.Activated:Connect(function()
-		Speech.say(item.name)
-	end)
 	picture.Parent = row
 
 	createLabel(row, UDim2.fromOffset(70, 44), UDim2.new(1, -218, 0, 20), 13).Text = item.name
@@ -269,7 +263,6 @@ function StoreWindow.create(store: Store)
 			counter = part :: BasePart
 			window.Visible = true
 			Theme.pop(window, 0.85)
-			Speech.say(`Hi, I'm {store.keeper}! {speech.Text}`)
 		end)
 	end
 	CollectionService:GetInstanceAddedSignal(store.tag):Connect(setUpCounter)

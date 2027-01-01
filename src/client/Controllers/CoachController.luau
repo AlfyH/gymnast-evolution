@@ -8,18 +8,17 @@ local Workspace = game:GetService("Workspace")
 
 local formatWait = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("formatWait"))
 local Theme = require(script.Parent.Parent:WaitForChild("Theme"))
-local Speech = require(script.Parent.Parent:WaitForChild("Speech"))
 
 local HURRY_SECONDS = 15 -- shows the time left from here
 local REPLY_SECONDS = 2.5
--- What the coach says and shows, by the "CoachSays" attribute.
-local SAYINGS: { [string]: { text: string, picture: string } } = {
-	Start = { text = "Copy me! Do these in the same order!", picture = "👀" },
-	Round = { text = "Great! Now one more!", picture = "👏" },
-	Mistake = { text = "Oops! Look again!", picture = "❌ 👀" },
-	Won = { text = "Wow! You copied everything!", picture = "🏆 🎉" },
-	Lost = { text = "Good try! Come and play again!", picture = "👋" },
-	NoSkills = { text = "Learn a skill in the candy arena first!", picture = "🔒 🤸 ⭐" },
+-- What the coach shows, by the "CoachSays" attribute.
+local SAYINGS: { [string]: string } = {
+	Start = "👀",
+	Round = "👏",
+	Mistake = "❌ 👀",
+	Won = "🏆 🎉",
+	Lost = "👋",
+	NoSkills = "🔒 🤸 ⭐",
 }
 
 local CoachController = {}
@@ -56,9 +55,7 @@ function CoachController.start()
 	local bubbles: { [BasePart]: TextLabel } = {}
 
 	player:GetAttributeChangedSignal("CoachSaysAt"):Connect(function()
-		local saying = SAYINGS[player:GetAttribute("CoachSays") :: string]
-		if saying then
-			Speech.say(saying.text)
+		if SAYINGS[player:GetAttribute("CoachSays") :: string] then
 			Theme.pop(banner, 1.3)
 		end
 	end)
@@ -74,7 +71,7 @@ function CoachController.start()
 		local isReplying = now - saysAt < REPLY_SECONDS
 		local tricks = player:GetAttribute("CoachTricks") :: string?
 		if not tricks then
-			return if saying and isReplying then saying.picture else nil
+			return if saying and isReplying then saying else nil
 		end
 
 		local done = (player:GetAttribute("CoachDone") :: number?) or 0

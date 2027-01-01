@@ -13,7 +13,6 @@ local Skills = require(Shared:WaitForChild("Skills"))
 local TrickFloor = require(Shared:WaitForChild("TrickFloor"))
 local Tricks = require(Shared:WaitForChild("Config"):WaitForChild("Tricks"))
 local Theme = require(script.Parent.Parent:WaitForChild("Theme"))
-local Speech = require(script.Parent.Parent:WaitForChild("Speech"))
 local SkillWheel = require(script.Parent.Parent:WaitForChild("SkillWheel"))
 local performTrick = Shared:WaitForChild("Remotes"):WaitForChild("PerformTrick") :: RemoteEvent
 
@@ -69,7 +68,6 @@ function FreestyleController.start()
 	local touchButton = createTouchButton(gui)
 	local hold: Hold? = nil
 	local lastTrickId: string? = nil
-	local explained = false -- whether the instructions have been read aloud
 	local isOnMat = false
 
 	-- E and X belong to shopkeepers, stands and the pull-up bar while their prompts are showing.
@@ -200,14 +198,6 @@ function FreestyleController.start()
 			or character:GetAttribute("PullUpStart") ~= nil
 			or character:GetAttribute("RideStart") ~= nil
 		gui.Enabled = not isBusy and (isOnMat or (floor == nil and #getLearnt() > 0))
-		if isOnMat and not explained and Skills.isBeginner(player) then
-			explained = true
-			Speech.say(
-				if #getLearnt() > 0
-					then "Hold, drag to a picture, and let go!"
-					else "Learn a skill in the candy arena first, then do it here!"
-			)
-		end
 		if hold and not gui.Enabled then
 			cancelHold() -- walked onto the track, or sat down
 		end
