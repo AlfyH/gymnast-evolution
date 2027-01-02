@@ -11,14 +11,14 @@ local Tricks = require(Shared.Config.Tricks)
 
 -- Testing: lets every player see and use the admin pads, including in the published game.
 -- Keep this false in the released game, so that only the accounts below can use them there.
-local ADMIN_PADS_FOR_EVERYONE = true
+local ADMIN_PADS_FOR_EVERYONE = false
 
 -- Testing: these accounts have plenty of everything in the published game.
 -- The extra amount, and upgrades bought with it, are never saved.
 -- Use the number from the profile link: roblox.com/users/<number>/profile
 -- In Studio everyone is an admin, but starts with normal progress.
-local TESTER_USER_IDS: { number } = { 10143054596 }
--- local TESTER_USER_IDS: { number } = {}
+-- local TESTER_USER_IDS: { number } = { 10143054596 }
+local TESTER_USER_IDS: { number } = {}
 local UNLIMITED_AMOUNT = 1_000_000_000
 
 -- Studio has its own saves, so testing never changes progress in the published game.

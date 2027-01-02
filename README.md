@@ -1,6 +1,7 @@
-# Gymnast Evolution
+# +1 Gymnastics
 
-A Roblox game. Train on the pull-up bar and upgrade your leotard in the lobby to get stronger, then head to the gym to perform floor gymnastics tricks.
+A Roblox game. Do floor gymnastics tricks to get stronger, open up ten track sections and learn their skills, then chain
+them into combos in the lobby. Wins buy leotards, pets, auras and flourishes. The repo keeps its first name, `gymnast-evolution`.
 
 ## Setup
 
@@ -23,8 +24,17 @@ Before committing, run `stylua src` (format) and `selene src` (lint).
 | `src/server` | `ServerScriptService.Server` | Game logic, one module per system in `Services` |
 | `src/client` | `StarterPlayerScripts.Client` | UI, input and animations, in `Controllers` |
 | `src/shared` | `ReplicatedStorage.Shared` | Code and balancing values (`Config`) used by both sides |
-| `assets/map` | `Workspace.Map` | Lobby and gym models |
+| `assets/map` | `Workspace.Map` | The lobby, gym and scenery |
+| `marketing` | | Icon, thumbnail and description for the Roblox page |
 
-## Saving map work
+## Changing the map
 
-Scripts sync from this folder into Studio. Models built in Studio do not come back automatically: right-click the model, choose **Save to File**, and save it as `assets/map/Lobby.rbxm` or `assets/map/Gym.rbxm`, then commit it.
+The map is JSON in `assets/map`, and syncs one way: from this folder into Studio. Changes made to it in Studio are lost the
+next time Rojo syncs, so edit the files instead. See [docs/MAP.md](docs/MAP.md).
+
+## More
+
+- [docs/GAME.md](docs/GAME.md): how the game plays, and decisions already made
+- [docs/MAP.md](docs/MAP.md): where everything is, and the tags that scripts look for
+- [docs/STATUS.md](docs/STATUS.md): what's untested, and what's left before launch
+- [CLAUDE.md](CLAUDE.md): guidance for Claude Code
